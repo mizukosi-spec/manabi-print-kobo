@@ -744,8 +744,51 @@
  .rec-grade-fields .rec-pair label{font-size:11px!important}
 }
 
-</style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.17.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+
+/* v1.17.1: separate phone print preview, without changing any worksheet layout. */
+#phonePrintPanel{display:none}
+@media screen {
+ body.phone-print-view>header,body.phone-print-view>.app{display:none!important}
+ body.phone-print-view{height:auto!important;overflow:auto!important}
+ html.phone-print-view{height:auto!important;overflow:auto!important}
+ body.phone-print-view{background:#e1e9e3}
+ body.phone-print-view #phonePrintPanel{display:block;position:sticky;top:0;z-index:20;background:#fcfdfc;border-bottom:1px solid var(--line);padding:10px 12px;box-shadow:0 4px 16px #18352e15}
+ .phone-print-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+ .phone-print-head h2{font-size:16px;margin:0}
+ .phone-print-head button{min-height:44px;white-space:nowrap}
+ .phone-print-controls{display:grid;gap:8px;max-width:800px;margin:auto}
+ .phone-print-options{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+ .phone-print-options label{display:flex;align-items:center;gap:5px;font-size:12px;flex:1;min-width:120px;white-space:nowrap}
+ .phone-print-options select{height:44px;max-width:100%;min-width:0;flex:1;border:1px solid #ccd9d0;border-radius:8px;background:#fff;color:var(--ink);font-size:16px;padding:5px}
+ #phonePrintNow{width:100%;min-height:46px}
+ #phonePrintSummary{margin:0;font-size:12px;color:var(--muted);line-height:1.4}
+ #phonePrintHelp{font-size:12px;color:var(--ink);line-height:1.55}
+ #phonePrintHelp summary{cursor:pointer}
+ #phonePrintHelp p{margin:5px 0 0}
+ body.phone-print-view #printArea{display:flex!important;flex-direction:column;align-items:center;gap:12px;padding:12px 8px 24px;overflow:hidden}
+ body.phone-print-view #printArea .phone-print-page{position:relative;flex:none;overflow:hidden;box-shadow:0 4px 12px #18352e22;background:white}
+ body.phone-print-view #printArea .phone-print-page>.sheet{position:absolute;top:0;left:0;margin:0;box-shadow:none;transform:scale(var(--phone-scale,1));transform-origin:top left;zoom:1!important}
+}
+@media screen and (max-width:759px){
+ body{overflow-x:hidden}
+ header{align-items:center;justify-content:space-between}
+ .header-actions{max-width:100%;justify-content:flex-start}
+ .header-actions button{min-height:40px}
+ .settings,.preview,.stage,.screen-paper{min-width:0}
+ .settings select,.settings input[type=date],#setDialog select,#recordDialog select{font-size:16px}
+ .preview .toolbar button{min-height:46px}
+}
+@media print {
+ #phonePrintPanel{display:none!important}
+ html.phone-print-view,body.phone-print-view{height:auto!important;width:auto!important;overflow:visible!important}
+ body.phone-print-view #printArea{display:block!important;padding:0!important;margin:0!important;overflow:visible!important}
+ body.phone-print-view #printArea .phone-print-page{position:relative;display:block;page:auto!important;width:210mm!important;height:296.8mm!important;overflow:hidden;margin:0!important;padding:0!important;box-shadow:none!important;break-inside:avoid;break-after:page;page-break-after:always}
+ body.phone-print-view #printArea .phone-print-page[data-landscape="true"]{width:297mm!important;height:209.8mm!important}
+ body.phone-print-view #printArea .phone-print-page:last-child{break-after:auto;page-break-after:auto}
+ body.phone-print-view #printArea .phone-print-page>.sheet{position:absolute;top:0;left:0;transform:none!important;zoom:1!important;page:auto!important;margin:0!important;break-after:auto!important;page-break-after:auto!important}
+}
+</style><style id="phonePaperRule"></style></head><body>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.17.1</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -757,6 +800,19 @@
 <div class="control-row"><span class="legend">問題数</span><div id="questionCounts" class="choices question-choices" role="group" aria-label="1枚の問題数"><button data-questions="5">5問</button><button data-questions="10">10問</button><button data-questions="20">20問</button><button data-questions="50">50問</button><button data-questions="100">100問</button></div></div><div class="control-row"><span class="legend">枚数</span><div id="counts" class="choices" role="group" aria-label="作成枚数"><button data-count="1">1枚</button><button data-count="3">3枚</button><button data-count="5">5枚</button><button data-count="10">10枚</button></div></div>
 <button class="primary make" id="generate">プリントを作成</button><p id="status" class="status" role="status" aria-live="polite"></p></aside>
 <section class="preview" aria-label="印刷プレビュー"><div class="preview-head"><div><h2>印刷プレビュー</h2><div id="summary" class="sub"></div></div><div class="mode" role="group" aria-label="表示する用紙"><button id="problemMode" aria-pressed="true">問題プリント</button><button id="answerMode" aria-pressed="false">解答一覧</button><button id="bothMode" aria-pressed="false" class="hidden">問題＋解答</button></div><div class="toolbar"><button class="primary" id="printBtn" disabled>書体を準備中</button></div></div><div class="stage"><div class="screen-paper" id="screen"></div></div><div class="pager"><button id="prev" aria-label="前のページ">‹</button><span id="pageNum">1 / 1</span><button id="next" aria-label="次のページ">›</button><button id="gradePageBtn">採点記録</button></div></section></main>
+
+<section id="phonePrintPanel" aria-label="スマートフォン用印刷プレビュー">
+  <div class="phone-print-controls">
+    <div class="phone-print-head"><h2>印刷プレビュー</h2><button id="phonePrintBack">設定に戻る</button></div>
+    <div class="phone-print-options">
+      <label>印刷内容<select id="phonePrintMode"><option value="problem">問題のみ</option><option value="answer">解答のみ</option><option value="both">問題＋解答</option></select></label>
+      <label id="phoneOrientationLabel">用紙<select id="phoneOrientation"><option value="portrait">A4 縦</option><option value="landscape">A4 横</option></select></label>
+    </div>
+    <p id="phonePrintSummary" aria-live="polite"></p>
+    <button class="primary" id="phonePrintNow">印刷・PDF保存</button>
+    <details id="phonePrintHelp"><summary>印刷画面が開かない場合</summary><p>iPhone／iPad：Safariの共有メニューから「プリント」。Android：Chromeのメニューから「共有」→「印刷」を選びます。アプリ表示で利用できない場合は、SafariまたはChromeで開いてプリントを作成してください。用紙はA4を選びます。</p></details>
+  </div>
+</section>
 <div id="printArea" class="print-area"></div><div class="print-font-warning">印刷用書体を読み込み中です。画面に戻って「印刷・PDF保存」が有効になってから印刷してください。</div>
 <dialog id="peopleDialog"><div class="dialog-head"><h2>利用者の管理</h2><button data-close="peopleDialog">閉じる</button></div><div class="name-list" id="peopleList"></div><div class="add-row"><input id="newName" type="text" maxlength="12" placeholder="新しい名前" aria-label="新しい名前"><button class="primary" id="addPerson">追加</button></div><p class="dialog-note">名前はこの端末にのみ保存されます。<br>過去に作ったプリントの名前は変わりません。</p><p class="notice" id="nameNotice" role="status"></p></dialog>
 <dialog id="historyDialog"><div class="dialog-head"><h2>作成履歴</h2><button data-close="historyDialog">閉じる</button></div><div class="history-list" id="historyList"></div><p class="dialog-note">最近作成した20セットをこの端末に保存します。同じ問題を再印刷できます。</p></dialog>
@@ -3660,6 +3716,61 @@ async function recOpen(tab='calendar',direct=false){if($('recordDialog').open)re
 function recDecorateSheet(sheet,set){const focus=set.reviewFocus;if(!focus)return sheet;const want=new Set(focus.misses);sheet.classList.add('review-sheet');const items=sheet.querySelectorAll('.qgrid > .q,.geo-grid > .geo-item,.wp-grid > .wp-item,.kanji-grid > .kanji-item,.jp-grid > .jp-item,.rd-grid > .rd-item,.soc-questions > .soc-question');if(items.length){items.forEach((item,i)=>{if(!want.has(i+1))item.classList.add('rec-hidden-question');});}else{sheet.querySelectorAll('.soc-timeline tr').forEach(row=>{const first=row.firstElementChild?.textContent;if(/^\d+$/.test(first)&&!want.has(+first))row.classList.add('rec-hidden-question');});}sheet.append(el('div','rec-review-caption','復習プリント　'+focus.misses.length+'問　（元の問題番号）'));return sheet;}
 function recBindings(){const openGrade=()=>recOpen('grade',true);$('recordBtn').onclick=()=>recOpen('calendar');$('gradePageBtn').onclick=openGrade;document.querySelectorAll('[data-rec-tab]').forEach(b=>b.onclick=()=>{recNotice('');recShowTab(b.dataset.recTab);});$('recSource').onchange=()=>{recReturn=null;const s=recSources.find(r=>r.id===$('recSource').value),p=recSourceInfo(s,s?.saved?.pageIndex||0);if(p)recPersonOptions(p.personId);recFillPages(0);};$('recPage').onchange=()=>{recDraft=recSourceInfo(recSources.find(r=>r.id===$('recSource').value),+$('recPage').value);$('recSourceTitle').textContent=recDraft?recDraft.title+' · '+recDraft.total+'問':'';recResetGrade();};$('recDate').onchange=()=>{recNotice('');recResetGrade();};$('recPerson').onchange=()=>{recNotice('');recDayPage=recUnitPage=recReviewPage=0;recResetGrade();recShowTab(recTab);};$('recMethod').onchange=()=>{if($('recMethod').value==='score')$('recScore').value=recDraft?recDraft.total-recDraft.misses.size:'';recRenderScore();};$('recScore').oninput=recRenderScore;$('recClearNumbers').onclick=()=>{recDraft?.misses.clear();recRenderNumbers();};$('recNumPrev').onclick=()=>{recNumPage--;recRenderNumbers();};$('recNumNext').onclick=()=>{recNumPage++;recRenderNumbers();};$('recSave').onclick=recSaveGrade;$('recShowSheet').onclick=recOpenSheetForCheck;$('recMonthPrev').onclick=()=>recMonthOffset(-1);$('recMonthNext').onclick=()=>recMonthOffset(1);$('recDayPrev').onclick=()=>{recDayPage--;recRenderCalendar();};$('recDayNext').onclick=()=>{recDayPage++;recRenderCalendar();};$('recMetric').onchange=recRenderGrowth;fillOpts($('recUnitSubject'),[['all','全教科'],...Object.entries(SET_DOMAINS)],'all');$('recUnitSubject').onchange=$('recUnitSort').onchange=()=>{recUnitPage=0;recRenderUnits();};$('recUnitPrev').onclick=()=>{recUnitPage--;recRenderUnits();};$('recUnitNext').onclick=()=>{recUnitPage++;recRenderUnits();};$('recReviewFilter').onchange=()=>{recReviewPage=0;recRenderReview();};$('recReviewPrev').onclick=()=>{recReviewPage--;recRenderReview();};$('recReviewNext').onclick=()=>{recReviewPage++;recRenderReview();};window.addEventListener('resize',()=>{if($('recordDialog').open)recShowTab(recTab);});}
 
+
+// Mobile print: group portrait/landscape independently so mobile print systems
+// that do not support mixed paper orientation get a uniform A4 print job.
+let phonePrintOpen=false,phonePrintScroll=0,phonePageMeta=[];
+const phonePrintDevice=()=>matchMedia('(max-width:759px), (pointer:coarse)').matches;
+function sizePhonePages(){
+ if(!phonePrintOpen)return;
+ const w=Math.max(100,Math.min(1050,document.documentElement.clientWidth-20));
+ for(const host of $('printArea').children){
+  const landscape=host.dataset.landscape==='true',pw=(landscape?297:210)*96/25.4,ph=(landscape?210:297)*96/25.4;
+  const scale=Math.min(1,w/pw);host.style.width=(pw*scale)+'px';host.style.height=(ph*scale)+'px';host.style.setProperty('--phone-scale',String(scale));
+ }
+}
+function renderPhonePrint(){
+ if(!phonePrintOpen||!current)return;
+ const selected=$('phonePrintMode').value,landscape=$('phoneOrientation').value==='landscape';
+ const indexes=phonePageMeta.filter(p=>p.landscape===landscape).map(p=>p.index);
+ const area=$('printArea'),frag=document.createDocumentFragment();
+ const answers=selected==='both'?[false,true]:[selected==='answer'];
+ for(const answer of answers)for(const index of indexes){
+  const sheet=makeSheet(current,index,answer),host=el('div','phone-print-page');
+  host.dataset.landscape=String(landscape);host.append(sheet);frag.append(host);
+ }
+ area.replaceChildren(frag);
+ const total=indexes.length*answers.length,other=phonePageMeta.length-indexes.length;
+ $('phonePrintSummary').textContent='A4'+(landscape?'横':'縦')+' · '+total+'枚'+(other?'（別の向きの'+other*answers.length+'枚は用紙を切り替えて印刷）':'');
+ $('phonePaperRule').textContent='@page { size: A4 '+(landscape?'landscape':'portrait')+'; margin: 0; }';
+ $('phonePrintNow').disabled=!fontsReady||!total;
+ sizePhonePages();
+}
+function openPhonePrint(){
+ if(!current)return;
+ phonePrintScroll=window.scrollY;
+ // Inspect actual generated pages, so older sets and mixed bundles work without migration.
+ phonePageMeta=current.pages.map((_,index)=>({index,landscape:makeSheet(current,index,false).classList.contains('kanji-sheet')}));
+ const preferred=phonePageMeta[Math.min(actualPage(pageIndex),phonePageMeta.length-1)]?.landscape||false;
+ const select=$('phoneOrientation');select.replaceChildren();
+ for(const value of [false,true])if(phonePageMeta.some(p=>p.landscape===value))select.add(new Option(value?'A4 横':'A4 縦',value?'landscape':'portrait'));
+ select.value=preferred?'landscape':'portrait';
+ $('phonePrintMode').value=mode==='both'?'both':mode==='answer'?'answer':'problem';
+ phonePrintOpen=true;document.documentElement.classList.add('phone-print-view');document.body.classList.add('phone-print-view');
+ renderPhonePrint();window.scrollTo(0,0);$('phonePrintBack').focus({preventScroll:true});
+}
+function closePhonePrint(){
+ if(!phonePrintOpen)return;
+ phonePrintOpen=false;phonePageMeta=[];$('phonePaperRule').textContent='';
+ document.documentElement.classList.remove('phone-print-view');document.body.classList.remove('phone-print-view');
+ $('printArea').replaceChildren();renderPreview();window.scrollTo(0,phonePrintScroll);$('printBtn').focus({preventScroll:true});
+}
+$('phonePrintBack').onclick=closePhonePrint;
+$('phonePrintMode').onchange=$('phoneOrientation').onchange=renderPhonePrint;
+$('phonePrintNow').onclick=()=>{if(!fontsReady||!phonePrintOpen)return;window.print();};
+window.addEventListener('resize',sizePhonePages);
+if(window.visualViewport)visualViewport.addEventListener('resize',sizePhonePages);
+
 // UI bindings.
 bundleBindings();
 recBindings();
@@ -3670,7 +3781,7 @@ $('subjects').addEventListener('click',e=>{
  rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:want==='geometry'?lastGeometry:want==='angle'?lastAngle:want==='relation'?lastRelation:want==='data'?lastData:want==='word'?lastWord:want==='social'?lastSocial:want==='science'?lastScience:lastMath);
  renderSettings();markDirty();
 });
-$('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();if(domain==='kanji'&&b.dataset.jpOp){const g=Number(b.dataset.op.slice(-1));const kind=unitById[unitId].jpKind;unitId=(kind&&unitById['jp-'+g+'-'+kind])?'jp-'+g+'-'+kind:'kanji-g'+g;op='kanji';renderSettings();markDirty();return;}op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b&&!b.disabled){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('answerMode').onclick=()=>{mode='answer';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<previewCount()){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);const activeBundle=setData.history.find(b=>b.id===setData.active&&isBundle(b));if(activeBundle){current=activeBundle;renderPreview();setStatus('前回の学習セットを表示しています。');}else if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
+$('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();if(domain==='kanji'&&b.dataset.jpOp){const g=Number(b.dataset.op.slice(-1));const kind=unitById[unitId].jpKind;unitId=(kind&&unitById['jp-'+g+'-'+kind])?'jp-'+g+'-'+kind:'kanji-g'+g;op='kanji';renderSettings();markDirty();return;}op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b&&!b.disabled){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('answerMode').onclick=()=>{mode='answer';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<previewCount()){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;if(phonePrintDevice()){openPhonePrint();return;}preparePrint();window.print();};window.addEventListener('beforeprint',()=>{if(!phonePrintOpen)preparePrint();});window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);const activeBundle=setData.history.find(b=>b.id===setData.active&&isBundle(b));if(activeBundle){current=activeBundle;renderPreview();setStatus('前回の学習セットを表示しています。');}else if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
 loadPrintFonts();
 // Installable app shell; native Chrome install prompt when offered.
 let deferredInstall=null;
