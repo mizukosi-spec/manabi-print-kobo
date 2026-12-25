@@ -201,13 +201,43 @@
  .print-area .sheet.kanji-sheet{page:kanjiPrint;width:297mm;height:209.8mm}
 }
 
+
+/* Compact fourth subject and fraction-specific arithmetic controls. */
+.subject-choices{grid-template-columns:repeat(4,minmax(0,1fr))}
+.subject-choices button{font-size:11px;padding-inline:0}
+.operation.fraction-ops{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.operation.fraction-ops small{font-size:9px}
+.sheet[data-fraction] .q{font-size:10.5pt;gap:.8mm}
+.sheet[data-fraction][data-wide="true"][data-questions="100"] .q{font-size:9.2pt}
+.sheet[data-fraction] .qno{align-self:center;width:5.6mm;font-size:8pt}
+.sheet[data-fraction] .fraction-expression,.fraction-number{display:inline-flex;align-items:center;gap:.65mm;letter-spacing:0}
+.fraction-number{flex:none;line-height:1;font-family:"Manabi Nunito","Manabi Klee",sans-serif}
+.frac-stack{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;line-height:1;min-width:1.6em}
+.frac-top{border-bottom:.22mm solid #333;padding:0 .3mm .12mm}
+.frac-bottom{padding:.12mm .3mm 0}
+.frac-whole{line-height:1}
+.frac-symbol{line-height:1}
+.frac-blank{display:inline-block;flex:0 0 auto;width:12mm;height:5.7mm;border-bottom:.22mm solid #777;align-self:center}
+.fraction-expression .frac-blank{width:9mm}
+.frac-hole-blank{border:.22mm solid #777;}
+.frac-digit-box{min-height:1em;background:transparent;outline:.2mm solid #777;outline-offset:-.2mm}
+.frac-compare-box{min-width:5mm;min-height:4mm;border:.2mm solid #777;text-align:center;font-family:"Manabi Klee",sans-serif}
+.fraction-instruction{font-size:9pt;line-height:1.3;margin-top:1mm}
+.sheet[data-fraction][data-questions="50"] .q{font-size:12pt}
+.sheet[data-fraction][data-questions="20"] .q{font-size:14pt;gap:1.5mm}
+.sheet[data-fraction][data-questions="5"] .q,.sheet[data-fraction][data-questions="10"] .q{font-size:19pt;gap:2mm}
+.sheet[data-fraction][data-questions="20"] .frac-blank{width:22mm;height:10mm}
+.sheet[data-fraction][data-questions="5"] .frac-blank,.sheet[data-fraction][data-questions="10"] .frac-blank{width:33mm;height:14mm}
+.sheet[data-fraction][data-questions="50"] .frac-blank{width:16mm;height:7mm}
+.sheet[data-fraction][data-questions="100"] .frac-blank{width:10mm}
+.sheet[data-fraction][data-questions="100"] .fraction-expression .frac-blank{width:8mm}
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.4.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.5.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
-<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true">算数・整数</button><button data-subject="decimal" aria-pressed="false">算数・小数</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
+<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true">算数・整数</button><button data-subject="decimal" aria-pressed="false">算数・小数</button><button data-subject="fraction" aria-pressed="false">算数・分数</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
 <div class="control-row person-row"><label for="person">利用者</label><div class="control-content"><div class="person-controls"><select id="person" class="select"></select><button id="peopleBtn">名前を管理</button></div><label class="subfield"><input type="checkbox" id="printName" checked>名前を印刷する</label></div></div>
-<div class="control-row" id="mathOpRow"><span class="legend">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button></div></div>
+<div class="control-row" id="mathOpRow"><span class="legend">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button><button data-op="basic" class="hidden">≡<small>基礎</small></button></div></div>
 <div class="control-row"><label id="unitLabel" for="unit">単元</label><select id="unit" class="select"></select></div>
 <div id="stageField" class="control-row hidden"><label for="stages">九九の段</label><div class="stage-control"><div id="stages" class="stage-choices" role="group" aria-label="九九の段"></div><span id="stageHint" class="sub stage-hint">複数の段を選択</span></div></div>
 <div class="control-row"><label for="dateMode">日付</label><div class="date-controls"><select id="dateMode" class="select"><option value="blank">空欄（手書き）</option><option value="today">今日の日付</option><option value="fixed">日付を指定</option></select><input type="date" id="date" class="hidden" aria-label="日付を指定"></div></div>
@@ -504,7 +534,102 @@ for(const [op,label,pool] of [
 }
 decUnit('blank-all','blank','小数の四則穴埋め（混合）',()=>decBasicGroups().map(g=>decimalHoleGroups(g).flat()),'小数の穴埋め');
 units.push(...decimals);
-const domainOf=u=>u.op==='kanji'?'kanji':u.domain==='decimal'?'decimal':'math';
+// Exact fractions, kept as [numerator, denominator] rather than floating point.
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const reduceFrac=([n,d])=>{const g=gcd(n,d);return [n/g,d/g];};
+const fracCalc=(a,b,op)=>reduceFrac(op==='add'?[a[0]*b[1]+b[0]*a[1],a[1]*b[1]]:op==='sub'?[a[0]*b[1]-b[0]*a[1],a[1]*b[1]]:op==='mul'?[a[0]*b[0],a[1]*b[1]]:[a[0]*b[1],a[1]*b[0]]);
+const proper=(d=randint(2,12))=>[randint(1,d-1),d];
+const mixed=(d=randint(2,9))=>[randint(1,3)*d+randint(1,d-1),d];
+const integer=()=>[randint(1,9),1];
+const fracDiff=(a,b)=>a[0]*b[1]-b[0]*a[1];
+const fracUnits=[];
+function fUnit(id,op,title,section,get,wide=false,instruction=''){
+ fracUnits.push({id:'frac-'+id,domain:'fraction',op,title,section,get,wide,instruction});
+}
+function fPair(kind){
+ const d=randint(2,12),e=randint(2,12);
+ if(kind==='same')return [proper(d),proper(d)];
+ if(kind==='multiple'){const x=randint(2,6),y=x*randint(2,Math.floor(12/x));return Math.random()<.5?[proper(x),proper(y)]:[proper(y),proper(x)];}
+ if(kind==='coprime')return gcd(d,e)===1?[proper(d),proper(e)]:null;
+ if(kind==='unlike')return d!==e?[proper(d),proper(e)]:null;
+ if(kind==='mixed-same')return [mixed(d),mixed(d)];
+ if(kind==='mixed')return d!==e?[mixed(d),mixed(e)]:null;
+ if(kind==='mixed-proper')return [mixed(d),proper(e)];
+ if(kind==='proper-int')return [proper(d),integer()];
+ if(kind==='int-proper')return [integer(),proper(e)];
+ if(kind==='mixed-int')return [mixed(d),integer()];
+ if(kind==='improper-proper')return [mixed(d),proper(e)];
+ return [proper(d),proper(e)];
+}
+function fArithmetic(op,kind,condition=()=>true,hole=null){
+ const p=fPair(kind);if(!p)return null;let [a,b]=p;
+ if(op==='sub'&&fracDiff(a,b)<0)return null;
+ const value=fracCalc(a,b,op);
+ if(value[0]>999||value[1]>144||!(condition||(()=>true))(a,b,value))return null;
+ const aForm=kind.startsWith('mixed')?'mixed':'improper',bForm=kind==='mixed'||kind==='mixed-same'?'mixed':'improper';
+ return {id:['f',op,a.join('/'),b.join('/'),aForm,bForm,hole||''].join(':'),type:'fraction',kind:'arithmetic',op,a,b,value,aForm,bForm,hole};
+}
+const fPool=(op,kind,condition,hole)=>randomPool(()=>fArithmetic(op,kind,condition,hole),160);
+const fReduced=(a,b,v)=>v[1]>1&&v[1]<a[1];
+const fPositive=(a,b,v)=>v[0]>0;
+const fAddSub=[];
+for(const [op,word] of [['add','たし算'],['sub','ひき算']]){
+ const make=(id,title,kind,condition,wide=false)=>{const get=()=>fPool(op,kind,condition);fUnit(op+'-'+id,op,title,kind==='same'?'同分母':kind.startsWith('mixed')?'帯分数':'異分母・整数との計算',()=>[get()],wide,'答えは約分し、必要なら帯分数にしましょう。');fAddSub.push(get);};
+ make('same','同分母の'+word,'same');
+ make('same-proper','同分母の'+word+'（答えが真分数）','same',(a,b,v)=>v[0]>0&&v[0]<v[1]);
+ if(op==='add')make('same-over','同分母のたし算（答えが1以上）','same',(a,b,v)=>v[0]>=v[1],true);
+ else make('same-zero','同分母のひき算（答えが0）','same',(a,b,v)=>v[0]===0);
+ make('same-reduce','同分母の'+word+'（約分あり）','same',fReduced);
+ make('multiple','異分母の'+word+'（一方が倍数）','multiple',fPositive,true);
+ make('coprime','異分母の'+word+'（分母が互いに素）','coprime',fPositive,true);
+ make('unlike','異分母の'+word+'（混合）','unlike',fPositive,true);
+ make('mixed-same','帯分数の'+word+'（同分母）','mixed-same',fPositive,true);
+ make('mixed','帯分数の'+word+'（異分母）','mixed',fPositive,true);
+ make('mixed-proper','帯分数と真分数の'+word,'mixed-proper',fPositive,true);
+ make('integer','整数と分数の'+word,'int-proper',fPositive,true);
+ if(op==='sub')make('mixed-borrow','帯分数のひき算（整数部からくり下げ）','mixed',(a,b,v)=>v[0]>0&&(a[0]%a[1])*b[1]<(b[0]%b[1])*a[1],true);
+}
+const fMulDiv=[];
+for(const [op,word] of [['mul','かけ算'],['div','わり算']]){
+ const make=(id,title,kind,condition,wide=false)=>{const get=()=>fPool(op,kind,condition);fUnit(op+'-'+id,op,title,'分数の'+word,()=>[get()],wide,'答えは約分し、必要なら帯分数にしましょう。');fMulDiv.push(get);};
+ make('proper-int','真分数'+(op==='mul'?' × ':' ÷ ')+'整数','proper-int',null,true);
+ make('int-proper','整数'+(op==='mul'?' × ':' ÷ ')+'真分数','int-proper',null,true);
+ make('proper','真分数どうしの'+word,'proper',null,true);
+ make('cancel','途中で約分する'+word,'proper',(a,b)=>op==='mul'?gcd(a[0],b[1])>1||gcd(b[0],a[1])>1:gcd(a[0],b[0])>1||gcd(a[1],b[1])>1,true);
+ make('improper','仮分数と真分数の'+word,'improper-proper',null,true);
+ make('mixed-int','帯分数と整数の'+word,'mixed-int',null,true);
+ make('mixed-proper','帯分数と真分数の'+word,'mixed-proper',null,true);
+ make('mixed','帯分数どうしの'+word,'mixed',null,true);
+}
+const fMixed=(id,title,specs)=>fUnit('mix-'+id,'mix',title,'分数の混合計算',()=>specs.map(([op,kind])=>fPool(op,kind)),true,'答えは約分し、必要なら帯分数にしましょう。');
+fMixed('same','同分母のたし算・ひき算',[['add','same'],['sub','same']]);
+fMixed('unlike','異分母のたし算・ひき算',[['add','unlike'],['sub','unlike']]);
+fMixed('muldiv','真分数のかけ算・わり算',[['mul','proper'],['div','proper']]);
+fMixed('all','分数の四則計算（混合）',[['add','unlike'],['sub','unlike'],['mul','proper'],['div','proper']]);
+fMixed('mixed','帯分数の四則計算（混合）',['add','sub','mul','div'].map(op=>[op,'mixed']));
+for(const [op,word] of [['add','たし算'],['sub','ひき算'],['mul','かけ算'],['div','わり算']]){
+ fUnit('blank-'+op,'blank','分数の'+word+'（穴埋め）','分数の穴埋め',()=>['left','right'].map(h=>fPool(op,op==='add'||op==='sub'?'unlike':'proper',fPositive,h)),true,'□に入る分数を、約分した形で書きましょう。');
+}
+fUnit('blank-all','blank','分数の四則計算（穴埋め・混合）','分数の穴埋め',()=>['add','sub','mul','div'].flatMap(op=>['left','right'].map(h=>fPool(op,'proper',fPositive,h))),true,'□に入る分数を、約分した形で書きましょう。');
+function fBasic(id,title,kind,factory,wide,instruction){
+ fUnit(id,'basic',title,'分数の基礎',()=>[randomPool(()=>{
+  const q=factory();if(!q)return null;return {...q,type:'fraction',kind,id:'f:'+kind+':'+JSON.stringify(q)};
+ },160)],wide,instruction);
+}
+fBasic('reduce','約分','reduce',()=>{const a=proper(),k=randint(2,6),v=reduceFrac(a);return {a:[a[0]*k,a[1]*k],value:v};},false,'これ以上約分できない分数にしましょう。');
+for(const [id,label,kind] of [['multiple','一方が倍数','multiple'],['coprime','分母が互いに素','coprime'],['unlike','混合','unlike']]){
+ fBasic('common-'+id,'通分（'+label+'）','common',()=>{const p=fPair(kind);if(!p)return null;const [a,b]=p,d=lcm(a[1],b[1]);return {a,b,values:[[a[0]*(d/a[1]),d],[b[0]*(d/b[1]),d]]};},true,'分母を最小公倍数にそろえましょう。');
+}
+fBasic('to-mixed','仮分数を帯分数に','convert',()=>{const a=mixed();return {a,value:reduceFrac(a),aForm:'improper',answerForm:'mixed'};},false,'帯分数に直しましょう。');
+fBasic('to-improper','帯分数を仮分数に','convert',()=>{const a=mixed();return {a,value:reduceFrac(a),aForm:'mixed',answerForm:'improper'};},false,'仮分数に直しましょう。');
+for(const part of ['numerator','denominator']){
+ fBasic('equiv-'+part,'等しい分数（'+(part==='numerator'?'分子':'分母')+'の穴埋め）','equivalent',()=>{const a=reduceFrac(proper()),k=randint(2,6);return {a,b:[a[0]*k,a[1]*k],part};},false,'□に入る数を書きましょう。');
+}
+fBasic('compare','分数の大小','compare',()=>{const a=proper(),b=proper(),c=fracDiff(a,b);return {a,b,comparison:c===0?'=':c>0?'＞':'＜'};},false,'□に ＞、＜、＝ のいずれかを書きましょう。');
+units.push(...fracUnits);
+
+const domainOf=u=>u.op==='kanji'?'kanji':u.domain||'math';
 
 function unitSection(u){
  if(u.section)return u.section;
@@ -575,12 +700,12 @@ function readState(){try{let v=JSON.parse(localStorage.getItem(STORE)||'null');i
 let data=readState();function persist(){try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){storageWarning=true;}}
 const $=id=>document.getElementById(id);const el=(tag,cls,text)=>{let node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 let op='div',unitId='div-yes',selectedStages=[2,3],count=1,questionsPerPage=100,mode='problem',current=null,pageIndex=0,dirty=false;
-let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
+let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastFraction={op:'add',unitId:'frac-add-same',questionsPerPage:100},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
 const currentDomain=()=>domainOf(unitById[unitId]);
 const isKanjiSet=set=>unitById[set?.config?.unitId]?.op==='kanji'||set?.pages?.[0]?.[0]?.type==='kanji';
 function rememberSubject(){
  const cfg={op,unitId,questionsPerPage};
- if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else lastMath=cfg;
+ if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else if(currentDomain()==='fraction')lastFraction=cfg;else lastMath=cfg;
 }
 function id(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);}
 function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
@@ -589,6 +714,7 @@ function stateConfig(){return {op,unitId,stages:selectedStages.slice(),count,que
 function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;questionsPerPage=(op==='kanji'?KANJI_COUNTS:QUESTION_COUNTS).includes(c.questionsPerPage)?c.questionsPerPage:op==='kanji'?20:100;rememberSubject();renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
 function renderSettings(){
  const japanese=op==='kanji';
+ const fraction=currentDomain()==='fraction';$('ops').classList.toggle('fraction-ops',fraction);const basic=document.querySelector('[data-op=basic]');basic.classList.toggle('hidden',!fraction);basic.disabled=!fraction;
  $('mathOpRow').classList.toggle('hidden',japanese);
  $('unitLabel').textContent=japanese?'学年':'単元';
  $('questionCounts').classList.toggle('japanese',japanese);
@@ -676,10 +802,51 @@ function makeKanjiSheet(set,index,answer=false){
  });
  sheet.append(grid);return sheet;
 }
+// Fractions use a true stacked numerator and denominator in the bundled font.
+function fractionNode(value,form='improper',part=null,show=true){
+ const [n,d]=value,root=el('span','fraction-number');
+ root.setAttribute('aria-label',part&&!show?'分数の空欄':n+'/'+d);
+ if(d===1&&!part){root.append(el('span','frac-whole',String(n)));return root;}
+ let top=n;
+ if(form==='mixed'&&n>=d&&!part){const whole=Math.floor(n/d);top=n%d;root.append(el('span','frac-whole',String(whole)));if(!top)return root;}
+ const stack=el('span','frac-stack');
+ stack.append(el('span','frac-top'+(part==='numerator'?' frac-digit-box':''),part==='numerator'&&!show?'　':String(top)),el('span','frac-bottom'+(part==='denominator'?' frac-digit-box':''),part==='denominator'&&!show?'　':String(d)));
+ root.append(stack);return root;
+}
+function fractionBlank(){const n=el('span','frac-blank');n.setAttribute('aria-label','解答欄');return n;}
+function fractionRow(row,q,answer){
+ const expr=el('span','expr fraction-expression');
+ const sym=t=>el('span','frac-symbol',t);
+ const num=(v,f)=>fractionNode(v,f);
+ const solution=(v,f='mixed')=>answer?num(v,f):fractionBlank();
+ if(q.kind==='arithmetic'){
+   if(q.hole){
+     const operand=(v,f,side)=>{
+       if(q.hole!==side)return num(v,f);
+       if(answer)return num(reduceFrac(v),'improper');
+       const space=fractionBlank();space.classList.add('frac-hole-blank');return space;
+     };
+     expr.append(operand(q.a,q.aForm,'left'),sym(symbol[q.op]),operand(q.b,q.bForm,'right'),sym('='),num(q.value,'mixed'));
+   }else{
+     expr.append(num(q.a,q.aForm),sym(symbol[q.op]),num(q.b,q.bForm),sym('='));
+     row.append(expr,solution(q.value));return;
+   }
+ }else if(q.kind==='reduce'||q.kind==='convert'){
+   expr.append(num(q.a,q.aForm),sym('→'));row.append(expr,solution(q.value,q.answerForm||'improper'));return;
+ }else if(q.kind==='common'){
+   expr.append(num(q.a),sym(','),num(q.b),sym('→'),solution(q.values[0],'improper'),sym(','),solution(q.values[1],'improper'));
+ }else if(q.kind==='equivalent'){
+   expr.append(num(q.a),sym('='),fractionNode(q.b,'improper',q.part,answer));
+ }else if(q.kind==='compare'){
+   expr.append(num(q.a),el('span','frac-compare-box',answer?q.comparison:'　'),num(q.b));
+ }
+ row.append(expr);
+}
+
 function makeSheet(set,index,answer=false){
  if(isKanjiSet(set))return makeKanjiSheet(set,index,answer);
  const page=set.pages[index],n=page.length,layout=layoutFor(set,n);
- const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';
+ const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';if(unitById[set.config?.unitId]?.domain==='fraction')sheet.dataset.fraction='true';
  sheet.style.setProperty('--sheet-cols',String(layout.cols));sheet.style.setProperty('--sheet-rows',String(layout.rows));
  sheet.setAttribute('aria-label',`${index+1}枚目 ${answer?'解答':'問題'} ${n}問`);
  const head=el('div','sheet-head'),title=printMixed(el('h3','sheet-title'),set.title+'　'+n+'問');
@@ -688,11 +855,12 @@ function makeSheet(set,index,answer=false){
  name.append(el('span','','名前：'),el('span','name-val',set.name||'　'));meta.append(name);
  const d=set.date?set.date.split('-'):null;
  meta.append(printMixed(el('span'),d?`${+d[1]}月 ${+d[2]}日`:'　　月　　日'),el('span','','時間：　　分　　秒'));
- head.append(meta);sheet.append(head);
+ head.append(meta);const instruction=unitById[set.config?.unitId]?.instruction;if(instruction)head.append(el('div','fraction-instruction',instruction));sheet.append(head);
  const grid=el('div','qgrid');
  page.forEach((q,i)=>{
    const row=el('div','q');row.append(el('span','qno',`${i+1}.`));
-   if(q.type==='blank'||q.type==='decimal-blank'){row.append(makeHoleExpression(q,answer));}
+   if(q.type==='fraction'){fractionRow(row,q,answer);}
+   else if(q.type==='blank'||q.type==='decimal-blank'){row.append(makeHoleExpression(q,answer));}
    else{
      row.append(el('span','expr',q.type==='chain'?chainFormula(q):`${q.a} ${symbol[q.op]} ${q.b} =`));
      if(answer)row.append(printMixed(el('span','answer-value'),String(q.value)+(set.remainder?' あまり '+q.remainder:'')));
@@ -714,7 +882,7 @@ $('subjects').addEventListener('click',e=>{
  const b=e.target.closest('[data-subject]');if(!b)return;
  const want=b.dataset.subject;
  if(want===currentDomain())return;
- rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:lastMath);
+ rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:lastMath);
  renderSettings();markDirty();
 });
 $('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';renderPreview();};$('answerMode').onclick=()=>{mode='answer';renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<current.pages.length){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
