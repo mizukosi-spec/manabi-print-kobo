@@ -202,7 +202,7 @@
 }
 
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.2.4</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.3.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true">算数</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
@@ -308,6 +308,99 @@ const units=[
 {id:'blank-div',op:'blank',title:'わり算の穴埋め（あまりなし）',get:()=>holeGroups(divPool('no'))},
 {id:'blank-all',op:'blank',title:'四則の穴埋め（基礎）',get:()=>[holeGroups(pair(D1,D1,'add')).flat(),holeGroups(pair(D1,D1,'sub',(a,b)=>a>=b)).flat(),holeGroups(pair(D1,D1,'mul')).flat(),holeGroups(divPool('no')).flat()]}
 ];
+// Integer expansion (1.3): stable IDs, bounded pools, more deliberate skill practice.
+const Z1=range(0,9);
+function anyCarry(a,b){while(a||b){if(a%10+b%10>=10)return true;a=Math.floor(a/10);b=Math.floor(b/10);}return false;}
+function anyBorrow(a,b){while(a||b){if(a%10<b%10)return true;a=Math.floor(a/10);b=Math.floor(b/10);}return false;}
+function skillPool(op,ad,bd,condition){
+ const [al,ah]=digitBounds(ad),[bl,bh]=digitBounds(bd);
+ const valid=(a,b)=>(op!=='sub'||a>=b)&&condition(a,b);
+ if(ad<=2&&bd<=2)return pair(range(al,ah),range(bl,bh),op,valid);
+ return randomPool(()=>{const a=randint(al,ah),b=randint(bl,bh);return valid(a,b)?makeQuestion(a,b,op):null;});
+}
+function skillGroups(op,ad,bd,kind){
+ const test=op==='add'?anyCarry:anyBorrow;
+ return (kind==='mix'?['no','yes']:[kind]).map(k=>skillPool(op,ad,bd,(a,b)=>test(a,b)===(k==='yes')));
+}
+const extension=[];
+const addUnit=(id,op,title,get,extra={})=>extension.push({id,op,title,get,...extra});
+for(const op of ['add','sub']){
+ const name=op==='add'?'くり上がり':'くり下がり',sym=op==='add'?'＋':'－';
+ addUnit(op+'-zero',op,'0をふくむ'+(op==='add'?'たし算':'ひき算'),()=>[pair(Z1,Z1,op,(a,b)=>(a===0||b===0)&&(op!=='sub'||a>=b))],{section:'0・10の計算'});
+ for(const [a,b] of (op==='add'?[[2,1],[2,2],[3,3]]:[[2,2],[3,3]])){
+   for(const kind of ['no','yes','mix']){
+     const label=kind==='no'?'なし':kind==='yes'?'あり':'あり・なし混合';
+     addUnit(op+'-'+a+b+'-'+kind+'-skill',op,a+'けた'+sym+b+'けた（'+name+label+'）',()=>skillGroups(op,a,b,kind),{section:name+'別練習',wide:a>=3});
+   }
+ }
+ addUnit(op+'-42',op,'4けた'+sym+'2けた',()=>[operandPool(op,4,2)],{wide:true,section:'3〜4けたの計算'});
+}
+addUnit('add-make10','add','10をつくるたし算',()=>[pair(Z1,Z1,'add',(a,b)=>a+b===10)],{section:'0・10の計算'});
+addUnit('sub-from10','sub','10からひくひき算',()=>[pair([10],Z1,'sub')],{section:'0・10の計算'});
+addUnit('add-tens','add','何十＋何十',()=>[pair(D1.map(n=>n*10),D1.map(n=>n*10),'add')],{section:'0・10の計算'});
+addUnit('sub-tens','sub','何十－何十',()=>[pair(D1.map(n=>n*10),D1.map(n=>n*10),'sub',(a,b)=>a>=b)],{section:'0・10の計算'});
+addUnit('sub-acrosszero','sub','0をまたぐくり下がり',()=>[pair(range(1,9).map(n=>n*100),range(11,99).filter(n=>n%10!==0),'sub',(a,b)=>a>=b)],{wide:true,section:'くり下がり別練習'});
+addUnit('mul-zero','mul','0のかけ算',()=>[pair(Z1,Z1,'mul',(a,b)=>a===0||b===0)],{section:'0・10・100の計算'});
+for(const scale of [10,100,1000]){
+ addUnit('mul-scale-'+scale,'mul','整数×'+scale,()=>[pair(D2,[scale],'mul')],{wide:scale>=100,section:'0・10・100の計算'});
+ addUnit('div-scale-'+scale,'div','整数÷'+scale+'（あまりなし）',()=>[pair(D2.map(n=>n*scale),[scale],'div')],{wide:true,section:'10・100・1000でわる'});
+}
+addUnit('mul-tens','mul','何十×何十',()=>[pair(D1.map(n=>n*10),D1.map(n=>n*10),'mul')],{wide:true,section:'0・10・100の計算'});
+for(const [a,b] of [[3,3],[4,2]])addUnit('mul-'+a+b,'mul',a+'けた×'+b+'けた',()=>[operandPool('mul',a,b)],{wide:true,section:'多けたの計算'});
+addUnit('div-zero','div','0をわるわり算',()=>[pair([0],D1,'div')],{section:'基本のわり算'});
+for(const [a,b,kinds] of [[2,1,['no','yes','mix']],[2,2,['no','yes','mix']],[3,1,['yes']],[3,2,['yes']],[4,1,['no','yes']],[4,2,['no','yes']]]){
+ for(const kind of kinds){
+  // For 2-digit ÷ 2-digit, exact products are intentionally limited to 2 digits.
+  const title=a+'けた÷'+b+'けた（'+(kind==='no'?'あまりなし':kind==='yes'?'あまりあり':'あまりあり・なし混合')+'）';
+  const get=()=>{const pool=k=>a===2?pair(D2,b===1?D1:D2,'div',(x,y)=>x>=y&&(k==='no'?x%y===0:x%y!==0)):largeDivPool(a,b,k);return (kind==='mix'?['yes','no']:[kind]).map(pool);};
+  addUnit('div-'+a+b+'-'+kind+'-skill','div',title,get,{wide:a>=3||b===2,remainder:kind!=='no',section:a===2?'2けたのわり算':'3〜4けたのわり算'});
+ }
+}
+for(const [op,a,b] of [['add',2,2],['sub',2,2],['add',3,3],['sub',3,3],['mul',2,1]]){
+ const label={add:'たし算',sub:'ひき算',mul:'かけ算'}[op],sym={add:'＋',sub:'－',mul:'×'}[op];
+ addUnit('blank-'+op+'-'+a+b,'blank',label+'の穴埋め（'+a+'けた'+sym+b+'けた）',()=>holeGroups(operandPool(op,a,b)),{wide:true,section:'多けたの穴埋め'});
+}
+addUnit('blank-div-21','blank','わり算の穴埋め（2けた÷1けた）',()=>holeGroups(pair(D2,D1,'div',(a,b)=>a%b===0)),{wide:true,section:'多けたの穴埋め'});
+// Structured expressions, never evaluated as executable source.
+function chainQuestion(kind,a,b,c){
+ const answers={sum:a+b+c,diff:a-b-c,addmul:a+b*c,paren:(a+b)*c,adddiv:a+b/c};
+ return {id:'chain:'+kind+':'+a+':'+b+':'+c,type:'chain',kind,a,b,c,value:answers[kind],remainder:0};
+}
+function chainPool(kind){
+ return randomPool(()=>{
+  let a=randint(1,9),b=randint(1,9),c=randint(1,9);
+  if(kind==='diff'){a=randint(10,20);if(a<b+c)return null;}
+  if(kind==='adddiv')b*=c;
+  return chainQuestion(kind,a,b,c);
+ });
+}
+for(const [kind,title] of [['sum','3つの数のたし算'],['diff','3つの数のひき算'],['addmul','計算の順序（たし算・かけ算）'],['paren','計算の順序（かっこ・かけ算）'],['adddiv','計算の順序（たし算・わり算）']]){
+ addUnit('mix-chain-'+kind,'mix',title,()=>[chainPool(kind)],{wide:true,section:'3つの数・計算の順序'});
+}
+addUnit('mix-chain-order','mix','計算の順序（混合）',()=>['addmul','paren','adddiv'].map(chainPool),{wide:true,section:'3つの数・計算の順序'});
+units.push(...extension);
+function unitSection(u){
+ if(u.section)return u.section;
+ if(u.op==='add'||u.op==='sub')return u.wide?'3〜4けたの計算':'基本の計算';
+ if(u.op==='mul')return u.id.startsWith('mul-')&&u.id.match(/\d/)?'多けたの計算':'九九';
+ if(u.op==='div')return u.wide?'3〜4けたのわり算':u.id==='div-21'?'2けたのわり算':'基本のわり算';
+ if(u.op==='mix')return '四則混合（1問1演算）';
+ return '基本の穴埋め';
+}
+function renderUnitOptions(select,operation){
+ const groups=new Map();
+ for(const u of units.filter(x=>x.op===operation)){
+  if(operation==='kanji'){select.add(new Option('小学'+u.grade+'年（50問）',u.id));continue;}
+  const label=unitSection(u);
+  if(!groups.has(label)){const g=document.createElement('optgroup');g.label=label;groups.set(label,g);select.append(g);}
+  groups.get(label).append(new Option(u.title,u.id));
+ }
+}
+function chainFormula(q){
+ const {a,b,c,kind}=q;
+ return ({sum:a+' + '+b+' + '+c,diff:a+' − '+b+' − '+c,addmul:a+' + '+b+' × '+c,paren:'('+a+' + '+b+') × '+c,adddiv:a+' + '+b+' ÷ '+c})[kind]+' =';
+}
+
 // Original, context-based starter bank, 50 questions per grade (300).
 // Grade allocations verified against MEXT, elementary Course of Study (2017), pp. 42–45:
 // https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf
@@ -376,7 +469,7 @@ function renderSettings(){
  document.querySelectorAll('#questionCounts button').forEach(b=>{
   const hidden=japanese&&!KANJI_COUNTS.includes(+b.dataset.questions);b.classList.toggle('hidden',hidden);b.disabled=hidden;
  });
- document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.op===op)));document.querySelectorAll('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===count)));document.querySelectorAll('button[data-questions]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.questions===questionsPerPage)));const u=$('unit');u.replaceChildren();units.filter(x=>x.op===op).forEach(x=>u.add(new Option(japanese?'小学'+x.grade+'年（50問）':x.title,x.id)));u.value=unitId;const unit=unitById[unitId];$('stageHint').textContent=unit.stages==='one'?'1つの段を選択':'2つ以上の段を選択';$('stageField').classList.toggle('hidden',!unit.stages);if(unit.stages==='one'&&selectedStages.length!==1)selectedStages=[selectedStages[0]||2];if(unit.stages==='multi'&&selectedStages.length<2)selectedStages=[selectedStages[0]||2,(selectedStages[0]===9?8:9)];$('stages').replaceChildren();D1.forEach(n=>{const b=el('button','',String(n));b.setAttribute('aria-label',n+'の段');b.setAttribute('aria-pressed',String(selectedStages.includes(n)));b.onclick=()=>{if(unit.stages==='one')selectedStages=[n];else if(selectedStages.includes(n)){if(selectedStages.length<=2){setStatus('複数の段は2つ以上選んでください。');return;}selectedStages=selectedStages.filter(x=>x!==n);}else selectedStages.push(n);renderSettings();markDirty();};$('stages').append(b);});$('date').classList.toggle('hidden',$('dateMode').value!=='fixed');}
+ document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.op===op)));document.querySelectorAll('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===count)));document.querySelectorAll('button[data-questions]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.questions===questionsPerPage)));const u=$('unit');u.replaceChildren();renderUnitOptions(u,op);u.value=unitId;const unit=unitById[unitId];$('stageHint').textContent=unit.stages==='one'?'1つの段を選択':'2つ以上の段を選択';$('stageField').classList.toggle('hidden',!unit.stages);if(unit.stages==='one'&&selectedStages.length!==1)selectedStages=[selectedStages[0]||2];if(unit.stages==='multi'&&selectedStages.length<2)selectedStages=[selectedStages[0]||2,(selectedStages[0]===9?8:9)];$('stages').replaceChildren();D1.forEach(n=>{const b=el('button','',String(n));b.setAttribute('aria-label',n+'の段');b.setAttribute('aria-pressed',String(selectedStages.includes(n)));b.onclick=()=>{if(unit.stages==='one')selectedStages=[n];else if(selectedStages.includes(n)){if(selectedStages.length<=2){setStatus('複数の段は2つ以上選んでください。');return;}selectedStages=selectedStages.filter(x=>x!==n);}else selectedStages.push(n);renderSettings();markDirty();};$('stages').append(b);});$('date').classList.toggle('hidden',$('dateMode').value!=='fixed');}
 function setStatus(s){$('status').textContent=s+(storageWarning?' 端末保存を利用できない場合があります。':'');}
 function markDirty(){dirty=true;setStatus('設定を変更しました。「プリントを作成」で反映します。');}
 function sheetTitle(unit,stages){return unit.title+(unit.stages?'（'+stages.slice().sort((a,b)=>a-b).join('・')+'の段）':'');}
@@ -473,7 +566,7 @@ function makeSheet(set,index,answer=false){
    const row=el('div','q');row.append(el('span','qno',`${i+1}.`));
    if(q.type==='blank'){row.append(makeHoleExpression(q,answer));}
    else{
-     row.append(el('span','expr',`${q.a} ${symbol[q.op]} ${q.b} =`));
+     row.append(el('span','expr',q.type==='chain'?chainFormula(q):`${q.a} ${symbol[q.op]} ${q.b} =`));
      if(answer)row.append(printMixed(el('span','answer-value'),String(q.value)+(set.remainder?' あまり '+q.remainder:'')));
      else if(set.remainder){const rem=el('span','remainder');rem.append(el('span','reply'),el('span','rem-label','あまり'),el('span','reply'));row.append(rem);}
      else row.append(el('span','reply'));
