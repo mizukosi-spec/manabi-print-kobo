@@ -782,13 +782,43 @@
  #phonePrintPanel{display:none!important}
  html.phone-print-view,body.phone-print-view{height:auto!important;width:auto!important;overflow:visible!important}
  body.phone-print-view #printArea{display:block!important;padding:0!important;margin:0!important;overflow:visible!important}
- body.phone-print-view #printArea .phone-print-page{position:relative;display:block;page:auto!important;width:210mm!important;height:296.8mm!important;overflow:hidden;margin:0!important;padding:0!important;box-shadow:none!important;break-inside:avoid;break-after:page;page-break-after:always}
- body.phone-print-view #printArea .phone-print-page[data-landscape="true"]{width:297mm!important;height:209.8mm!important}
- body.phone-print-view #printArea .phone-print-page:last-child{break-after:auto;page-break-after:auto}
- body.phone-print-view #printArea .phone-print-page>.sheet{position:absolute;top:0;left:0;transform:none!important;zoom:1!important;page:auto!important;margin:0!important;break-after:auto!important;page-break-after:auto!important}
+ /* AirPrint/WebKit may reserve its own header/footer margins even when @page
+    has zero margins. Do not fill the physical A4 height or combine a full-size
+    box with an unconditional trailing break: that can generate blank sheets.
+    Use a flow-layout zoom (not a transform on an absolute full-size sheet)
+    so pagination sees the actual, reduced content height. */
+ body.phone-print-view #printArea .phone-print-page,
+ html.apple-print-safe body:not(.phone-print-view) #printArea .set-print-page{
+   position:relative!important;display:block!important;width:auto!important;height:auto!important;
+   overflow:visible!important;margin:0!important;padding:0!important;box-sizing:border-box;
+   box-shadow:none!important;break-inside:avoid;page-break-inside:avoid;
+   break-before:auto;page-break-before:auto;break-after:auto;page-break-after:auto;
+ }
+ body.phone-print-view #printArea .phone-print-page{page:auto!important}
+ body.phone-print-view #printArea .phone-print-page + .phone-print-page,
+ html.apple-print-safe body:not(.phone-print-view) #printArea .set-print-page + .set-print-page{
+   break-before:page;page-break-before:always;
+ }
+ body.phone-print-view #printArea .phone-print-page>.sheet,
+ html.apple-print-safe body:not(.phone-print-view) #printArea .set-print-page>.sheet{
+   position:static!important;top:auto!important;left:auto!important;
+   transform:none!important;zoom:.87!important;page:auto!important;
+   margin:0 auto!important;break-before:auto!important;page-break-before:auto!important;
+   break-after:auto!important;page-break-after:auto!important;break-inside:avoid;page-break-inside:avoid;
+ }
+ /* Safari's share-menu print can start without entering the app's print view.
+    Apply the same safety margin to those sheets, including iPad desktop UA. */
+ html.apple-print-safe body:not(.phone-print-view) #printArea>.sheet{
+   position:static!important;transform:none!important;zoom:.87!important;margin:0 auto!important;
+   break-before:auto;page-break-before:auto;break-after:auto!important;page-break-after:auto!important;
+   break-inside:avoid;page-break-inside:avoid;
+ }
+ html.apple-print-safe body:not(.phone-print-view) #printArea>.sheet + .sheet{
+   break-before:page;page-break-before:always;
+ }
 }
 </style><style id="phonePaperRule"></style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.17.1</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.17.2</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -3720,7 +3750,9 @@ function recBindings(){const openGrade=()=>recOpen('grade',true);$('recordBtn').
 // Mobile print: group portrait/landscape independently so mobile print systems
 // that do not support mixed paper orientation get a uniform A4 print job.
 let phonePrintOpen=false,phonePrintScroll=0,phonePageMeta=[];
-const phonePrintDevice=()=>matchMedia('(max-width:759px), (pointer:coarse)').matches;
+const appleTouchPrint=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(appleTouchPrint())document.documentElement.classList.add('apple-print-safe');
+const phonePrintDevice=()=>appleTouchPrint()||matchMedia('(max-width:759px), (pointer:coarse)').matches;
 function sizePhonePages(){
  if(!phonePrintOpen)return;
  const w=Math.max(100,Math.min(1050,document.documentElement.clientWidth-20));
@@ -3741,8 +3773,8 @@ function renderPhonePrint(){
  }
  area.replaceChildren(frag);
  const total=indexes.length*answers.length,other=phonePageMeta.length-indexes.length;
- $('phonePrintSummary').textContent='A4'+(landscape?'横':'縦')+' · '+total+'枚'+(other?'（別の向きの'+other*answers.length+'枚は用紙を切り替えて印刷）':'');
- $('phonePaperRule').textContent='@page { size: A4 '+(landscape?'landscape':'portrait')+'; margin: 0; }';
+ $('phonePrintSummary').textContent='A4'+(landscape?'横':'縦')+' · '+total+'枚（印刷時は余白を確保）'+(other?'（別の向きの'+other*answers.length+'枚は用紙を切り替えて印刷）':'');
+ $('phonePaperRule').textContent='@page { size: A4 '+(landscape?'landscape':'portrait')+'; margin: 7mm; }';
  $('phonePrintNow').disabled=!fontsReady||!total;
  sizePhonePages();
 }
