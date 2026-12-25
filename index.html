@@ -74,16 +74,57 @@
  body:not(.fonts-ready) .print-area{display:none!important}
  body:not(.fonts-ready) .print-font-warning{display:block;padding:15mm;font:12pt sans-serif}
 }
+
+/* Integer extension: six categories, 5/10/20/50/100 questions per sheet.
+   Lower question counts leave enough space for handwriting. */
+.operation{grid-template-columns:repeat(6,minmax(0,1fr))}
+.question-choices{grid-template-columns:repeat(5,minmax(0,1fr))}
+.operation button{padding:5px 0}.operation small{white-space:nowrap;font-size:10px}
+.qgrid{grid-template-columns:repeat(var(--sheet-cols,4),minmax(0,1fr));grid-template-rows:repeat(var(--sheet-rows,25),minmax(0,1fr))}
+.sheet .blank-box{display:inline-flex;align-items:center;justify-content:center;width:7mm;height:5.5mm;border:.28mm solid #666;border-radius:.3mm;vertical-align:middle;font-family:"Manabi Nunito","Manabi Klee",sans-serif;line-height:1}
+.sheet .hole-expr{display:inline-flex;align-items:center;gap:.8mm}.sheet .hole-expr .numeric{white-space:nowrap}
+.sheet .answer-value{min-width:0}.sheet .reply{min-width:3mm}
+.sheet[data-questions="5"] .q,.sheet[data-questions="10"] .q{font-size:20pt;gap:3mm}
+.sheet[data-questions="5"] .qno,.sheet[data-questions="10"] .qno{font-size:12pt;width:10mm}
+.sheet[data-questions="5"] .reply,.sheet[data-questions="10"] .reply{height:10mm;max-width:75mm}
+.sheet[data-questions="5"] .rem-label,.sheet[data-questions="10"] .rem-label{font-size:12pt}
+.sheet[data-questions="5"] .answer-value,.sheet[data-questions="10"] .answer-value{font-size:19pt}
+.sheet[data-questions="5"] .blank-box,.sheet[data-questions="10"] .blank-box{width:16mm;height:12mm}
+.sheet[data-questions="20"] .q{font-size:16pt;gap:2mm}
+.sheet[data-questions="20"] .qno{font-size:10pt;width:8mm}
+.sheet[data-questions="20"] .reply{height:9mm;max-width:38mm}
+.sheet[data-questions="20"] .rem-label{font-size:10pt}
+.sheet[data-questions="20"] .answer-value{font-size:15pt}
+.sheet[data-questions="20"] .blank-box{width:11mm;height:9mm}
+.sheet[data-questions="50"] .q{font-size:13pt}
+.sheet[data-questions="50"] .qno{font-size:9pt;width:7mm}
+.sheet[data-questions="50"] .rem-label{font-size:8.5pt}
+.sheet[data-questions="50"] .answer-value{font-size:12pt}
+.sheet[data-questions="50"] .blank-box{width:9mm;height:6.5mm}
+.sheet[data-wide="true"] .blank-box{width:9mm}
+.sheet[data-wide="true"][data-questions="5"] .blank-box,.sheet[data-wide="true"][data-questions="10"] .blank-box{width:16mm}
+.sheet[data-wide="true"][data-questions="20"] .blank-box{width:11mm}
+@media screen and (min-width:760px) and (max-height:580px) and (min-height:430px){
+ .settings{padding:7px 10px;gap:5px}.control-row{grid-template-columns:48px minmax(0,1fr);column-gap:5px}
+ .settings .select,.settings input[type=date]{height:30px;padding:4px 6px;font-size:11px}
+ .person-controls button{min-height:30px;padding:4px 6px}
+ .person-row>label{padding-top:7px}.subfield{font-size:10px}
+ .choices button{min-height:29px;padding:3px 0;font-size:11px}
+ .operation button{min-height:32px;font-size:15px}.operation small{font-size:9px;margin-top:3px}
+ .stage-choices button{min-height:25px;padding:2px 0}.make{min-height:34px;font-size:13px}
+ .status{font-size:10px;min-height:14px}
+}
+@media screen and (max-width:759px){.operation button{min-height:43px}.operation small{font-size:10px}}
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.0.2</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.1</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row person-row"><label for="person">利用者</label><div class="control-content"><div class="person-controls"><select id="person" class="select"></select><button id="peopleBtn">名前を管理</button></div><label class="subfield"><input type="checkbox" id="printName" checked>名前を印刷する</label></div></div>
-<div class="control-row"><span class="legend">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button></div></div>
+<div class="control-row"><span class="legend">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button></div></div>
 <div class="control-row"><label for="unit">単元</label><select id="unit" class="select"></select></div>
 <div id="stageField" class="control-row hidden"><label for="stages">九九の段</label><div class="stage-control"><div id="stages" class="stage-choices" role="group" aria-label="九九の段"></div><span id="stageHint" class="sub stage-hint">複数の段を選択</span></div></div>
 <div class="control-row"><label for="dateMode">日付</label><div class="date-controls"><select id="dateMode" class="select"><option value="blank">空欄（手書き）</option><option value="today">今日の日付</option><option value="fixed">日付を指定</option></select><input type="date" id="date" class="hidden" aria-label="日付を指定"></div></div>
-<div class="control-row"><span class="legend">枚数</span><div id="counts" class="choices" role="group" aria-label="作成枚数"><button data-count="1">1枚</button><button data-count="3">3枚</button><button data-count="5">5枚</button><button data-count="10">10枚</button></div></div>
+<div class="control-row"><span class="legend">問題数</span><div id="questionCounts" class="choices question-choices" role="group" aria-label="1枚の問題数"><button data-questions="5">5問</button><button data-questions="10">10問</button><button data-questions="20">20問</button><button data-questions="50">50問</button><button data-questions="100">100問</button></div></div><div class="control-row"><span class="legend">枚数</span><div id="counts" class="choices" role="group" aria-label="作成枚数"><button data-count="1">1枚</button><button data-count="3">3枚</button><button data-count="5">5枚</button><button data-count="10">10枚</button></div></div>
 <button class="primary make" id="generate">プリントを作成</button><p id="status" class="status" role="status" aria-live="polite"></p></aside>
 <section class="preview" aria-label="印刷プレビュー"><div class="preview-head"><div><h2>印刷プレビュー</h2><div id="summary" class="sub"></div></div><div class="mode" role="group" aria-label="表示する用紙"><button id="problemMode" aria-pressed="true">問題プリント</button><button id="answerMode" aria-pressed="false">解答一覧</button></div><div class="toolbar"><button class="primary" id="printBtn" disabled>書体を準備中</button></div></div><div class="stage"><div class="screen-paper" id="screen"></div></div><div class="pager"><button id="prev" aria-label="前のページ">‹</button><span id="pageNum">1 / 1</span><button id="next" aria-label="次のページ">›</button></div></section></main>
 <div id="printArea" class="print-area"></div><div class="print-font-warning">印刷用書体を読み込み中です。画面に戻って「印刷・PDF保存」が有効になってから印刷してください。</div>
@@ -99,6 +140,39 @@ function makeQuestion(a,b,op){let value=op==='add'?a+b:op==='sub'?a-b:op==='mul'
 const D1=range(1,9),D2=range(10,99),carry=(a,b)=>a%10+b%10>=10,borrow=(a,b)=>a%10<b%10;
 const split=(arr,rule)=>[arr.filter(q=>rule(q.a,q.b)),arr.filter(q=>!rule(q.a,q.b))];
 function divPool(kind){return pair(range(1,89),range(1,9),'div',(a,b)=>a>=b&&Math.floor(a/b)<=9&&(kind==='yes'?a%b!==0:kind==='no'?a%b===0:true));}
+// Bounded random pools for multi-digit problems: do not enumerate millions
+// of operand combinations on a low-spec computer.
+const randint=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const digitBounds=n=>[n===1?1:10**(n-1),10**n-1];
+function randomPool(factory,target=240){
+ const seen=new Map();
+ for(let tries=0;tries<target*100&&seen.size<target;tries++){
+   const q=factory();if(q&&!seen.has(q.id))seen.set(q.id,q);
+ }
+ if(!seen.size)throw Error('出題条件に合う問題がありません。');
+ return [...seen.values()];
+}
+function operandPool(op,ad,bd){
+ const [al,ah]=digitBounds(ad),[bl,bh]=digitBounds(bd);
+ return randomPool(()=>{const a=randint(al,ah),b=randint(bl,bh);
+   return op==='sub'&&a<b?null:makeQuestion(a,b,op);});
+}
+function largeDivPool(ad,bd,kind='all'){
+ const [al,ah]=digitBounds(ad),[bl,bh]=digitBounds(bd);
+ return randomPool(()=>{
+   const b=randint(bl,bh),r=kind==='no'?0:kind==='yes'?(b>1?randint(1,b-1):-1):randint(0,b-1);
+   if(r<0)return null;
+   const qlo=Math.max(1,Math.ceil((al-r)/b)),qhi=Math.floor((ah-r)/b);
+   if(qhi<qlo)return null;
+   return makeQuestion(b*randint(qlo,qhi)+r,b,'div');
+ });
+}
+function holeQuestion(q,hole){
+ return {...q,id:`blank:${q.op}:${hole}:${q.a}:${q.b}`,type:'blank',hole,answer:hole==='left'?q.a:q.b};
+}
+function holeGroups(pool,side='both'){
+ return side==='both'?['left','right'].map(h=>pool.map(q=>holeQuestion(q,h))):[pool.map(q=>holeQuestion(q,side))];
+}
 const units=[
 {id:'add-1-no',op:'add',title:'1けた＋1けた（くり上がりなし）',get:()=>[pair(D1,D1,'add',(a,b)=>!carry(a,b))]},
 {id:'add-1-yes',op:'add',title:'1けた＋1けた（くり上がりあり）',get:()=>[pair(D1,D1,'add',carry)]},
@@ -118,30 +192,69 @@ const units=[
 {id:'div-yes',op:'div',title:'あまりのあるわり算',remainder:true,get:()=>[divPool('yes')]},
 {id:'div-mix',op:'div',title:'わり算（あまりあり・なし混合）',remainder:true,get:()=>[divPool('yes'),divPool('no')]},
 {id:'div-21',op:'div',title:'2けた÷1けた',remainder:true,get:()=>[pair(D2,D1,'div')]},
-{id:'div-q1',op:'div',title:'商が1けたのわり算',remainder:true,get:()=>[divPool('all')]}
+{id:'div-q1',op:'div',title:'商が1けたのわり算',remainder:true,get:()=>[divPool('all')]},
+// Extended integer calculations.
+...[[3,1],[3,2],[3,3],[4,1],[4,3],[4,4]].map(([a,b])=>({id:`add-${a}${b}`,op:'add',title:`${a}けた＋${b}けた`,wide:true,get:()=>[operandPool('add',a,b)]})),
+...[[3,1],[3,2],[3,3],[4,1],[4,3],[4,4]].map(([a,b])=>({id:`sub-${a}${b}`,op:'sub',title:`${a}けた－${b}けた`,wide:true,get:()=>[operandPool('sub',a,b)]})),
+...[[2,2],[3,1],[3,2],[4,1]].map(([a,b])=>({id:`mul-${a}${b}`,op:'mul',title:`${a}けた×${b}けた`,wide:true,get:()=>[operandPool('mul',a,b)]})),
+{id:'div-31-no',op:'div',title:'3けた÷1けた（あまりなし）',wide:true,get:()=>[largeDivPool(3,1,'no')]},
+{id:'div-31-mix',op:'div',title:'3けた÷1けた（あまりあり・なし）',wide:true,remainder:true,get:()=>[largeDivPool(3,1,'yes'),largeDivPool(3,1,'no')]},
+{id:'div-41-mix',op:'div',title:'4けた÷1けた（あまりあり・なし）',wide:true,remainder:true,get:()=>[largeDivPool(4,1,'yes'),largeDivPool(4,1,'no')]},
+{id:'div-32-no',op:'div',title:'3けた÷2けた（あまりなし）',wide:true,get:()=>[largeDivPool(3,2,'no')]},
+{id:'div-32-mix',op:'div',title:'3けた÷2けた（あまりあり・なし）',wide:true,remainder:true,get:()=>[largeDivPool(3,2,'yes'),largeDivPool(3,2,'no')]},
+{id:'div-42-mix',op:'div',title:'4けた÷2けた（あまりあり・なし）',wide:true,remainder:true,get:()=>[largeDivPool(4,2,'yes'),largeDivPool(4,2,'no')]},
+// Mixed worksheets have one operation per question; no unsignalled remainder.
+{id:'mix-addsub-1',op:'mix',title:'たし算・ひき算（1けた）',get:()=>[pair(D1,D1,'add'),pair(D1,D1,'sub',(a,b)=>a>=b)]},
+{id:'mix-addsub-2',op:'mix',title:'たし算・ひき算（2けた）',get:()=>[pair(D2,D2,'add'),pair(D2,D2,'sub',(a,b)=>a>=b)]},
+{id:'mix-muldiv',op:'mix',title:'かけ算・わり算（九九）',get:()=>[pair(D1,D1,'mul'),divPool('no')]},
+{id:'mix-basic',op:'mix',title:'四則混合（基礎）',get:()=>[pair(D1,D1,'add'),pair(D1,D1,'sub',(a,b)=>a>=b),pair(D1,D1,'mul'),divPool('no')]},
+{id:'mix-middle',op:'mix',title:'四則混合（2けた中心）',wide:true,get:()=>[pair(D2,D2,'add'),pair(D2,D2,'sub',(a,b)=>a>=b),pair(D2,D1,'mul'),divPool('no')]},
+{id:'mix-large',op:'mix',title:'四則混合（3けた中心）',wide:true,get:()=>[operandPool('add',3,3),operandPool('sub',3,3),operandPool('mul',3,1),largeDivPool(3,1,'no')]},
+// Explicit one-operand holes, always with exactly one valid answer.
+{id:'blank-add-11',op:'blank',title:'たし算の穴埋め（1けた）',get:()=>holeGroups(pair(D1,D1,'add'))},
+{id:'blank-add-21',op:'blank',title:'たし算の穴埋め（2けた＋1けた）',wide:true,get:()=>holeGroups(pair(D2,D1,'add'))},
+{id:'blank-sub-11',op:'blank',title:'ひき算の穴埋め（1けた）',get:()=>holeGroups(pair(D1,D1,'sub',(a,b)=>a>=b))},
+{id:'blank-sub-21',op:'blank',title:'ひき算の穴埋め（2けた－1けた）',wide:true,get:()=>holeGroups(pair(D2,D1,'sub',(a,b)=>a>=b))},
+{id:'blank-mul-left',op:'blank',title:'逆九九（□×数）',get:()=>holeGroups(pair(D1,D1,'mul'),'left')},
+{id:'blank-mul-right',op:'blank',title:'逆九九（数×□）',get:()=>holeGroups(pair(D1,D1,'mul'),'right')},
+{id:'blank-mul-mix',op:'blank',title:'逆九九（混合）',get:()=>holeGroups(pair(D1,D1,'mul'))},
+{id:'blank-div',op:'blank',title:'わり算の穴埋め（あまりなし）',get:()=>holeGroups(divPool('no'))},
+{id:'blank-all',op:'blank',title:'四則の穴埋め（基礎）',get:()=>[holeGroups(pair(D1,D1,'add')).flat(),holeGroups(pair(D1,D1,'sub',(a,b)=>a>=b)).flat(),holeGroups(pair(D1,D1,'mul')).flat(),holeGroups(divPool('no')).flat()]}
 ];
 const unitById=Object.fromEntries(units.map(u=>[u.id,u]));
 function shuffle(xs){let arr=xs.slice();for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
 function balancedSample(pool,n){let result=[];while(result.length<n){let batch=shuffle(pool);if(result.length&&batch.length>1&&result.at(-1).id===batch[0].id)[batch[0],batch[1]]=[batch[1],batch[0]];result.push(...batch.slice(0,n-result.length));}return result;}
 function avoidAdjacent(qs){const out=qs.slice();for(let i=1;i<out.length;i++){if(out[i].id===out[i-1].id){let j=i+1;while(j<out.length&&(out[j].id===out[i-1].id||(j+1<out.length&&out[j+1].id===out[i].id)||(j>i+1&&out[j-1].id===out[i].id)))j++;if(j<out.length)[out[i],out[j]]=[out[j],out[i]];else return null;}}return out;}
-function generatePage(unit,stages,count=100){const groups=unit.get(stages);if(!groups.length||groups.some(g=>g.length===0))throw Error('出題条件を確認してください。');const items=groups.flatMap((g,i)=>balancedSample(g,Math.floor(count/groups.length)+(i<count%groups.length?1:0)));for(let i=0;i<12;i++){const result=avoidAdjacent(shuffle(items));if(result)return result;}throw Error('問題の並び替えに失敗しました。もう一度お試しください。');}
-function makePages(unit,stages,count){let pages=[],keys=new Set();for(let i=0;i<count;i++){let page,key,tries=0;do{page=generatePage(unit,stages);key=page.map(q=>q.id).join('|');if(++tries>30)throw Error('異なるプリントを作成できませんでした。');}while(keys.has(key));keys.add(key);pages.push(page);}return pages;}
+const QUESTION_COUNTS=[5,10,20,50,100];
+function generatePage(unit,stages,count=100,prepared=null){
+ const groups=prepared||unit.get(stages);
+ if(!groups.length||groups.some(g=>g.length===0))throw Error('出題条件を確認してください。');
+ const balanced=shuffle(groups);
+ const items=balanced.flatMap((g,i)=>balancedSample(g,Math.floor(count/balanced.length)+(i<count%balanced.length?1:0)));
+ for(let i=0;i<12;i++){const result=avoidAdjacent(shuffle(items));if(result)return result;}
+ throw Error('問題の並び替えに失敗しました。もう一度お試しください。');
+}
+function makePages(unit,stages,count,questionsPerPage=100){
+ const pools=unit.get(stages),pages=[],keys=new Set();
+ for(let i=0;i<count;i++){let page,key,tries=0;do{page=generatePage(unit,stages,questionsPerPage,pools);key=page.map(q=>q.id).join('|');if(++tries>30)throw Error('異なるプリントを作成できませんでした。');}while(keys.has(key));pages.push(page);}
+ return pages;
+}
 // Storage layer. Independent, versioned keys; no network calls.
 const STORE='manabi-print-kobo-v1';let storageWarning=false;
 function readState(){try{let v=JSON.parse(localStorage.getItem(STORE)||'null');if(v&&v.schema===1&&Array.isArray(v.people)&&Array.isArray(v.history))return v;}catch(e){storageWarning=true;}return {schema:1,people:[],history:[],settings:null};}
 let data=readState();function persist(){try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){storageWarning=true;}}
 const $=id=>document.getElementById(id);const el=(tag,cls,text)=>{let node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
-let op='div',unitId='div-yes',selectedStages=[2,3],count=1,mode='problem',current=null,pageIndex=0,dirty=false;
+let op='div',unitId='div-yes',selectedStages=[2,3],count=1,questionsPerPage=100,mode='problem',current=null,pageIndex=0,dirty=false;
 function id(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);}
 function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function renderPeople(preferred){let opt=$('person');const old=preferred??opt.value;opt.replaceChildren();opt.add(new Option('選ばない（名前を空欄に）',''));data.people.forEach(p=>opt.add(new Option(p.name,p.id)));opt.value=data.people.some(p=>p.id===old)?old:'';}
-function stateConfig(){return {op,unitId,stages:selectedStages.slice(),count,personId:$('person').value,printName:$('printName').checked,dateMode:$('dateMode').value,date:$('date').value};}
-function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
-function renderSettings(){document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.op===op)));document.querySelectorAll('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===count)));const u=$('unit');u.replaceChildren();units.filter(x=>x.op===op).forEach(x=>u.add(new Option(x.title,x.id)));u.value=unitId;const unit=unitById[unitId];$('stageHint').textContent=unit.stages==='one'?'1つの段を選択':'2つ以上の段を選択';$('stageField').classList.toggle('hidden',!unit.stages);if(unit.stages==='one'&&selectedStages.length!==1)selectedStages=[selectedStages[0]||2];if(unit.stages==='multi'&&selectedStages.length<2)selectedStages=[selectedStages[0]||2,(selectedStages[0]===9?8:9)];$('stages').replaceChildren();D1.forEach(n=>{const b=el('button','',String(n));b.setAttribute('aria-label',n+'の段');b.setAttribute('aria-pressed',String(selectedStages.includes(n)));b.onclick=()=>{if(unit.stages==='one')selectedStages=[n];else if(selectedStages.includes(n)){if(selectedStages.length<=2){setStatus('複数の段は2つ以上選んでください。');return;}selectedStages=selectedStages.filter(x=>x!==n);}else selectedStages.push(n);renderSettings();markDirty();};$('stages').append(b);});$('date').classList.toggle('hidden',$('dateMode').value!=='fixed');}
+function stateConfig(){return {op,unitId,stages:selectedStages.slice(),count,questionsPerPage,personId:$('person').value,printName:$('printName').checked,dateMode:$('dateMode').value,date:$('date').value};}
+function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;questionsPerPage=QUESTION_COUNTS.includes(c.questionsPerPage)?c.questionsPerPage:100;renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
+function renderSettings(){document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.op===op)));document.querySelectorAll('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===count)));document.querySelectorAll('button[data-questions]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.questions===questionsPerPage)));const u=$('unit');u.replaceChildren();units.filter(x=>x.op===op).forEach(x=>u.add(new Option(x.title,x.id)));u.value=unitId;const unit=unitById[unitId];$('stageHint').textContent=unit.stages==='one'?'1つの段を選択':'2つ以上の段を選択';$('stageField').classList.toggle('hidden',!unit.stages);if(unit.stages==='one'&&selectedStages.length!==1)selectedStages=[selectedStages[0]||2];if(unit.stages==='multi'&&selectedStages.length<2)selectedStages=[selectedStages[0]||2,(selectedStages[0]===9?8:9)];$('stages').replaceChildren();D1.forEach(n=>{const b=el('button','',String(n));b.setAttribute('aria-label',n+'の段');b.setAttribute('aria-pressed',String(selectedStages.includes(n)));b.onclick=()=>{if(unit.stages==='one')selectedStages=[n];else if(selectedStages.includes(n)){if(selectedStages.length<=2){setStatus('複数の段は2つ以上選んでください。');return;}selectedStages=selectedStages.filter(x=>x!==n);}else selectedStages.push(n);renderSettings();markDirty();};$('stages').append(b);});$('date').classList.toggle('hidden',$('dateMode').value!=='fixed');}
 function setStatus(s){$('status').textContent=s+(storageWarning?' 端末保存を利用できない場合があります。':'');}
 function markDirty(){dirty=true;setStatus('設定を変更しました。「プリントを作成」で反映します。');}
 function sheetTitle(unit,stages){return unit.title+(unit.stages?'（'+stages.slice().sort((a,b)=>a-b).join('・')+'の段）':'');}
-function createSet(save=true){try{const c=stateConfig(),unit=unitById[c.unitId];if(c.dateMode==='fixed'&&!c.date)throw Error('日付を指定してください。');let name=c.printName?(data.people.find(p=>p.id===c.personId)?.name||''):'';let date=c.dateMode==='today'?today():c.dateMode==='fixed'?c.date:'';current={id:id(),schema:1,created:new Date().toISOString(),config:c,title:sheetTitle(unit,c.stages),name,date,remainder:!!unit.remainder,pages:makePages(unit,c.stages,c.count)};mode='problem';pageIndex=0;dirty=false;if(save){data.history.unshift(current);data.history=data.history.slice(0,20);data.settings=c;persist();}renderPreview();setStatus(`${current.pages.length}枚・${current.pages.length*100}問を作成しました。`);}catch(e){setStatus(e.message);}}
+function createSet(save=true){try{const c=stateConfig(),unit=unitById[c.unitId];if(c.dateMode==='fixed'&&!c.date)throw Error('日付を指定してください。');let name=c.printName?(data.people.find(p=>p.id===c.personId)?.name||''):'';let date=c.dateMode==='today'?today():c.dateMode==='fixed'?c.date:'';current={id:id(),schema:1,created:new Date().toISOString(),config:c,title:sheetTitle(unit,c.stages),name,date,remainder:!!unit.remainder,questionsPerPage:c.questionsPerPage,pages:makePages(unit,c.stages,c.count,c.questionsPerPage)};mode='problem';pageIndex=0;dirty=false;if(save){data.history.unshift(current);data.history=data.history.slice(0,20);data.settings=c;persist();}renderPreview();setStatus(`${current.pages.length}枚・${current.pages.reduce((sum,page)=>sum+page.length,0)}問を作成しました。`);}catch(e){setStatus(e.message);}}
 // Layout layer: screen and print use the same A4 document factory.
 const symbol={add:'+',sub:'−',mul:'×',div:'÷'};
 // Apply the rounded numerical font to numeric runs while retaining Klee One
@@ -159,7 +272,7 @@ function updateFontUI(){
  const btn=$('printBtn');
  btn.disabled=!fontsReady&&!fontLoadError;
  btn.textContent=fontsReady?'印刷・PDF保存':fontLoadError?'書体を再読込':'書体を準備中';
- if(current)$('summary').textContent=`${current.pages.length}枚 · A4縦 · 100問／枚`+(fontsReady?'':fontLoadError?' · 書体読込失敗':' · 書体読込中');
+ if(current)$('summary').textContent=`${current.pages.length}枚 · A4縦 · ${current.pages[pageIndex]?.length||current.pages[0].length}問／枚`+(fontsReady?'':fontLoadError?' · 書体読込失敗':' · 書体読込中');
 }
 async function loadPrintFonts(){
  fontsReady=false;fontLoadError=false;document.body.classList.remove('fonts-ready');updateFontUI();
@@ -173,15 +286,51 @@ async function loadPrintFonts(){
  }catch(error){fontLoadError=true;setStatus('印刷用書体を読み込めませんでした。オンラインでページを再読み込みしてください。');}
  updateFontUI();if(fontsReady)scalePreview();
 }
-function makeSheet(set,index,answer=false){const sheet=el('article','sheet');sheet.setAttribute('aria-label',`${index+1}枚目 ${answer?'解答':'問題'}`);const head=el('div','sheet-head');const title=printMixed(el('h3','sheet-title'),set.title+'　100問');if(answer)title.append(el('span','answer-tag','解答'));head.append(title);const meta=el('div','sheet-meta');const name=el('div','meta-name');name.append(el('span','','名前：'),el('span','name-val',set.name||'　'));meta.append(name);let d=set.date?set.date.split('-'):null;meta.append(printMixed(el('span'),d?`${+d[1]}月 ${+d[2]}日`:'　　月　　日'),el('span','','時間：　　分　　秒'));head.append(meta);sheet.append(head);const grid=el('div','qgrid');set.pages[index].forEach((q,i)=>{const row=el('div','q');row.append(el('span','qno',`${i+1}.`),el('span','expr',`${q.a} ${symbol[q.op]} ${q.b} =`));if(answer){row.append(printMixed(el('span','answer-value'),String(q.value)+(set.remainder?' あまり '+q.remainder:'')));}else if(set.remainder){let rem=el('span','remainder');rem.append(el('span','reply'),el('span','rem-label','あまり'),el('span','reply'));row.append(rem);}else row.append(el('span','reply'));grid.append(row);});sheet.append(grid);return sheet;}
+function layoutFor(set,n){
+ const wide=!!unitById[set.config?.unitId]?.wide;
+ const cols=n<=10?1:n<=50?2:wide?3:4;
+ return {wide,cols,rows:Math.ceil(n/cols)};
+}
+function makeHoleExpression(q,answer){
+ const node=el('span','expr hole-expr');
+ function operand(n,h){return q.hole===h?el('span','blank-box',answer?String(q.answer):''):el('span','numeric',String(n));}
+ node.append(operand(q.a,'left'),el('span','numeric',symbol[q.op]),operand(q.b,'right'),el('span','numeric','='),el('span','numeric',String(q.value)));
+ return node;
+}
+function makeSheet(set,index,answer=false){
+ const page=set.pages[index],n=page.length,layout=layoutFor(set,n);
+ const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);
+ sheet.style.setProperty('--sheet-cols',String(layout.cols));sheet.style.setProperty('--sheet-rows',String(layout.rows));
+ sheet.setAttribute('aria-label',`${index+1}枚目 ${answer?'解答':'問題'} ${n}問`);
+ const head=el('div','sheet-head'),title=printMixed(el('h3','sheet-title'),set.title+'　'+n+'問');
+ if(answer)title.append(el('span','answer-tag','解答'));head.append(title);
+ const meta=el('div','sheet-meta'),name=el('div','meta-name');
+ name.append(el('span','','名前：'),el('span','name-val',set.name||'　'));meta.append(name);
+ const d=set.date?set.date.split('-'):null;
+ meta.append(printMixed(el('span'),d?`${+d[1]}月 ${+d[2]}日`:'　　月　　日'),el('span','','時間：　　分　　秒'));
+ head.append(meta);sheet.append(head);
+ const grid=el('div','qgrid');
+ page.forEach((q,i)=>{
+   const row=el('div','q');row.append(el('span','qno',`${i+1}.`));
+   if(q.type==='blank'){row.append(makeHoleExpression(q,answer));}
+   else{
+     row.append(el('span','expr',`${q.a} ${symbol[q.op]} ${q.b} =`));
+     if(answer)row.append(printMixed(el('span','answer-value'),String(q.value)+(set.remainder?' あまり '+q.remainder:'')));
+     else if(set.remainder){const rem=el('span','remainder');rem.append(el('span','reply'),el('span','rem-label','あまり'),el('span','reply'));row.append(rem);}
+     else row.append(el('span','reply'));
+   }
+   grid.append(row);
+ });
+ sheet.append(grid);return sheet;
+}
 function scalePreview(){const node=$('screen').firstElementChild;if(!node)return;const preview=$('screen'),stage=preview.parentElement;const desktop=matchMedia('(min-width:760px) and (min-height:430px)').matches;const pageW=210*96/25.4,pageH=297*96/25.4;
 if(desktop){preview.style.height='100%';const sc=getComputedStyle(stage),availableH=stage.clientHeight-parseFloat(sc.paddingTop)-parseFloat(sc.paddingBottom);const scale=Math.min(1,preview.clientWidth/pageW,availableH/pageH);node.style.zoom=String(Math.max(.1,scale));}else{const scale=Math.min(1,preview.clientWidth/pageW);node.style.zoom=String(Math.max(.1,scale));preview.style.height=Math.ceil(pageH*scale)+'px';}}
 function preparePrint(){const area=$('printArea');area.replaceChildren();if(!current)return;current.pages.forEach((_,i)=>area.append(makeSheet(current,i,mode==='answer')));}
 function renderPreview(){if(!current)return;$('screen').replaceChildren(makeSheet(current,pageIndex,mode==='answer'));updateFontUI();$('pageNum').textContent=`${pageIndex+1} / ${current.pages.length}`;$('prev').disabled=pageIndex===0;$('next').disabled=pageIndex===current.pages.length-1;$('problemMode').setAttribute('aria-pressed',String(mode==='problem'));$('answerMode').setAttribute('aria-pressed',String(mode==='answer'));scalePreview();preparePrint();}
 function renderPeopleDialog(){const list=$('peopleList');list.replaceChildren();$('nameNotice').textContent='';data.people.forEach(p=>{let row=el('div','name-row');let input=el('input');input.type='text';input.maxLength=12;input.value=p.name;input.setAttribute('aria-label',p.name+'の名前を変更');let save=el('button','','変更'),del=el('button','danger','削除');save.onclick=()=>{const n=input.value.trim();if(!n){$('nameNotice').textContent='名前を入力してください。';return;}if(data.people.some(x=>x.id!==p.id&&x.name===n)){$('nameNotice').textContent='同じ名前が登録されています。';return;}p.name=n;persist();renderPeople();renderPeopleDialog();markDirty();};del.onclick=()=>{if(!confirm(`${p.name}を利用者一覧から削除しますか？ 作成履歴は残ります。`))return;data.people=data.people.filter(x=>x.id!==p.id);persist();renderPeople();renderPeopleDialog();markDirty();};row.append(input,save,del);list.append(row);});}
-function renderHistory(){let list=$('historyList');list.replaceChildren();if(!data.history.length){list.append(el('p','dialog-note','まだ履歴はありません。'));return;}data.history.forEach(set=>{let row=el('div','history-row'),copy=el('div','history-copy');copy.append(el('strong','',set.title),el('small','',`${set.name||'名前なし'} · ${set.pages.length}枚 · ${new Date(set.created).toLocaleString('ja-JP')}`));let open=el('button','','開く');open.onclick=()=>{current=set;applyConfig(set.config);pageIndex=0;mode='problem';dirty=false;renderPreview();$('historyDialog').close();setStatus('作成履歴から復元しました。');};row.append(copy,open);list.append(row);});}
+function renderHistory(){let list=$('historyList');list.replaceChildren();if(!data.history.length){list.append(el('p','dialog-note','まだ履歴はありません。'));return;}data.history.forEach(set=>{let row=el('div','history-row'),copy=el('div','history-copy');copy.append(el('strong','',set.title),el('small','',`${set.name||'名前なし'} · ${set.pages.length}枚 × ${set.pages[0]?.length||100}問 · ${new Date(set.created).toLocaleString('ja-JP')}`));let open=el('button','','開く');open.onclick=()=>{current=set;applyConfig(set.config);pageIndex=0;mode='problem';dirty=false;renderPreview();$('historyDialog').close();setStatus('作成履歴から復元しました。');};row.append(copy,open);list.append(row);});}
 // UI bindings.
-$('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;op=b.dataset.op;unitId=units.find(u=>u.op===op).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b){count=+b.dataset.count;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';renderPreview();};$('answerMode').onclick=()=>{mode='answer';renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<current.pages.length){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
+$('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;op=b.dataset.op;unitId=units.find(u=>u.op===op).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';renderPreview();};$('answerMode').onclick=()=>{mode='answer';renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<current.pages.length){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
 loadPrintFonts();
 // Installable app shell; native Chrome install prompt when offered.
 let deferredInstall=null;
