@@ -231,13 +231,47 @@
 .sheet[data-fraction][data-questions="50"] .frac-blank{width:16mm;height:7mm}
 .sheet[data-fraction][data-questions="100"] .frac-blank{width:10mm}
 .sheet[data-fraction][data-questions="100"] .fraction-expression .frac-blank{width:8mm}
+
+/* Fifth subject and a distinct measurement category toolbar. */
+.subject-choices{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.subject-choices button{font-size:12px;padding-inline:0}
+.operation.measure-ops{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.operation.measure-ops button{font-size:15px}
+.operation.measure-ops small{font-size:9px}
+.sheet[data-measure] .q{font-size:10.5pt;gap:1mm}
+.sheet[data-measure] .qno{width:5.7mm;font-size:8pt}
+.sheet[data-measure][data-wide="true"][data-questions="100"] .q{font-size:9.3pt;gap:.9mm}
+.measure-expression,.measure-quantity{display:inline-flex;align-items:baseline;gap:.65mm;letter-spacing:0}
+.measure-quantity{gap:.18mm}
+.measure-expression{min-width:0;flex:0 0 auto;white-space:nowrap}
+.sheet[data-measure][data-wide="true"][data-questions="100"] .measure-expression{gap:.65mm}
+.sheet[data-measure][data-wide="true"][data-questions="100"] .measure-convert .measure-blank{width:20mm}
+.measure-value{white-space:nowrap}
+.measure-unit{font-family:"Manabi Klee",sans-serif;font-size:.94em;line-height:1}
+.measure-unit sup{font-size:.72em;vertical-align:super;line-height:0}
+.measure-symbol{font-size:1em}
+.measure-blank{display:inline-block;width:12mm;height:5mm;border-bottom:.22mm solid #777;vertical-align:baseline;flex:none}
+.measure-blank.measure-short{width:7.5mm}
+.sheet[data-measure][data-questions="50"] .q{font-size:12pt}
+.sheet[data-measure][data-questions="50"] .measure-blank{width:15mm}
+.sheet[data-measure][data-questions="50"] .measure-short{width:10mm}
+.sheet[data-measure][data-questions="20"] .q{font-size:14pt;gap:1.5mm}
+.sheet[data-measure][data-questions="20"] .measure-blank{width:20mm;height:8mm}
+.sheet[data-measure][data-questions="20"] .measure-short{width:12mm}
+.sheet[data-measure][data-questions="5"] .q,.sheet[data-measure][data-questions="10"] .q{font-size:19pt;gap:2mm}
+.sheet[data-measure][data-questions="5"] .measure-blank,.sheet[data-measure][data-questions="10"] .measure-blank{width:30mm;height:12mm}
+.sheet[data-measure][data-questions="5"] .measure-short,.sheet[data-measure][data-questions="10"] .measure-short{width:18mm}
+.sheet[data-measure][data-long="true"][data-questions="100"] .measure-blank{height:3.5mm;width:14mm}
+.sheet[data-measure][data-long="true"][data-questions="100"] .measure-short{width:11mm}
+.sheet[data-measure][data-long="true"][data-questions="20"] .measure-short{width:18mm}
+@media screen and (min-width:760px) and (max-height:630px){.subject-choices button{font-size:11px}.operation.measure-ops button{font-size:14px}}
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.5.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.6.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
-<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true">算数・整数</button><button data-subject="decimal" aria-pressed="false">算数・小数</button><button data-subject="fraction" aria-pressed="false">算数・分数</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
+<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">量・測定</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
 <div class="control-row person-row"><label for="person">利用者</label><div class="control-content"><div class="person-controls"><select id="person" class="select"></select><button id="peopleBtn">名前を管理</button></div><label class="subfield"><input type="checkbox" id="printName" checked>名前を印刷する</label></div></div>
-<div class="control-row" id="mathOpRow"><span class="legend">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button><button data-op="basic" class="hidden">≡<small>基礎</small></button></div></div>
+<div class="control-row" id="mathOpRow"><span class="legend" id="opLabel">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button><button data-op="basic" class="hidden">≡<small>基礎</small></button><button data-op="length" data-measure-op class="hidden" aria-label="長さ"><span>↔</span><small>長さ</small></button><button data-op="mass" data-measure-op class="hidden" aria-label="重さ"><span>g</span><small>重さ</small></button><button data-op="capacity" data-measure-op class="hidden" aria-label="かさ"><span>L</span><small>かさ</small></button><button data-op="time" data-measure-op class="hidden" aria-label="時間"><span>時</span><small>時間</small></button><button data-op="area" data-measure-op class="hidden" aria-label="面積"><span>m²</span><small>面積</small></button><button data-op="volume" data-measure-op class="hidden" aria-label="体積"><span>m³</span><small>体積</small></button><button data-op="measuremix" data-measure-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button></div></div>
 <div class="control-row"><label id="unitLabel" for="unit">単元</label><select id="unit" class="select"></select></div>
 <div id="stageField" class="control-row hidden"><label for="stages">九九の段</label><div class="stage-control"><div id="stages" class="stage-choices" role="group" aria-label="九九の段"></div><span id="stageHint" class="sub stage-hint">複数の段を選択</span></div></div>
 <div class="control-row"><label for="dateMode">日付</label><div class="date-controls"><select id="dateMode" class="select"><option value="blank">空欄（手書き）</option><option value="today">今日の日付</option><option value="fixed">日付を指定</option></select><input type="date" id="date" class="hidden" aria-label="日付を指定"></div></div>
@@ -629,6 +663,160 @@ for(const part of ['numerator','denominator']){
 fBasic('compare','分数の大小','compare',()=>{const a=proper(),b=proper(),c=fracDiff(a,b);return {a,b,comparison:c===0?'=':c>0?'＞':'＜'};},false,'□に ＞、＜、＝ のいずれかを書きましょう。');
 units.push(...fracUnits);
 
+// Measurement engine: integer base units and exact decimal strings.
+// Unit definitions are shared by all conversion, compound and calculation pools.
+const measureFactors={
+ mm:1,cm:10,m:1000,km:1000000,
+ g:1,kg:1000,t:1000000,
+ mL:1,dL:100,L:1000,
+ '秒':1,'分':60,'時間':3600,'日':86400,'週間':604800,
+ 'mm²':1,'cm²':100,'m²':1000000,a:100000000,ha:10000000000,'km²':1000000000000,
+ 'mm³':1,'cm³':1000,'dm³':1000000,'m³':1000000000
+};
+const measurePairs={
+ length:[['cm','mm'],['m','cm'],['m','mm'],['km','m']],
+ mass:[['kg','g'],['t','kg']],
+ capacity:[['dL','mL'],['L','dL'],['L','mL']],
+ time:[['分','秒'],['時間','分'],['日','時間'],['週間','日']],
+ area:[['cm²','mm²'],['m²','cm²'],['a','m²'],['ha','a'],['ha','m²'],['km²','ha'],['km²','m²']],
+ volume:[['cm³','mm³'],['dm³','cm³'],['m³','dm³'],['m³','cm³'],['cm³','mL'],['dm³','L'],['m³','L'],['L','cm³']]
+};
+const measureLabels={length:'長さ',mass:'重さ',capacity:'かさ',time:'時間',area:'面積',volume:'体積'};
+const measureSlug=u=>({'分':'min','秒':'sec','時間':'hour','日':'day','週間':'week'}[u]||u.replace('²','2').replace('³','3'));
+const measurePairId=(a,b)=>measureSlug(a)+'-'+measureSlug(b);
+const mValue=(value,unit)=>({value:String(value),unit});
+function mQuestion(kind,left,right,extra={}){
+ const compact=items=>items.map(x=>x.value+x.unit).join(',');
+ const {pair,...details}=extra;
+ return {type:'measure',kind,left,right,...details,id:['m',kind,compact(left),details.second?compact(details.second):'',details.operation||'',right.map(x=>x.unit).join(',')].join('|')};
+}
+function measureRatio(a,b){
+ // 1 cm³ = 1 mL, 1 dm³ = 1 L, 1 m³ = 1000 L.
+ const volume=u=>u.endsWith('³')||['mL','dL','L'].includes(u);
+ const f=u=>['mL','dL','L'].includes(u)&&volume(a)&&volume(b)&&[a,b].some(x=>x.endsWith('³'))?measureFactors[u]*1000:measureFactors[u];
+ return f(a)/f(b);
+}
+function mDecimal(ticks,places){
+ const scale=10**places,whole=Math.floor(ticks/scale),fraction=String(ticks%scale).padStart(places,'0').replace(/0+$/,'');
+ return String(whole)+(fraction?'.'+fraction:'');
+}
+const measureUnits=[];
+function mUnit(id,op,title,section,get,wide=false,instruction=''){
+ const u={id:'measure-'+id,domain:'measure',op,title,section,get,wide,instruction,long:section==='量のたし算・ひき算'||id==='clock-elapsed-compound'||id==='mix-calc'};measureUnits.push(u);return u;
+}
+function mConversionPools(large,small,decimal=false){
+ const ratio=measureRatio(large,small);
+ // Equivalent units are intentionally a distinct exact-identity practice.
+ const maxLarge=Math.min(99,Math.floor(99999999/ratio));
+ let values=[];
+ if(!decimal){for(let n=1;n<=maxLarge;n++)values.push([String(n),String(n*ratio)]);}
+ else{
+   for(let places=1;places<=3;places++){
+     const scale=10**places;
+     if(ratio!==1&&ratio%scale!==0)continue;
+     // When equivalent units are used, both numbers can be decimal.
+     const max=Math.min(999,Math.floor(9999999*scale/ratio));
+     for(let n=1;n<=max;n++){
+       if(n%10===0)continue;
+       values.push([mDecimal(n,places),ratio===1?mDecimal(n,places):String(n*(ratio/scale))]);
+     }
+   }
+   // Distinct printed values, no artificially duplicated trailing zero variants.
+   values=[...new Map(values.map(v=>[v.join(':'),v])).values()];
+   if(values.length>240)values=shuffle(values).slice(0,240);
+ }
+ return [false,true].map(reverse=>values.map(([x,y])=>mQuestion('convert',[mValue(reverse?y:x,reverse?small:large)],[mValue(reverse?x:y,reverse?large:small)],{pair:[large,small],decimal})));
+}
+const measureConversionByCategory={};
+for(const [category,pairs] of Object.entries(measurePairs)){
+ const list=measureConversionByCategory[category]=[];
+ for(const [large,small] of pairs){
+   const ratio=measureRatio(large,small);
+   const base=measurePairId(large,small);
+   const title=large+' ⇔ '+small;
+   // A unit of conversion contains both directions, not a single repeated identity.
+   const u=mUnit(base+'-integer',category,title+'（整数）','単位換算（整数）',()=>mConversionPools(large,small),ratio>=10000);
+   list.push(u);
+   if(category!=='time'&&(ratio===1||ratio%10===0)){
+     const v=mUnit(base+'-decimal',category,title+'（小数を含む）','単位換算（小数）',()=>mConversionPools(large,small,true),ratio>=10000);
+     list.push(v);
+   }
+ }
+}
+function mCompoundPool(large,small,reverse){
+ const ratio=measureRatio(large,small);
+ return randomPool(()=>{
+  const a=randint(1,Math.min(30,Math.floor(99999/ratio))),b=randint(1,ratio-1),total=a*ratio+b;
+  const compound=[mValue(a,large),mValue(b,small)],single=[mValue(total,small)];
+  return mQuestion(reverse?'decompose':'compose',reverse?single:compound,reverse?compound:single,{pair:[large,small]});
+ },160);
+}
+function mCalcPool(large,small,operation){
+ const ratio=measureRatio(large,small);
+ return randomPool(()=>{
+   const a=randint(1,12),b=randint(1,ratio-1),c=randint(1,9),d=randint(1,ratio-1);
+   const x=a*ratio+b,y=c*ratio+d,result=operation==='add'?x+y:x-y;
+   if(result<0)return null;
+   return mQuestion('quantity-calc',[mValue(a,large),mValue(b,small)],[mValue(Math.floor(result/ratio),large),mValue(result%ratio,small)],{second:[mValue(c,large),mValue(d,small)],operation,pair:[large,small]});
+ },160);
+}
+const compoundPairs={length:[['cm','mm'],['m','cm'],['km','m']],mass:[['kg','g'],['t','kg']],capacity:[['dL','mL'],['L','dL'],['L','mL']],time:measurePairs.time};
+const measureCompoundByCategory={};
+for(const [category,pairs] of Object.entries(compoundPairs)){
+ const list=measureCompoundByCategory[category]=[];
+ for(const [large,small] of pairs){
+   const base=measurePairId(large,small);
+   for(const reverse of [false,true]){
+     const title=reverse?small+'を'+large+'と'+small+'で表す':large+'と'+small+'を'+small+'に直す';
+     list.push(mUnit(base+(reverse?'-decompose':'-compose'),category,title,'2つの単位',()=>[mCompoundPool(large,small,reverse)],true,reverse?'2つの単位に分けて書きましょう。':'指定された単位に直しましょう。'));
+   }
+ }
+}
+const calcPairs={length:[['cm','mm'],['m','cm'],['km','m']],mass:[['kg','g']],capacity:[['L','dL'],['L','mL']],time:[['時間','分'],['分','秒']]};
+const measureCalcByCategory={};
+for(const [category,pairs] of Object.entries(calcPairs)){
+ const list=measureCalcByCategory[category]=[];
+ for(const [large,small] of pairs)for(const operation of ['add','sub']){
+   const word=operation==='add'?'たし算':'ひき算';
+   list.push(mUnit(measurePairId(large,small)+'-'+operation,category,large+'と'+small+'の'+word,'量のたし算・ひき算',()=>[mCalcPool(large,small,operation)],true,'答えは2つの単位で書きましょう。'));
+ }
+}
+const mClock=minute=>[mValue(Math.floor(minute/60),'時'),mValue(minute%60,'分')];
+function mTimePool(kind){
+ return randomPool(()=>{
+   const start=randint(6*60,20*60),duration=randint(5,179),end=kind==='before'?start-duration:start+duration;
+   if(end<0||end>=24*60)return null;
+   if(kind==='elapsed-min'||kind==='elapsed-compound'){
+     const right=kind==='elapsed-min'?[mValue(duration,'分')]:[mValue(Math.floor(duration/60),'時間'),mValue(duration%60,'分')];
+     return mQuestion('elapsed',mClock(start),right,{second:mClock(end),format:kind});
+   }
+   return mQuestion('clock-shift',mClock(start),mClock(end),{second:[mValue(duration,'分')],operation:kind==='before'?'sub':'add'});
+ },160);
+}
+const measureTimes=[];
+for(const [kind,title,instruction] of [
+ ['elapsed-min','2つの時刻の間の時間（分）','同じ日の時刻です。経過した時間を分で書きましょう。'],
+ ['elapsed-compound','2つの時刻の間の時間（時間・分）','同じ日の時刻です。経過した時間を時間と分で書きましょう。'],
+ ['after','何分後の時刻','同じ日の24時間制で、何時何分か書きましょう。'],
+ ['before','何分前の時刻','同じ日の24時間制で、何時何分か書きましょう。']
+])measureTimes.push(mUnit('clock-'+kind,'time',title,'時刻と時間',()=>[mTimePool(kind)],true,instruction));
+// Balanced mixed worksheets choose equal numbers from each sub-pool.
+function mMixedPools(list){
+ return list.map(u=>u.get().flat());
+}
+for(const [category,label] of Object.entries(measureLabels)){
+ const list=measureConversionByCategory[category];
+ mUnit(category+'-mix',category,label+'の単位換算（混合）','まとめ',()=>mMixedPools(list),true,'指定された単位に直しましょう。');
+}
+const mAllConversions=Object.values(measureConversionByCategory).flat();
+const mMetricMixed=(id,title,filter)=>mUnit(id,'measuremix',title,'単位換算の総まとめ',()=>Object.values(measureConversionByCategory).map(list=>mMixedPools(list.filter(filter)).flat()).filter(g=>g.length),true,'指定された単位に直しましょう。');
+mMetricMixed('mix-integer','6種類の単位換算（整数）',u=>u.id.endsWith('-integer'));
+mMetricMixed('mix-decimal','5種類の単位換算（小数）',u=>u.id.endsWith('-decimal'));
+mMetricMixed('mix-all','6種類の単位換算（整数・小数混合）',()=>true);
+mUnit('mix-compound','measuremix','2つの単位の換算（混合）','単位換算の総まとめ',()=>Object.values(measureCompoundByCategory).map(list=>mMixedPools(list).flat()),true,'指定された単位に直しましょう。');
+mUnit('mix-calc','measuremix','量のたし算・ひき算（混合）','量の計算の総まとめ',()=>Object.values(measureCalcByCategory).map(list=>mMixedPools(list).flat()),true,'答えは2つの単位で書きましょう。');
+units.push(...measureUnits);
+
 const domainOf=u=>u.op==='kanji'?'kanji':u.domain||'math';
 
 function unitSection(u){
@@ -700,12 +888,12 @@ function readState(){try{let v=JSON.parse(localStorage.getItem(STORE)||'null');i
 let data=readState();function persist(){try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){storageWarning=true;}}
 const $=id=>document.getElementById(id);const el=(tag,cls,text)=>{let node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 let op='div',unitId='div-yes',selectedStages=[2,3],count=1,questionsPerPage=100,mode='problem',current=null,pageIndex=0,dirty=false;
-let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastFraction={op:'add',unitId:'frac-add-same',questionsPerPage:100},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
+let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastFraction={op:'add',unitId:'frac-add-same',questionsPerPage:100},lastMeasure={op:'length',unitId:'measure-cm-mm-integer',questionsPerPage:100},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
 const currentDomain=()=>domainOf(unitById[unitId]);
 const isKanjiSet=set=>unitById[set?.config?.unitId]?.op==='kanji'||set?.pages?.[0]?.[0]?.type==='kanji';
 function rememberSubject(){
  const cfg={op,unitId,questionsPerPage};
- if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else if(currentDomain()==='fraction')lastFraction=cfg;else lastMath=cfg;
+ if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else if(currentDomain()==='fraction')lastFraction=cfg;else if(currentDomain()==='measure')lastMeasure=cfg;else lastMath=cfg;
 }
 function id(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);}
 function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
@@ -714,7 +902,14 @@ function stateConfig(){return {op,unitId,stages:selectedStages.slice(),count,que
 function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;questionsPerPage=(op==='kanji'?KANJI_COUNTS:QUESTION_COUNTS).includes(c.questionsPerPage)?c.questionsPerPage:op==='kanji'?20:100;rememberSubject();renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
 function renderSettings(){
  const japanese=op==='kanji';
- const fraction=currentDomain()==='fraction';$('ops').classList.toggle('fraction-ops',fraction);const basic=document.querySelector('[data-op=basic]');basic.classList.toggle('hidden',!fraction);basic.disabled=!fraction;
+ const fraction=currentDomain()==='fraction',measurement=currentDomain()==='measure';
+ $('ops').classList.toggle('fraction-ops',fraction);$('ops').classList.toggle('measure-ops',measurement);
+ $('opLabel').textContent=measurement?'種類':'計算';
+ $('ops').setAttribute('aria-label',measurement?'量の種類':'計算の種類');
+ document.querySelectorAll('#ops button').forEach(b=>{
+   const show=measurement?b.hasAttribute('data-measure-op'):!b.hasAttribute('data-measure-op')&&(b.dataset.op!=='basic'||fraction);
+   b.classList.toggle('hidden',!show);b.disabled=!show;
+ });
  $('mathOpRow').classList.toggle('hidden',japanese);
  $('unitLabel').textContent=japanese?'学年':'単元';
  $('questionCounts').classList.toggle('japanese',japanese);
@@ -761,7 +956,7 @@ async function loadPrintFonts(){
 }
 function layoutFor(set,n){
  const wide=!!unitById[set.config?.unitId]?.wide;
- const cols=n<=10?1:n<=50?2:wide?3:4;
+ const long=!!unitById[set.config?.unitId]?.long;const cols=long&&n===20?1:long&&n===100?2:n<=10?1:n<=50?2:wide?3:4;
  return {wide,cols,rows:Math.ceil(n/cols)};
 }
 function makeHoleExpression(q,answer){
@@ -843,10 +1038,34 @@ function fractionRow(row,q,answer){
  row.append(expr);
 }
 
+function measurementUnit(label){
+ const node=el('span','measure-unit');
+ const match=label.match(/^(.*)([²³])$/);
+ if(match){node.append(document.createTextNode(match[1]),el('sup','',match[2]==='²'?'2':'3'));}
+ else node.textContent=label;
+ if(/^[A-Za-z]/.test(label))node.classList.add('numeric');
+ return node;
+}
+function measurementQuantity(item,answer,blank=false,short=false){
+ const group=el('span','measure-quantity');
+ if(blank&&!answer){const n=el('span','measure-blank'+(short?' measure-short':''));n.setAttribute('aria-label','解答欄');group.append(n);}
+ else group.append(el('span','numeric measure-value',item.value));
+ group.append(measurementUnit(item.unit));return group;
+}
+function measurementRow(row,q,answer){
+ const expr=el('span','expr measure-expression'+(q.kind==='convert'?' measure-convert':''));
+ const append=(items,blank=false)=>items.forEach(item=>expr.append(measurementQuantity(item,answer,blank,items.length>1)));
+ const sym=s=>expr.append(el('span','measure-symbol numeric',s));
+ append(q.left);
+ if(q.second){sym(q.kind==='elapsed'?'→':symbol[q.operation]);append(q.second);}
+ sym('=');append(q.right,true);
+ row.append(expr);
+}
+
 function makeSheet(set,index,answer=false){
  if(isKanjiSet(set))return makeKanjiSheet(set,index,answer);
  const page=set.pages[index],n=page.length,layout=layoutFor(set,n);
- const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';if(unitById[set.config?.unitId]?.domain==='fraction')sheet.dataset.fraction='true';
+ const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';if(unitById[set.config?.unitId]?.domain==='fraction')sheet.dataset.fraction='true';if(unitById[set.config?.unitId]?.domain==='measure'){sheet.dataset.measure='true';if(unitById[set.config?.unitId]?.long)sheet.dataset.long='true';}
  sheet.style.setProperty('--sheet-cols',String(layout.cols));sheet.style.setProperty('--sheet-rows',String(layout.rows));
  sheet.setAttribute('aria-label',`${index+1}枚目 ${answer?'解答':'問題'} ${n}問`);
  const head=el('div','sheet-head'),title=printMixed(el('h3','sheet-title'),set.title+'　'+n+'問');
@@ -858,8 +1077,9 @@ function makeSheet(set,index,answer=false){
  head.append(meta);const instruction=unitById[set.config?.unitId]?.instruction;if(instruction)head.append(el('div','fraction-instruction',instruction));sheet.append(head);
  const grid=el('div','qgrid');
  page.forEach((q,i)=>{
-   const row=el('div','q');row.append(el('span','qno',`${i+1}.`));
-   if(q.type==='fraction'){fractionRow(row,q,answer);}
+   const row=el('div','q');row.append(el('span','qno',q.type==='measure'?`${i+1})`:`${i+1}.`));
+   if(q.type==='measure'){measurementRow(row,q,answer);}
+   else if(q.type==='fraction'){fractionRow(row,q,answer);}
    else if(q.type==='blank'||q.type==='decimal-blank'){row.append(makeHoleExpression(q,answer));}
    else{
      row.append(el('span','expr',q.type==='chain'?chainFormula(q):`${q.a} ${symbol[q.op]} ${q.b} =`));
@@ -882,7 +1102,7 @@ $('subjects').addEventListener('click',e=>{
  const b=e.target.closest('[data-subject]');if(!b)return;
  const want=b.dataset.subject;
  if(want===currentDomain())return;
- rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:lastMath);
+ rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:lastMath);
  renderSettings();markDirty();
 });
 $('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';renderPreview();};$('answerMode').onclick=()=>{mode='answer';renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<current.pages.length){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
