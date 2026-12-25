@@ -265,13 +265,44 @@
 .sheet[data-measure][data-long="true"][data-questions="100"] .measure-short{width:11mm}
 .sheet[data-measure][data-long="true"][data-questions="20"] .measure-short{width:18mm}
 @media screen and (min-width:760px) and (max-height:630px){.subject-choices button{font-size:11px}.operation.measure-ops button{font-size:14px}}
+
+.subject-choices{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.subject-choices button{font-size:12px}
+.operation.geometry-ops{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.operation.geometry-ops button{font-size:16px}
+.operation.geometry-ops small{font-size:10px}
+.geo-grid{display:grid;grid-template-columns:repeat(var(--geo-cols),minmax(0,1fr));grid-template-rows:repeat(var(--geo-rows),minmax(0,1fr));gap:1.5mm;flex:1;min-height:0}
+.geo-item{display:flex;flex-direction:column;min-width:0;min-height:0;border:.18mm solid #b3b3b3;border-radius:1mm;padding:1.4mm 1.6mm;gap:1mm;overflow:hidden}
+.geo-question{display:flex;align-items:baseline;gap:1.2mm;min-height:4.1mm;white-space:nowrap;font-size:10.5pt;line-height:1.2}
+.geo-number{font-size:9.5pt;color:#333;flex:none}
+.geo-graphic{min-height:0;flex:1;display:flex;align-items:center;justify-content:center}
+.geo-diagram{display:block;width:100%;height:100%;max-height:100%;overflow:visible}
+.geo-edge{stroke:#222;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.geo-dash{stroke:#333;stroke-width:1.15;stroke-dasharray:4 3;fill:none}
+.geo-dimension{stroke:#333;stroke-width:1;stroke-linecap:round;fill:none}
+.geo-label{font-family:"Manabi Nunito","Manabi Klee",sans-serif;font-size:14px;font-weight:400;fill:#151515;stroke:white;stroke-width:2px;paint-order:stroke;stroke-linejoin:round}
+.geo-response{display:flex;align-items:baseline;gap:1.2mm;font-size:11pt;min-height:7mm;white-space:nowrap}
+.geo-answer-label{font-size:9.5pt}
+.geo-answer{display:block;flex:1;border-bottom:.22mm solid #777;min-height:6mm;line-height:1.2;text-align:center}
+.geo-response .measure-unit{font-size:11pt}
+.sheet[data-geometry][data-questions="20"] .geo-item{padding:1mm .8mm;gap:.65mm}
+.sheet[data-geometry][data-questions="20"] .geo-question{font-size:9pt;gap:.7mm;min-height:3.6mm}
+.sheet[data-geometry][data-questions="20"] .geo-number{font-size:8.2pt}
+.sheet[data-geometry][data-questions="20"] .geo-response{font-size:10pt;min-height:6mm;gap:.8mm}
+.sheet[data-geometry][data-questions="20"] .geo-answer{min-height:5.5mm}
+.sheet[data-geometry][data-questions="20"] .geo-answer-label{font-size:8pt}
+.sheet[data-geometry][data-questions="20"] .geo-response .measure-unit{font-size:9pt}
+.sheet[data-geometry][data-questions="5"] .geo-question{font-size:13pt}
+.sheet[data-geometry][data-questions="5"] .geo-response{font-size:14pt;min-height:11mm}
+.sheet[data-geometry][data-questions="5"] .geo-answer{min-height:10mm}
+@media screen and (min-width:760px) and (max-height:630px){.subject-choices button{font-size:11px}.operation.geometry-ops button{font-size:14px}.operation.geometry-ops small{font-size:9px}}
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.6.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.7.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
-<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">量・測定</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
+<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
 <div class="control-row person-row"><label for="person">利用者</label><div class="control-content"><div class="person-controls"><select id="person" class="select"></select><button id="peopleBtn">名前を管理</button></div><label class="subfield"><input type="checkbox" id="printName" checked>名前を印刷する</label></div></div>
-<div class="control-row" id="mathOpRow"><span class="legend" id="opLabel">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button><button data-op="basic" class="hidden">≡<small>基礎</small></button><button data-op="length" data-measure-op class="hidden" aria-label="長さ"><span>↔</span><small>長さ</small></button><button data-op="mass" data-measure-op class="hidden" aria-label="重さ"><span>g</span><small>重さ</small></button><button data-op="capacity" data-measure-op class="hidden" aria-label="かさ"><span>L</span><small>かさ</small></button><button data-op="time" data-measure-op class="hidden" aria-label="時間"><span>時</span><small>時間</small></button><button data-op="area" data-measure-op class="hidden" aria-label="面積"><span>m²</span><small>面積</small></button><button data-op="volume" data-measure-op class="hidden" aria-label="体積"><span>m³</span><small>体積</small></button><button data-op="measuremix" data-measure-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button></div></div>
+<div class="control-row" id="mathOpRow"><span class="legend" id="opLabel">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button><button data-op="basic" class="hidden">≡<small>基礎</small></button><button data-op="length" data-measure-op class="hidden" aria-label="長さ"><span>↔</span><small>長さ</small></button><button data-op="mass" data-measure-op class="hidden" aria-label="重さ"><span>g</span><small>重さ</small></button><button data-op="capacity" data-measure-op class="hidden" aria-label="かさ"><span>L</span><small>かさ</small></button><button data-op="time" data-measure-op class="hidden" aria-label="時間"><span>時</span><small>時間</small></button><button data-op="area" data-measure-op class="hidden" aria-label="面積"><span>m²</span><small>面積</small></button><button data-op="volume" data-measure-op class="hidden" aria-label="体積"><span>m³</span><small>体積</small></button><button data-op="measuremix" data-measure-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="geo-area" data-geometry-op class="hidden" aria-label="面積"><span>▱</span><small>面積</small></button><button data-op="geo-perimeter" data-geometry-op class="hidden" aria-label="周り"><span>□</span><small>周り</small></button><button data-op="geo-circle" data-geometry-op class="hidden" aria-label="円"><span>○</span><small>円</small></button><button data-op="geo-volume" data-geometry-op class="hidden" aria-label="体積"><span>立</span><small>体積</small></button><button data-op="geo-composite" data-geometry-op class="hidden" aria-label="複合"><span>⊞</span><small>複合</small></button><button data-op="geo-mix" data-geometry-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button></div></div>
 <div class="control-row"><label id="unitLabel" for="unit">単元</label><select id="unit" class="select"></select></div>
 <div id="stageField" class="control-row hidden"><label for="stages">九九の段</label><div class="stage-control"><div id="stages" class="stage-choices" role="group" aria-label="九九の段"></div><span id="stageHint" class="sub stage-hint">複数の段を選択</span></div></div>
 <div class="control-row"><label for="dateMode">日付</label><div class="date-controls"><select id="dateMode" class="select"><option value="blank">空欄（手書き）</option><option value="today">今日の日付</option><option value="fixed">日付を指定</option></select><input type="date" id="date" class="hidden" aria-label="日付を指定"></div></div>
@@ -817,6 +848,108 @@ mUnit('mix-compound','measuremix','2つの単位の換算（混合）','単位�
 mUnit('mix-calc','measuremix','量のたし算・ひき算（混合）','量の計算の総まとめ',()=>Object.values(measureCalcByCategory).map(list=>mMixedPools(list).flat()),true,'答えは2つの単位で書きましょう。');
 units.push(...measureUnits);
 
+// Geometry worksheets: question dimensions are stored with the exact answer.
+// The same dimensions drive mathematically constructed printable vector diagrams.
+const GEO_COUNTS=[5,10,20];
+const geoUnits=[];
+const geoPi=3.14;
+const geoValue=n=>String(Math.round(n*1000000)/1000000);
+function geoQuestion(shape,ask,p,style=''){
+ let a,unit='cm²',label;
+ switch(shape){
+ case 'square':a=ask==='perimeter'?p.s*4:p.s*p.s;label='正方形';break;
+ case 'rectangle':a=ask==='perimeter'?2*(p.w+p.h):p.w*p.h;label='長方形';break;
+ case 'triangle':a=p.b*p.h/2;label='三角形';break;
+ case 'triangle-sides':a=p.a+p.b+p.c;label='三角形';break;
+ case 'parallelogram':a=p.b*p.h;label='平行四辺形';break;
+ case 'trapezoid':a=(p.a+p.b)*p.h/2;label='台形';break;
+ case 'rhombus':a=p.w*p.h/2;label='ひし形';break;
+ case 'circle':a=ask==='circumference'?2*p.r*geoPi:p.r*p.r*geoPi;label='円';break;
+ case 'semicircle':a=ask==='perimeter'?p.r*geoPi+2*p.r:p.r*p.r*geoPi/2;label='半円';break;
+ case 'quartercircle':a=ask==='perimeter'?p.r*geoPi/2+2*p.r:p.r*p.r*geoPi/4;label='4分の1の円';break;
+ case 'cube':a=p.s**3;label='立方体';break;
+ case 'cuboid':a=p.w*p.h*p.d;label='直方体';break;
+ case 'l-cut':a=p.w*p.h-p.cw*p.ch;label='L字形';break;
+ case 'l-split':a=p.w1*p.h1+p.w2*p.h2;label='L字形';break;
+ case 'house':a=p.w*p.h+p.w*p.roof/2;label='複合図形';break;
+ case 'frame':a=p.w*p.h-p.iw*p.ih;label='色部分';break;
+ case 'circle-square':a=p.s*p.s-(p.s/2)**2*geoPi;label='色部分';break;
+ case 'arch':a=p.w*p.h+(p.w/2)**2*geoPi/2;label='複合図形';break;
+ case 'step-solid':a=p.d*(p.w1*p.h+(p.w-p.w1)*p.h1);label='段のある立体';break;
+ default:throw Error('図形の種類が不明です。');
+ }
+ if(ask==='volume')unit='cm³';else if(ask==='perimeter'||ask==='circumference')unit='cm';
+ const task=ask==='volume'?'体積':ask==='perimeter'?'周りの長さ':ask==='circumference'?'円周':'面積';
+ return {id:['geo',shape,ask,style,...Object.values(p)].join(':'),type:'geometry',shape,ask,p,style,answer:geoValue(a),unit,task:ask==='circumference'?'円周':label+'の'+task};
+}
+function geoUnit(id,op,title,section,get){
+ const u={id:'geo-'+id,domain:'geometry',op,title,section,get,instruction:'図の長さから求めましょう。'+((op==='geo-circle'||op==='geo-mix'&&id!=='all-volume'||op==='geo-composite'&&(id==='circle-square-area'||id==='arch-area'||id==='compound-area-all'))?'円周率は3.14とします。':'')+'（図は縮尺どおりとは限りません。）'};geoUnits.push(u);return u;
+}
+const gInt=()=>randint(3,16),gDec=()=>randint(15,95)/10;
+function gRect(decimal=false){
+ const w=(decimal?gDec:gInt)(),h=(decimal?gDec:gInt)();
+ return w>=h*.5&&h>=w*.5&&(!decimal||!Number.isInteger(w)||!Number.isInteger(h))?{w,h}:null;
+}
+const gPool=(shape,ask,factory,style='')=>()=>[randomPool(()=>{const p=factory();return p?geoQuestion(shape,ask,p,style):null;},120)];
+const gSingle=(shape,ask,key,values,style='')=>()=>[values.map(s=>geoQuestion(shape,ask,{[key]:s},style))];
+const gIntegers=range(2,32),gDecimals=range(12,98).filter(x=>x%10!==0).map(x=>x/10);
+const gMixed=(id,op,title,section,list)=>geoUnit(id,op,title,section,()=>list.flatMap(u=>u.get()));
+const areaGeo=[];
+const addArea=(id,title,section,get)=>{const u=geoUnit(id,'geo-area',title,section,get);areaGeo.push(u);return u;};
+addArea('square-area','正方形の面積','四角形',gSingle('square','area','s',gIntegers));
+addArea('square-area-dec','正方形の面積（小数）','四角形',gSingle('square','area','s',gDecimals));
+addArea('rect-area','長方形の面積','四角形',gPool('rectangle','area',()=>gRect()));
+addArea('rect-area-dec','長方形の面積（小数）','四角形',gPool('rectangle','area',()=>gRect(true)));
+const triangles=[];
+for(const style of ['acute','right','obtuse']){
+ const name={acute:'鋭角三角形',right:'直角三角形',obtuse:'鈍角三角形（高さが外側）'}[style];
+ triangles.push(addArea('tri-'+style,name+'の面積','三角形',gPool('triangle','area',()=>{const b=randint(4,18),h=style==='acute'?randint(Math.floor(b/2)+1,b+2):randint(Math.ceil(b*.5),b+2);return {b,h};},style)));
+}
+gMixed('tri-mix','geo-area','三角形の面積（混合）','三角形',triangles);
+addArea('para-area','平行四辺形の面積','四角形',gPool('parallelogram','area',()=>{const b=randint(5,18),h=randint(Math.ceil(b*.5),Math.floor(b*1.4));return {b,h,slant:(Math.random()<.5?-1:1)*Math.max(1,Math.floor(b/4))};}));
+addArea('trap-area','台形の面積','四角形',gPool('trapezoid','area',()=>{const a=randint(4,12),b=a+randint(2,8),h=randint(Math.ceil(b*.4),Math.floor(b*.85));return {a,b,h};}));
+addArea('rhombus-area','ひし形の面積','四角形',gPool('rhombus','area',()=>gRect()));
+gMixed('area-all','geo-area','基本図形の面積（混合）','まとめ',areaGeo);
+const perimeterGeo=[];
+const addPer=(id,title,get)=>{const u=geoUnit(id,'geo-perimeter',title,'周りの長さ',get);perimeterGeo.push(u);return u;};
+addPer('square-per','正方形の周りの長さ',gSingle('square','perimeter','s',gIntegers));
+addPer('rect-per','長方形の周りの長さ',gPool('rectangle','perimeter',()=>gRect()));
+addPer('rect-per-dec','長方形の周りの長さ（小数）',gPool('rectangle','perimeter',()=>gRect(true)));
+addPer('tri-per','三角形の周りの長さ',gPool('triangle-sides','perimeter',()=>{const a=randint(5,18),b=randint(4,18),c=randint(4,18);if(a+b<=c||a+c<=b||b+c<=a)return null;const x=(a*a+b*b-c*c)/(2*a),h=Math.sqrt(b*b-x*x);return x>=a*.2&&x<=a*.8&&h>=a*.45&&h<=a*1.6?{a,b,c}:null;}));
+gMixed('per-all','geo-perimeter','周りの長さ（混合）','まとめ',perimeterGeo);
+const circleGeo=[];
+const addCircle=(id,title,shape,ask,style)=>{const u=geoUnit(id,'geo-circle',title,shape==='circle'?'円':'半円・4分の1の円',gSingle(shape,ask,'r',range(2,32),style));circleGeo.push(u);return u;};
+addCircle('circle-area-r','円の面積（半径）','circle','area','radius');
+addCircle('circle-area-d','円の面積（直径）','circle','area','diameter');
+addCircle('circle-circ-r','円周（半径）','circle','circumference','radius');
+addCircle('circle-circ-d','円周（直径）','circle','circumference','diameter');
+addCircle('semi-area','半円の面積','semicircle','area','radius');
+addCircle('semi-per','半円の周りの長さ','semicircle','perimeter','radius');
+addCircle('quarter-area','4分の1の円の面積','quartercircle','area','radius');
+addCircle('quarter-per','4分の1の円の周りの長さ','quartercircle','perimeter','radius');
+gMixed('circle-all','geo-circle','円・半円・4分の1の円（混合）','まとめ',circleGeo);
+const volumeGeo=[];
+const addVol=(id,title,get)=>{const u=geoUnit(id,'geo-volume',title,'立体の体積',get);volumeGeo.push(u);return u;};
+addVol('cube-volume','立方体の体積',gSingle('cube','volume','s',gIntegers));
+addVol('cube-volume-dec','立方体の体積（小数）',gSingle('cube','volume','s',gDecimals));
+addVol('cuboid-volume','直方体の体積',gPool('cuboid','volume',()=>{const v=gRect();return v?{...v,d:randint(Math.ceil(v.w*.4),Math.ceil(v.w*.95))}:null;}));
+addVol('cuboid-volume-dec','直方体の体積（小数）',gPool('cuboid','volume',()=>{const v=gRect(true);return v?{...v,d:gDec()}:null;}));
+gMixed('volume-all','geo-volume','直方体・立方体の体積（混合）','まとめ',volumeGeo);
+const compoundGeo=[];
+const addComp=(id,title,shape,ask,factory,section='複合図形の面積')=>{const u=geoUnit(id,'geo-composite',title,section,gPool(shape,ask,factory));compoundGeo.push(u);return u;};
+addComp('l-cut-area','L字形の面積（全体から引く）','l-cut','area',()=>{const w=randint(10,20),h=randint(9,17);return {w,h,cw:randint(Math.ceil(w*.3),Math.floor(w*.65)),ch:randint(Math.ceil(h*.3),Math.floor(h*.6))};});
+addComp('l-split-area','L字形の面積（2つに分ける）','l-split','area',()=>{const w1=randint(5,10),w2=randint(4,10),h1=randint(9,16),h2=randint(Math.ceil(h1*.35),Math.floor(h1*.7));return {w1,w2,h1,h2};});
+addComp('house-area','長方形と三角形を合わせた面積','house','area',()=>{const w=randint(6,15),h=randint(4,10),roof=randint(3,8);return {w,h,roof};});
+addComp('frame-area','外側の長方形から内側を引いた面積','frame','area',()=>{const w=randint(10,20),h=randint(10,16);return {w,h,iw:randint(Math.ceil(w*.55),Math.floor(w*.75)),ih:randint(Math.ceil(h*.50),Math.floor(h*.72))};});
+addComp('circle-square-area','正方形から円を引いた面積','circle-square','area',()=>({s:randint(3,20)*2}));
+addComp('arch-area','長方形と半円を合わせた面積','arch','area',()=>({w:randint(3,12)*2,h:randint(4,15)}));
+const stepGeo=addComp('step-volume','段のある立体の体積','step-solid','volume',()=>{const w=randint(10,18),w1=randint(Math.ceil(w*.4),Math.floor(w*.65)),h=randint(9,16),h1=randint(Math.ceil(h*.4),Math.floor(h*.65));return {w,w1,h,h1,d:randint(4,10)};},'複合図形の体積');
+gMixed('compound-area-all','geo-composite','複合図形の面積（混合）','まとめ',compoundGeo.filter(u=>u!==stepGeo));
+gMixed('all-area','geo-mix','面積の総まとめ','混合問題',[...areaGeo,...circleGeo.filter(u=>u.id.includes('-area')),...compoundGeo.filter(u=>u!==stepGeo)]);
+gMixed('all-volume','geo-mix','体積の総まとめ','混合問題',[...volumeGeo,stepGeo]);
+gMixed('all','geo-mix','図形の面積・周りの長さ・体積（混合）','混合問題',[...areaGeo,...perimeterGeo,...circleGeo,...volumeGeo,...compoundGeo]);
+units.push(...geoUnits);
+
 const domainOf=u=>u.op==='kanji'?'kanji':u.domain||'math';
 
 function unitSection(u){
@@ -862,6 +995,7 @@ function generatePage(unit,stages,count=100,prepared=null){
  throw Error('問題の並び替えに失敗しました。もう一度お試しください。');
 }
 function makePages(unit,stages,count,questionsPerPage=100){
+ if(unit.domain==='geometry'&&!GEO_COUNTS.includes(questionsPerPage))throw Error('図形の問題数は5・10・20問から選んでください。');
  const pools=unit.get(stages),pages=[],keys=new Set();
  if(unit.op==='kanji'){
    // Cycle through the grade pool without repeating within a page, and use
@@ -888,35 +1022,35 @@ function readState(){try{let v=JSON.parse(localStorage.getItem(STORE)||'null');i
 let data=readState();function persist(){try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){storageWarning=true;}}
 const $=id=>document.getElementById(id);const el=(tag,cls,text)=>{let node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 let op='div',unitId='div-yes',selectedStages=[2,3],count=1,questionsPerPage=100,mode='problem',current=null,pageIndex=0,dirty=false;
-let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastFraction={op:'add',unitId:'frac-add-same',questionsPerPage:100},lastMeasure={op:'length',unitId:'measure-cm-mm-integer',questionsPerPage:100},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
+let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastFraction={op:'add',unitId:'frac-add-same',questionsPerPage:100},lastMeasure={op:'length',unitId:'measure-cm-mm-integer',questionsPerPage:100},lastGeometry={op:'geo-area',unitId:'geo-square-area',questionsPerPage:10},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
 const currentDomain=()=>domainOf(unitById[unitId]);
 const isKanjiSet=set=>unitById[set?.config?.unitId]?.op==='kanji'||set?.pages?.[0]?.[0]?.type==='kanji';
 function rememberSubject(){
  const cfg={op,unitId,questionsPerPage};
- if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else if(currentDomain()==='fraction')lastFraction=cfg;else if(currentDomain()==='measure')lastMeasure=cfg;else lastMath=cfg;
+ if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else if(currentDomain()==='fraction')lastFraction=cfg;else if(currentDomain()==='measure')lastMeasure=cfg;else if(currentDomain()==='geometry')lastGeometry=cfg;else lastMath=cfg;
 }
 function id(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);}
 function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function renderPeople(preferred){let opt=$('person');const old=preferred??opt.value;opt.replaceChildren();opt.add(new Option('選ばない（名前を空欄に）',''));data.people.forEach(p=>opt.add(new Option(p.name,p.id)));opt.value=data.people.some(p=>p.id===old)?old:'';}
 function stateConfig(){return {op,unitId,stages:selectedStages.slice(),count,questionsPerPage,personId:$('person').value,printName:$('printName').checked,dateMode:$('dateMode').value,date:$('date').value};}
-function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;questionsPerPage=(op==='kanji'?KANJI_COUNTS:QUESTION_COUNTS).includes(c.questionsPerPage)?c.questionsPerPage:op==='kanji'?20:100;rememberSubject();renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
+function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;questionsPerPage=(op==='kanji'?KANJI_COUNTS:currentDomain()==='geometry'?GEO_COUNTS:QUESTION_COUNTS).includes(c.questionsPerPage)?c.questionsPerPage:op==='kanji'?20:currentDomain()==='geometry'?10:100;rememberSubject();renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
 function renderSettings(){
  const japanese=op==='kanji';
- const fraction=currentDomain()==='fraction',measurement=currentDomain()==='measure';
- $('ops').classList.toggle('fraction-ops',fraction);$('ops').classList.toggle('measure-ops',measurement);
- $('opLabel').textContent=measurement?'種類':'計算';
- $('ops').setAttribute('aria-label',measurement?'量の種類':'計算の種類');
+ const fraction=currentDomain()==='fraction',measurement=currentDomain()==='measure',geometry=currentDomain()==='geometry';
+ $('ops').classList.toggle('fraction-ops',fraction);$('ops').classList.toggle('measure-ops',measurement);$('ops').classList.toggle('geometry-ops',geometry);
+ $('opLabel').textContent=measurement||geometry?'種類':'計算';
+ $('ops').setAttribute('aria-label',measurement?'量の種類':geometry?'図形の種類':'計算の種類');
  document.querySelectorAll('#ops button').forEach(b=>{
-   const show=measurement?b.hasAttribute('data-measure-op'):!b.hasAttribute('data-measure-op')&&(b.dataset.op!=='basic'||fraction);
+   const show=geometry?b.hasAttribute('data-geometry-op'):measurement?b.hasAttribute('data-measure-op'):!b.hasAttribute('data-measure-op')&&!b.hasAttribute('data-geometry-op')&&(b.dataset.op!=='basic'||fraction);
    b.classList.toggle('hidden',!show);b.disabled=!show;
  });
  $('mathOpRow').classList.toggle('hidden',japanese);
  $('unitLabel').textContent=japanese?'学年':'単元';
- $('questionCounts').classList.toggle('japanese',japanese);
- if(japanese&&!KANJI_COUNTS.includes(questionsPerPage))questionsPerPage=20;
+ $('questionCounts').classList.toggle('japanese',japanese||geometry);
+ if(japanese&&!KANJI_COUNTS.includes(questionsPerPage))questionsPerPage=20;else if(geometry&&!GEO_COUNTS.includes(questionsPerPage))questionsPerPage=10;
  document.querySelectorAll('#subjects button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.subject===currentDomain())));
  document.querySelectorAll('#questionCounts button').forEach(b=>{
-  const hidden=japanese&&!KANJI_COUNTS.includes(+b.dataset.questions);b.classList.toggle('hidden',hidden);b.disabled=hidden;
+  const hidden=(japanese&&!KANJI_COUNTS.includes(+b.dataset.questions))||(geometry&&!GEO_COUNTS.includes(+b.dataset.questions));b.classList.toggle('hidden',hidden);b.disabled=hidden;
  });
  document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.op===op)));document.querySelectorAll('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===count)));document.querySelectorAll('button[data-questions]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.questions===questionsPerPage)));const u=$('unit');u.replaceChildren();renderUnitOptions(u,op,currentDomain());u.value=unitId;const unit=unitById[unitId];$('stageHint').textContent=unit.stages==='one'?'1つの段を選択':'2つ以上の段を選択';$('stageField').classList.toggle('hidden',!unit.stages);if(unit.stages==='one'&&selectedStages.length!==1)selectedStages=[selectedStages[0]||2];if(unit.stages==='multi'&&selectedStages.length<2)selectedStages=[selectedStages[0]||2,(selectedStages[0]===9?8:9)];$('stages').replaceChildren();D1.forEach(n=>{const b=el('button','',String(n));b.setAttribute('aria-label',n+'の段');b.setAttribute('aria-pressed',String(selectedStages.includes(n)));b.onclick=()=>{if(unit.stages==='one')selectedStages=[n];else if(selectedStages.includes(n)){if(selectedStages.length<=2){setStatus('複数の段は2つ以上選んでください。');return;}selectedStages=selectedStages.filter(x=>x!==n);}else selectedStages.push(n);renderSettings();markDirty();};$('stages').append(b);});$('date').classList.toggle('hidden',$('dateMode').value!=='fixed');}
 function setStatus(s){$('status').textContent=s+(storageWarning?' 端末保存を利用できない場合があります。':'');}
@@ -1062,10 +1196,174 @@ function measurementRow(row,q,answer){
  row.append(expr);
 }
 
+const GNS='http://www.w3.org/2000/svg';
+function gNode(svg,tag,attrs={},value){
+ const n=document.createElementNS(GNS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=value;svg.append(n);return n;
+}
+const gP=(x,y)=>[x,y],gMid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const gPoints=ps=>ps.map(p=>p.join(',')).join(' ');
+function gLine(svg,a,b,dashed=false,light=false){
+ return gNode(svg,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:dashed?'geo-dash':light?'geo-dimension':'geo-edge'});
+}
+function gPoly(svg,ps,fill='white'){return gNode(svg,'polygon',{points:gPoints(ps),fill,class:'geo-edge'});}
+function gPath(svg,d,fill='white'){return gNode(svg,'path',{d,fill,class:'geo-edge'});}
+function gText(svg,point,key,value,anchor='middle'){
+ return gNode(svg,'text',{x:point[0],y:point[1],class:'geo-label','text-anchor':anchor,'dominant-baseline':'middle','data-dimension':key,'data-value':String(value)},geoValue(value)+' cm');
+}
+function gDot(svg,p){gNode(svg,'circle',{cx:p[0],cy:p[1],r:2.25,fill:'#222'});}
+function gRight(svg,p,dx=1,dy=-1){
+ const k=7;gNode(svg,'polyline',{points:gPoints([[p[0]+dx*k,p[1]],[p[0]+dx*k,p[1]+dy*k],[p[0],p[1]+dy*k]]),fill:'none',class:'geo-dimension'});
+}
+function gFit(ps,box=[44,16,132,95]){
+ const xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+ const scale=Math.min(box[2]/Math.max(.01,maxX-minX),box[3]/Math.max(.01,maxY-minY));
+ const ox=box[0]+(box[2]-(maxX-minX)*scale)/2-minX*scale,oy=box[1]+(box[3]-(maxY-minY)*scale)/2-minY*scale;
+ return p=>[p[0]*scale+ox,p[1]*scale+oy];
+}
+function gBottom(svg,a,b,key,val,dy=11){const m=gMid(a,b);gText(svg,[m[0],m[1]+dy],key,val);}
+function gTop(svg,a,b,key,val,dy=10){const m=gMid(a,b);gText(svg,[m[0],m[1]-dy],key,val);}
+function gLeft(svg,a,b,key,val,dx=6){const m=gMid(a,b);gText(svg,[m[0]-dx,m[1]],key,val,'end');}
+function gRightLabel(svg,a,b,key,val,dx=6){const m=gMid(a,b);gText(svg,[m[0]+dx,m[1]],key,val,'start');}
+function gHorizontalDim(svg,a,b,y,key,val){
+ const p=[a[0],y],q=[b[0],y];gLine(svg,p,q,false,true);gLine(svg,[p[0],y-3],[p[0],y+3],false,true);gLine(svg,[q[0],y-3],[q[0],y+3],false,true);gBottom(svg,p,q,key,val,10);
+}
+function gVerticalDim(svg,a,b,x,key,val,side='right'){
+ const p=[x,a[1]],q=[x,b[1]];gLine(svg,p,q,false,true);gLine(svg,[x-3,p[1]],[x+3,p[1]],false,true);gLine(svg,[x-3,q[1]],[x+3,q[1]],false,true);
+ if(side==='right')gRightLabel(svg,p,q,key,val,5);else gLeft(svg,p,q,key,val,5);
+}
+function geoRectDiagram(svg,q){
+ const {p,shape}=q,w=shape==='square'?p.s:p.w,h=shape==='square'?p.s:p.h;
+ const pts=[[0,0],[w,0],[w,h],[0,h]],f=gFit(pts,[52,17,116,90]),[tl,tr,br,bl]=pts.map(f);
+ gPoly(svg,[tl,tr,br,bl]);gRight(svg,bl,1,-1);
+ gBottom(svg,bl,br,shape==='square'?'s':'w',w);
+ if(shape!=='square')gLeft(svg,tl,bl,'h',h);
+}
+function geoTriangleDiagram(svg,q){
+ const p=q.p,b=p.b,h=p.h;
+ if(q.shape==='triangle-sides'){
+   const x=(p.a*p.a+p.b*p.b-p.c*p.c)/(2*p.a),height=Math.sqrt(p.b*p.b-x*x),raw=[[0,height],[p.a,height],[x,0]],f=gFit(raw,[58,17,104,89]),[l,r,t]=raw.map(f);
+   gPoly(svg,[l,r,t]);gBottom(svg,l,r,'a',p.a);gLeft(svg,l,t,'b',p.b,8);gRightLabel(svg,t,r,'c',p.c,8);return;
+ }
+ const offset=q.style==='right'?0:q.style==='obtuse'?-Math.max(1,Math.floor(b/3)):b/2;
+ const raw=[[0,h],[b,h],[offset,0],[offset,h]],f=gFit(raw,[47,17,126,90]),[l,r,t,foot]=raw.map(f);
+ gPoly(svg,[l,r,t]);gBottom(svg,l,r,'b',b,12);
+ if(q.style==='obtuse')gLine(svg,foot,l,true);
+ if(q.style!=='right')gLine(svg,t,foot,true);
+ gRight(svg,foot,q.style==='obtuse'?1:1,-1);
+ if(q.style==='right'||q.style==='obtuse')gLeft(svg,t,foot,'h',h,6);
+ else gRightLabel(svg,t,foot,'h',h,6);
+}
+function geoParallelogram(svg,q){
+ const {b,h,slant}=q.p,raw=[[slant,0],[b+slant,0],[b,h],[0,h]],f=gFit(raw,[43,17,134,90]),[tl,tr,br,bl]=raw.map(f);
+ gPoly(svg,[tl,tr,br,bl]);const roof=slant>0?tl:tr,foot=f([slant>0?slant:b+slant,h]);
+ gLine(svg,roof,foot,true);gRight(svg,foot,slant>0?1:-1,-1);gBottom(svg,bl,br,'b',b);if(slant>0)gRightLabel(svg,roof,foot,'h',h,5);else gLeft(svg,roof,foot,'h',h,5);
+}
+function geoTrapezoid(svg,q){
+ const {a,b,h}=q.p,left=(b-a)/2,raw=[[left,0],[left+a,0],[b,h],[0,h]],f=gFit(raw,[40,24,140,81]),[tl,tr,br,bl]=raw.map(f);
+ gPoly(svg,[tl,tr,br,bl]);gTop(svg,tl,tr,'a',a,10);gBottom(svg,bl,br,'b',b,11);const foot=f([left,h]);gLine(svg,tl,foot,true);gRight(svg,foot,1,-1);gRightLabel(svg,tl,foot,'h',h,5);
+}
+function geoRhombus(svg,q){
+ const {w,h}=q.p,raw=[[w/2,0],[w,h/2],[w/2,h],[0,h/2]],f=gFit(raw,[40,13,122,87]),[t,r,b,l]=raw.map(f);
+ gPoly(svg,[t,r,b,l]);gLine(svg,l,r,true);gLine(svg,t,b,true);gRight(svg,gMid(t,b),1,-1);
+ gHorizontalDim(svg,l,r,b[1]+7,'w',w);gVerticalDim(svg,t,b,r[0]+8,'h',h);
+}
+function geoCircleDiagram(svg,q){
+ const r=q.p.r;
+ if(q.shape==='circle'){
+  const center=[110,66],radius=47,left=[63,66],right=[157,66];
+  gNode(svg,'circle',{cx:center[0],cy:center[1],r:radius,fill:'white',class:'geo-edge'});
+  if(q.style==='diameter'){gLine(svg,left,right,false,true);gText(svg,[110,54],'diameter',2*r);}
+  else{gLine(svg,center,right,false,true);gText(svg,[134,54],'r',r);}
+  gDot(svg,center);
+ }else if(q.shape==='semicircle'){
+  const cx=110,cy=96,R=61;
+  gPath(svg,`M ${cx-R} ${cy} A ${R} ${R} 0 0 1 ${cx+R} ${cy} Z`);
+  gDot(svg,[cx,cy]);gHorizontalDim(svg,[cx,cy],[cx+R,cy],cy+8,'r',r);
+ }else{
+  const cx=70,cy=106,R=84;
+  gPath(svg,`M ${cx} ${cy} L ${cx} ${cy-R} A ${R} ${R} 0 0 1 ${cx+R} ${cy} Z`);
+  gRight(svg,[cx,cy],1,-1);gDot(svg,[cx,cy]);gBottom(svg,[cx,cy],[cx+R,cy],'r',r,12);
+ }
+}
+function geoFlatComposite(svg,q){
+ const p=q.p,shape=q.shape;
+ if(shape==='l-cut'){
+  const {w,h,cw,ch}=p,raw=[[0,0],[w-cw,0],[w-cw,ch],[w,ch],[w,h],[0,h]],f=gFit(raw,[49,31,127,76]),v=raw.map(f);
+  gPoly(svg,v,'#ededed');gBottom(svg,v[5],v[4],'w',w,12);gLeft(svg,v[0],v[5],'h',h);
+  const rightTop=f([w,0]);gHorizontalDim(svg,v[1],rightTop,v[1][1]-10,'cw',cw);
+  // Put the horizontal cut-out dimension above the line, not on the notch.
+  const last=svg.lastElementChild;last.setAttribute('y',v[1][1]-17);
+  gVerticalDim(svg,rightTop,v[3],v[3][0]+4,'ch',ch);
+ }else if(shape==='l-split'){
+  const {w1,w2,h1,h2}=p,raw=[[0,0],[w1,0],[w1,h1-h2],[w1+w2,h1-h2],[w1+w2,h1],[0,h1]],f=gFit(raw,[49,24,127,84]),v=raw.map(f),split=f([w1,h1]);
+  gPoly(svg,v,'#ededed');gLine(svg,v[2],split,true);gTop(svg,v[0],v[1],'w1',w1);gBottom(svg,split,v[4],'w2',w2);gLeft(svg,v[0],v[5],'h1',h1);gRightLabel(svg,v[3],v[4],'h2',h2);
+ }else if(shape==='house'){
+  const {w,h,roof}=p,raw=[[0,roof],[w/2,0],[w,roof],[w,h+roof],[0,h+roof]],f=gFit(raw,[43,14,134,95]),v=raw.map(f),foot=f([w/2,roof]);
+  gPoly(svg,v,'#ededed');gLine(svg,v[0],v[2],true);gLine(svg,v[1],foot,true);gRight(svg,foot,1,-1);gBottom(svg,v[4],v[3],'w',w,11);gLeft(svg,v[0],v[4],'h',h);gRightLabel(svg,v[1],foot,'roof',roof,5);
+ }else if(shape==='frame'){
+  const {w,h,iw,ih}=p,raw=[[0,0],[w,0],[w,h],[0,h]],f=gFit(raw,[45,16,130,92]),v=raw.map(f),x=(w-iw)/2,y=(h-ih)/2,inner=[[x,y],[x+iw,y],[x+iw,y+ih],[x,y+ih]].map(f);
+  gPoly(svg,v,'#dedede');gPoly(svg,inner,'white');gBottom(svg,v[3],v[2],'w',w,12);gLeft(svg,v[0],v[3],'h',h);
+  gTop(svg,inner[0],inner[1],'iw',iw,8);gRightLabel(svg,inner[1],inner[2],'ih',ih,4);
+ }else if(shape==='circle-square'){
+  const s=p.s,raw=[[0,0],[s,0],[s,s],[0,s]],f=gFit(raw,[48,15,124,94]),v=raw.map(f),c=f([s/2,s/2]);
+  gPoly(svg,v,'#dedede');gNode(svg,'circle',{cx:c[0],cy:c[1],r:(v[1][0]-v[0][0])/2,fill:'white',class:'geo-edge'});gBottom(svg,v[3],v[2],'s',s,12);
+ }else if(shape==='arch'){
+  const {w,h}=p,raw=[[0,0],[w,h+w/2]],f=gFit(raw,[43,14,134,95]),l=f([0,w/2]),r=f([w,w/2]),bl=f([0,h+w/2]),br=f([w,h+w/2]),R=(r[0]-l[0])/2;
+  gPath(svg,`M ${bl.join(' ')} L ${l.join(' ')} A ${R} ${R} 0 0 1 ${r.join(' ')} L ${br.join(' ')} Z`,'#ededed');gLine(svg,l,r,true);gBottom(svg,bl,br,'w',w);gLeft(svg,l,bl,'h',h);
+ }
+}
+function geoSolidDiagram(svg,q){
+ const {p,shape}=q;
+ const w=shape==='cube'?p.s:p.w,h=shape==='cube'?p.s:p.h,d=shape==='cube'?p.s:p.d;
+ const step=shape==='step-solid',front=step?[[0,0],[w,0],[w,p.h1],[p.w1,p.h1],[p.w1,h],[0,h]]:[[0,0],[w,0],[w,h],[0,h]];
+ // Orthographic oblique projection, with depth shown as a receding vector.
+ const proj=(xy,z)=>[xy[0]+.56*z,-xy[1]-.40*z];
+ const rawF=front.map(xy=>proj(xy,0)),rawB=front.map(xy=>proj(xy,d)),f=gFit([...rawF,...rawB],[51,25,116,83]),F=rawF.map(f),B=rawB.map(f);
+ if(step){
+   // Visible top faces and right-facing faces of the extruded L-shaped front.
+   for(const [i,j,color] of [[1,2,'#e7e7e7'],[2,3,'#f2f2f2'],[3,4,'#e7e7e7'],[4,5,'#f2f2f2']])gPoly(svg,[F[i],F[j],B[j],B[i]],color);
+   gPoly(svg,F,'white');
+   gBottom(svg,F[0],F[1],'w',w,13);gLeft(svg,F[0],F[5],'h',h);
+   gTop(svg,B[4],B[5],'w1',p.w1,10);
+   // Low height is labelled on the front side, away from the depth dimension.
+   const m=gMid(F[1],F[2]);gText(svg,[m[0]-5,m[1]],'h1',p.h1,'end');
+   const z=gMid(F[1],B[1]);gText(svg,[z[0]+6,z[1]+8],'d',d,'start');
+ }else{
+   gPoly(svg,[F[1],F[2],B[2],B[1]],'#e7e7e7');gPoly(svg,[F[2],F[3],B[3],B[2]],'#f2f2f2');gPoly(svg,F,'white');
+   if(shape==='cube')gBottom(svg,F[0],F[1],'s',w,12);
+   else{
+     gBottom(svg,F[0],F[1],'w',w,12);gLeft(svg,F[0],F[3],'h',h);
+     const z=gMid(F[1],B[1]);gText(svg,[z[0]+5,z[1]+8],'d',d,'start');
+   }
+ }
+}
+function geoDiagram(q){
+ const svg=document.createElementNS(GNS,'svg');svg.setAttribute('viewBox','0 0 220 140');svg.setAttribute('class','geo-diagram');svg.setAttribute('role','img');
+ svg.setAttribute('aria-label',q.task+'の図　'+Object.entries(q.p).filter(([k])=>k!=='slant').map(([k,v])=>geoValue(v)+'cm').join('、'));
+ if(q.shape==='square'||q.shape==='rectangle')geoRectDiagram(svg,q);
+ else if(q.shape.startsWith('triangle'))geoTriangleDiagram(svg,q);
+ else if(q.shape==='parallelogram')geoParallelogram(svg,q);
+ else if(q.shape==='trapezoid')geoTrapezoid(svg,q);
+ else if(q.shape==='rhombus')geoRhombus(svg,q);
+ else if(['circle','semicircle','quartercircle'].includes(q.shape))geoCircleDiagram(svg,q);
+ else if(['cube','cuboid','step-solid'].includes(q.shape))geoSolidDiagram(svg,q);
+ else geoFlatComposite(svg,q);
+ return svg;
+}
+function geometryItem(q,i,answer){
+ const item=el('div','geo-item'),question=el('div','geo-question');
+ question.append(el('span','geo-number numeric',String(i+1)+')'),el('span','geo-task',q.task));
+ const graphic=el('div','geo-graphic');graphic.append(geoDiagram(q));
+ const bottom=el('div','geo-response');
+ const line=el('span','geo-answer numeric',answer?q.answer:'');
+ bottom.append(el('span','geo-answer-label','答え'),line,measurementUnit(q.unit));
+ item.append(question,graphic,bottom);return item;
+}
+
 function makeSheet(set,index,answer=false){
  if(isKanjiSet(set))return makeKanjiSheet(set,index,answer);
  const page=set.pages[index],n=page.length,layout=layoutFor(set,n);
- const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';if(unitById[set.config?.unitId]?.domain==='fraction')sheet.dataset.fraction='true';if(unitById[set.config?.unitId]?.domain==='measure'){sheet.dataset.measure='true';if(unitById[set.config?.unitId]?.long)sheet.dataset.long='true';}
+ const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='geometry')sheet.dataset.geometry='true';if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';if(unitById[set.config?.unitId]?.domain==='fraction')sheet.dataset.fraction='true';if(unitById[set.config?.unitId]?.domain==='measure'){sheet.dataset.measure='true';if(unitById[set.config?.unitId]?.long)sheet.dataset.long='true';}
  sheet.style.setProperty('--sheet-cols',String(layout.cols));sheet.style.setProperty('--sheet-rows',String(layout.rows));
  sheet.setAttribute('aria-label',`${index+1}枚目 ${answer?'解答':'問題'} ${n}問`);
  const head=el('div','sheet-head'),title=printMixed(el('h3','sheet-title'),set.title+'　'+n+'問');
@@ -1075,6 +1373,10 @@ function makeSheet(set,index,answer=false){
  const d=set.date?set.date.split('-'):null;
  meta.append(printMixed(el('span'),d?`${+d[1]}月 ${+d[2]}日`:'　　月　　日'),el('span','','時間：　　分　　秒'));
  head.append(meta);const instruction=unitById[set.config?.unitId]?.instruction;if(instruction)head.append(el('div','fraction-instruction',instruction));sheet.append(head);
+ if(sheet.dataset.geometry==='true'){
+   const g=el('div','geo-grid');const cols=n===20?4:2,rows=Math.ceil(n/cols);g.style.setProperty('--geo-cols',cols);g.style.setProperty('--geo-rows',rows);
+   page.forEach((q,i)=>g.append(geometryItem(q,i,answer)));sheet.append(g);return sheet;
+ }
  const grid=el('div','qgrid');
  page.forEach((q,i)=>{
    const row=el('div','q');row.append(el('span','qno',q.type==='measure'?`${i+1})`:`${i+1}.`));
@@ -1102,7 +1404,7 @@ $('subjects').addEventListener('click',e=>{
  const b=e.target.closest('[data-subject]');if(!b)return;
  const want=b.dataset.subject;
  if(want===currentDomain())return;
- rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:lastMath);
+ rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:want==='geometry'?lastGeometry:lastMath);
  renderSettings();markDirty();
 });
 $('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';renderPreview();};$('answerMode').onclick=()=>{mode='answer';renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<current.pages.length){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
