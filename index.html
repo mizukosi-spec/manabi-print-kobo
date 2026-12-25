@@ -330,13 +330,51 @@
 .sheet[data-angle][data-questions="5"] .geo-answer{min-height:9mm}
 .sheet[data-angle][data-questions="5"] .angle-draw-note{font-size:10.5pt}
 @media screen and (min-width:760px) and (max-height:630px){.subject-choices{gap:2px}.subject-choices button{font-size:10.5px}}
+
+.subject-choices{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.subject-choices button{font-size:11.5px}
+.operation.rel-ops{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.operation.rel-ops button{font-size:16px}
+.operation.rel-ops small{font-size:10px}
+.rel-grid{gap:1.6mm}
+.rel-item{padding:1.3mm 1.5mm;gap:.8mm}
+.rel-question{font-size:10.3pt;white-space:normal;line-height:1.23;min-height:8mm;align-items:flex-start}
+.rel-task{min-width:0;overflow-wrap:anywhere}
+.rel-body{display:flex;flex-direction:column;flex:1;min-height:0;gap:.3mm}
+.rel-graphic{flex:1;min-height:0}
+.rel-work{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+.rel-workspace{flex:1;min-height:0}
+.rel-response{min-height:6mm;font-size:10.5pt}
+.rel-response .geo-answer{min-height:5.6mm}
+.rel-response .measure-unit{font-size:10pt}
+.rel-reason{font-size:8.5pt;line-height:1.15;white-space:normal;overflow-wrap:anywhere;color:#292929}
+.rel-diagram{display:block;width:100%;height:100%;max-height:100%;overflow:visible}
+.rel-diagram text{font-family:"Manabi Nunito","Manabi Klee",sans-serif;fill:#111;font-weight:400;paint-order:stroke;stroke:white;stroke-width:1.3;stroke-linejoin:round}
+.rel-label,.rel-missing{font-size:15px}
+.rel-missing{font-weight:600}
+.rel-axis-label{font-size:11.5px}
+.rel-big{font-size:19px}
+.rel-stroke{stroke:#333;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rel-guide{stroke:#777;stroke-width:.75;stroke-dasharray:3 3}
+.rel-box,.rel-cell,.rel-bar{stroke:#333;stroke-width:1.15;fill:white}
+.rel-cell.header,.rel-bar.alt{fill:#e6e6e6}
+.rel-separator{stroke:#888;stroke-width:.8}
+.sheet[data-relation][data-questions="5"] .rel-item{padding:1.6mm 2mm;gap:.7mm}
+.sheet[data-relation][data-questions="5"] .rel-question{font-size:12pt;min-height:4.5mm}
+.sheet[data-relation][data-questions="5"] .rel-body{flex-direction:row;gap:3mm}
+.sheet[data-relation][data-questions="5"] .rel-graphic{flex:0 0 64%;min-width:0}
+.sheet[data-relation][data-questions="5"] .rel-work{flex:1;padding-bottom:1mm}
+.sheet[data-relation][data-questions="5"] .rel-response{min-height:10mm;font-size:13pt;gap:1mm}
+.sheet[data-relation][data-questions="5"] .rel-response .geo-answer{min-height:9mm}
+.sheet[data-relation][data-questions="5"] .rel-reason{font-size:10.5pt;line-height:1.4}
+@media screen and (min-width:760px) and (max-height:630px){.subject-choices{gap:2px}.subject-choices button{font-size:10px}.operation.rel-ops button{font-size:14px}.operation.rel-ops small{font-size:9px}}
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.8.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.9.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
-<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
+<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
 <div class="control-row person-row"><label for="person">利用者</label><div class="control-content"><div class="person-controls"><select id="person" class="select"></select><button id="peopleBtn">名前を管理</button></div><label class="subfield"><input type="checkbox" id="printName" checked>名前を印刷する</label></div></div>
-<div class="control-row" id="mathOpRow"><span class="legend" id="opLabel">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button><button data-op="basic" class="hidden">≡<small>基礎</small></button><button data-op="length" data-measure-op class="hidden" aria-label="長さ"><span>↔</span><small>長さ</small></button><button data-op="mass" data-measure-op class="hidden" aria-label="重さ"><span>g</span><small>重さ</small></button><button data-op="capacity" data-measure-op class="hidden" aria-label="かさ"><span>L</span><small>かさ</small></button><button data-op="time" data-measure-op class="hidden" aria-label="時間"><span>時</span><small>時間</small></button><button data-op="area" data-measure-op class="hidden" aria-label="面積"><span>m²</span><small>面積</small></button><button data-op="volume" data-measure-op class="hidden" aria-label="体積"><span>m³</span><small>体積</small></button><button data-op="measuremix" data-measure-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="geo-area" data-geometry-op class="hidden" aria-label="面積"><span>▱</span><small>面積</small></button><button data-op="geo-perimeter" data-geometry-op class="hidden" aria-label="周り"><span>□</span><small>周り</small></button><button data-op="geo-circle" data-geometry-op class="hidden" aria-label="円"><span>○</span><small>円</small></button><button data-op="geo-volume" data-geometry-op class="hidden" aria-label="体積"><span>立</span><small>体積</small></button><button data-op="geo-composite" data-geometry-op class="hidden" aria-label="複合"><span>⊞</span><small>複合</small></button><button data-op="geo-mix" data-geometry-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="angle-pro" data-angle-op class="hidden" aria-label="分度器"><span>∠</span><small>分度器</small></button><button data-op="angle-calc" data-angle-op class="hidden" aria-label="角度の計算"><span>∡</span><small>角度</small></button><button data-op="angle-line" data-angle-op class="hidden" aria-label="平行・垂直・四角形"><span>⊥</span><small>直線</small></button><button data-op="angle-sym" data-angle-op class="hidden" aria-label="線対称・点対称"><span>◐</span><small>対称</small></button><button data-op="angle-net" data-angle-op class="hidden" aria-label="展開図"><span>□</span><small>展開図</small></button><button data-op="angle-mix" data-angle-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button></div></div>
+<div class="control-row" id="mathOpRow"><span class="legend" id="opLabel">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button><button data-op="basic" class="hidden">≡<small>基礎</small></button><button data-op="length" data-measure-op class="hidden" aria-label="長さ"><span>↔</span><small>長さ</small></button><button data-op="mass" data-measure-op class="hidden" aria-label="重さ"><span>g</span><small>重さ</small></button><button data-op="capacity" data-measure-op class="hidden" aria-label="かさ"><span>L</span><small>かさ</small></button><button data-op="time" data-measure-op class="hidden" aria-label="時間"><span>時</span><small>時間</small></button><button data-op="area" data-measure-op class="hidden" aria-label="面積"><span>m²</span><small>面積</small></button><button data-op="volume" data-measure-op class="hidden" aria-label="体積"><span>m³</span><small>体積</small></button><button data-op="measuremix" data-measure-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="geo-area" data-geometry-op class="hidden" aria-label="面積"><span>▱</span><small>面積</small></button><button data-op="geo-perimeter" data-geometry-op class="hidden" aria-label="周り"><span>□</span><small>周り</small></button><button data-op="geo-circle" data-geometry-op class="hidden" aria-label="円"><span>○</span><small>円</small></button><button data-op="geo-volume" data-geometry-op class="hidden" aria-label="体積"><span>立</span><small>体積</small></button><button data-op="geo-composite" data-geometry-op class="hidden" aria-label="複合"><span>⊞</span><small>複合</small></button><button data-op="geo-mix" data-geometry-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="angle-pro" data-angle-op class="hidden" aria-label="分度器"><span>∠</span><small>分度器</small></button><button data-op="angle-calc" data-angle-op class="hidden" aria-label="角度の計算"><span>∡</span><small>角度</small></button><button data-op="angle-line" data-angle-op class="hidden" aria-label="平行・垂直・四角形"><span>⊥</span><small>直線</small></button><button data-op="angle-sym" data-angle-op class="hidden" aria-label="線対称・点対称"><span>◐</span><small>対称</small></button><button data-op="angle-net" data-angle-op class="hidden" aria-label="展開図"><span>□</span><small>展開図</small></button><button data-op="angle-mix" data-angle-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="rel-rate" data-rel-op class="hidden" aria-label="割合"><span>÷</span><small>割合</small></button><button data-op="rel-percent" data-rel-op class="hidden" aria-label="百分率・歩合"><span>%</span><small>百分率</small></button><button data-op="rel-ratio" data-rel-op class="hidden" aria-label="比"><span>：</span><small>比</small></button><button data-op="rel-speed" data-rel-op class="hidden" aria-label="速さ"><span>→</span><small>速さ</small></button><button data-op="rel-mix" data-rel-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button></div></div>
 <div class="control-row"><label id="unitLabel" for="unit">単元</label><select id="unit" class="select"></select></div>
 <div id="stageField" class="control-row hidden"><label for="stages">九九の段</label><div class="stage-control"><div id="stages" class="stage-choices" role="group" aria-label="九九の段"></div><span id="stageHint" class="sub stage-hint">複数の段を選択</span></div></div>
 <div class="control-row"><label for="dateMode">日付</label><div class="date-controls"><select id="dateMode" class="select"><option value="blank">空欄（手書き）</option><option value="today">今日の日付</option><option value="fixed">日付を指定</option></select><input type="date" id="date" class="hidden" aria-label="日付を指定"></div></div>
@@ -1065,6 +1103,178 @@ aMix('net-mix','net','展開図（混合）',netUnits);
 aMix('all','mix','角度・図形の性質（混合）',[...proUnits,...calcUnits,...lineUnits,...symUnits,...netUnits]);
 units.push(...angleUnits);
 
+// Original elementary school practice, grade 5–6. Only exact, finite answers are produced.
+// Names, dates, and generated questions remain in the existing local history.
+const REL_COUNTS=[5,10],relUnits=[];
+const rSeq=(lo,hi,step=1)=>Array.from({length:Math.floor((hi-lo)/step)+1},(_,i)=>lo+i*step);
+const rFmt=n=>String(Math.round(n*1000000)/1000000);
+const rGcd=(a,b)=>b?rGcd(b,a%b):a;
+const rPair=(a,b)=>rFmt(a)+'：'+rFmt(b);
+function rQ(kind,p,task,answer,unit,diagram,reason){
+ return {id:'rel:'+kind+':'+JSON.stringify(p),type:'relation',kind,p,task,answer:String(answer),unit:unit||'',diagram,reason};
+}
+function rUnit(id,op,title,section,groups,instruction='図を手がかりに、式を考えて答えましょう。'){
+ const u={id:'rel-'+id,domain:'relation',op:'rel-'+op,title,section,get:()=>typeof groups==='function'?groups():[groups],instruction};relUnits.push(u);return u;
+}
+const rMix=(id,op,title,list)=>rUnit(id,op,title,'まとめ',()=>list.flatMap(u=>u.get()),'図や問題文を読んで答えましょう。');
+const rLine=(top,bottom,points)=>({type:'line',top,bottom,points}); // points: actual linear-coordinate x, upper/lower text; only one unknown
+const rBoxes=(labels,values,arrow='')=>({type:'boxes',labels,values,arrow});
+const rBars=(labels,lengths,values,segments=false)=>({type:'bars',labels,lengths,values,segments});
+const rTable=(cols,rows)=>({type:'table',cols,rows});
+const rBlank=(flag,v)=>flag?'□':rFmt(v);
+const rContext=[{u:'人',base:'全員',part:'参加者'},{u:'冊',base:'全部の本',part:'読んだ本'},{u:'個',base:'全体',part:'赤い玉'},{u:'円',base:'予算',part:'使った金額'},{u:'m',base:'全体の長さ',part:'使った長さ'},{u:'kg',base:'全体の重さ',part:'運んだ重さ'}];
+function rRate(mode,format,over=false,steps=[20,25,30,40,50,60,70,75,80]){
+ const pool=[];
+ for(const i of rSeq(0,rContext.length-1)){
+  const c=rContext[i],bases=c.u==='円'?rSeq(400,2400,200):rSeq(20,200,20);
+  for(const b of bases)for(const n of steps){
+   if(b*n%100!==0)continue;const a=b*n/100,rate=n/100,rt=format==='percent'?n:rate,ru=format==='percent'?'%':over?'倍':'',label=format==='percent'?'割合(%)':'割合';
+   let q;
+   if(over){
+     const task=mode==='part'?`Aは${b}${c.u}。BはAの${rFmt(rate)}倍。Bは？`:mode==='base'?`Bは${a}${c.u}で、Aの${rFmt(rate)}倍。Aは？`:`Aは${b}${c.u}、Bは${a}${c.u}。BはAの何倍？`;
+     q=task;
+   } else {
+     
+     q=mode==='part'?`${c.base}は${b}${c.u}。${c.part}はその${format==='percent'?n+'%':rFmt(rate)+'倍'}。${c.part}は何${c.u}？`:mode==='base'?`${c.part}は${a}${c.u}で、${c.base}の${format==='percent'?n+'%':rFmt(rate)+'倍'}。${c.base}は？`:`${c.base}は${b}${c.u}、${c.part}は${a}${c.u}。割合を${format==='percent'?'百分率':'小数'}で。`;
+   }
+   const ans=mode==='part'?a:mode==='base'?b:rt,unit=mode==='rate'?ru:c.u;
+   const diagram=rLine(`量(${c.u})`,label,[{x:0,a:'0',b:'0'},{x:1,a:rBlank(mode==='base',b),b:format==='percent'?'100':'1'},{x:rate,a:rBlank(mode==='part',a),b:rBlank(mode==='rate',rt)}]);
+   const reason=mode==='part'?`${b}×${rFmt(rate)}`:mode==='base'?`${a}÷${rFmt(rate)}`:`${a}÷${b}`+(format==='percent'?'×100':'');
+   // Ensure the referred quantities and the requested unit are explicit.
+   pool.push(rQ('rate',{i,b,n,mode,format,over},q, rFmt(ans),unit,diagram,reason));
+  }
+ }
+ return pool;
+}
+const parts=[],percent=[],ratios=[],speeds=[];
+const addR=(id,title,pool,section='割合の3つの関係')=>{const u=rUnit(id,'rate',title,section,pool);parts.push(u);return u;};
+for(const [mode,title] of [['rate','割合を求める'],['part','比べる量を求める'],['base','もとにする量を求める']]){
+ addR('rate-'+mode,title+'（1より小さい）',rRate(mode,'decimal'));
+ addR('multiple-'+mode,title+'（1より大きい）',rRate(mode,'decimal',true,[125,150,175,200,250,300]),'倍の考え方');
+}
+const basicRate=rMix('rate-mix','rate','割合・倍の計算（混合）',parts.slice());
+const addP=(id,title,pool,section='百分率・歩合')=>{const u=rUnit(id,'percent',title,section,pool);percent.push(u);return u;};
+const rBu=n=>{const w=Math.floor(n/100),f=Math.floor(n/10)%10,l=n%10;return (w?w+'割':'')+(f?f+'分':'')+(l?l+'厘':'')||'0割';};
+function rConversion(from,to,list){
+ return list.map(n=>{
+  const vals={dec:rFmt(n/1000),pct:rFmt(n/10),bu:rBu(n)};
+  const labs={dec:'小数',pct:'百分率(%)',bu:'歩合'};
+  const task=`${vals[from]}${from==='pct'?'%':''}を${to==='dec'?'小数':to==='pct'?'百分率':'歩合'}で表そう。`;
+  const diagram=rBoxes([labs[from],labs[to]],[vals[from],'□']);
+  return rQ('convert',{n,from,to},task,vals[to],to==='pct'?'%':'',diagram,from==='dec'&&to==='pct'?vals.dec+'×100':from==='pct'&&to==='dec'?vals.pct+'÷100':'1割＝10%、1分＝1%、1厘＝0.1%');
+ });
+}
+const convNums=[...new Set([...rSeq(5,995,5),1000,1050,1150,1250,1500,2000,2500])];
+addP('decimal-percent','小数を百分率に',rConversion('dec','pct',convNums));
+addP('percent-decimal','百分率を小数に',rConversion('pct','dec',convNums));
+addP('percent-bu','百分率を歩合に',rConversion('pct','bu',rSeq(10,990,10)));
+addP('bu-percent','歩合を百分率に',rConversion('bu','pct',rSeq(10,990,10)));
+for(const [mode,title] of [['rate','百分率（割合を求める）'],['part','百分率（比べる量）'],['base','百分率（もとにする量）']])addP('percent-'+mode,title,rRate(mode,'percent'),'百分率の文章題');
+function rPrice(mode){
+ const pool=[];
+ for(const b of rSeq(400,5000,200))for(const n of [20,25,30,40,50,60,75]){
+  const up=mode==='increase',discount=b*n/100,sale=up?b+discount:b-discount;
+  const rate=100+(up?n:-n);
+  const task=mode==='discount-amount'?`定価${b}円の${n}%引き。何円安くなる？`:mode==='original'?`${n}%引きで${sale}円。定価は何円？`:up?`${b}円の${n}%増しの値段は？`:`定価${b}円の${n}%引き。売値は？`;
+  const ans=mode==='discount-amount'?discount:mode==='original'?b:sale;
+  let d;
+  if(mode==='discount-amount')d=rLine('金額(円)','割合(%)',[{x:0,a:'0',b:'0'},{x:n/100,a:'□',b:String(n)},{x:1,a:String(b),b:'100'}]);
+  else d=rLine('金額(円)','割合(%)',[{x:0,a:'0',b:'0'},{x:1,a:rBlank(mode==='original',b),b:'100'},{x:rate/100,a:rBlank(mode!=='original',sale),b:String(rate)}]);
+  let reason=mode==='discount-amount'?`${b}×${n}÷100`:mode==='original'?`${sale}÷${rFmt(rate/100)}`:`${b}×${rFmt(rate/100)}`;
+  pool.push(rQ('price',{mode,b,n},task,rFmt(ans),'円',d,reason));
+ }
+ return pool;
+}
+addP('discount-amount','割引される金額',rPrice('discount-amount'),'割引・割増');
+addP('discount-sale','割引後の値段',rPrice('sale'),'割引・割増');
+addP('discount-original','割引前の値段',rPrice('original'),'割引・割増');
+addP('increase','割増後の値段',rPrice('increase'),'割引・割増');
+const percentMix=rMix('percent-mix','percent','百分率・歩合（混合）',percent.slice());
+const addB=(id,title,pool,section='比の表し方')=>{const u=rUnit(id,'ratio',title,section,pool);ratios.push(u);return u;};
+const rCoprime=rSeq(1,7).flatMap(a=>rSeq(1,7).filter(b=>a!==b&&rGcd(a,b)===1&&Math.max(a,b)/Math.min(a,b)<=5).map(b=>[a,b]));
+function rSimple(dec=false){
+ return rCoprime.flatMap(([a,b])=>rSeq(2,9).map(k=>{
+  const A=dec?a*k/10:a*k,B=dec?b*k/10:b*k;
+  return rQ('simple',{a,b,k,dec},`${rPair(A,B)} を最も簡単な整数の比に。`,rPair(a,b),'',rBars(['左','右'],[a,b],[rFmt(A),rFmt(B)]),(dec?'10倍してから、':'')+`${k}でわる`);
+ }));
+}
+addB('ratio-simple','比を簡単に（整数）',rSimple());
+addB('ratio-simple-dec','比を簡単に（小数）',rSimple(true));
+function rEquiv(mode){
+ return rCoprime.flatMap(([a,b])=>rSeq(2,8).flatMap(k=>[1,2].map(f=>{
+  const l=a*f,r=b*f,L=a*k*f,R=b*k*f;
+  const left=mode==='left',task=`${rPair(l,r)}＝${left?'□：'+R:L+'：□'}。□に入る数は？`;
+  return rQ('equiv',{a,b,k,f,mode},task,String(left?L:R),'',rTable(['左','右'],[[l,r],[left?'□':L,left?R:'□']]),`${left?l:r}×${k}`);
+ })));
+}
+addB('ratio-equivalent-left','等しい比（左の数）',rEquiv('left'),'等しい比');
+addB('ratio-equivalent-right','等しい比（右の数）',rEquiv('right'),'等しい比');
+const ratioVal=rSeq(1,9).flatMap(b=>[2,4,5,6,8,10,12,15,20,25,30].filter(n=>b*n%10===0&&n!==10).map(n=>{const a=b*n/10;return rQ('ratio-value',{a,b},`${rPair(a,b)} の比の値を小数で表そう。`,rFmt(a/b),'',rBars(['左','右'],[a,b],[String(a),String(b)]),`${a}÷${b}`);}));
+addB('ratio-value','比の値（小数）',ratioVal);
+function rShare(mode){
+ return rCoprime.flatMap(([a,b])=>rSeq(2,12).flatMap(k=>[0,1].map(which=>{
+  const total=(a+b)*k,A=a*k,B=b*k,ans=mode==='total'?total:mode==='known'?which?A:B:which?B:A;
+  const label=which?'青':'赤',known=which?'青':'赤',other=which?'赤':'青';
+  const task=mode==='total'?`赤と青の玉の数の比は${rPair(a,b)}。 ${known}は${which?B:A}個。全部で何個？`:mode==='known'?`赤と青の玉の数の比は${rPair(a,b)}。${known}は${which?B:A}個。${other}は何個？`:`赤と青の玉は合わせて${total}個。赤：青＝${rPair(a,b)}。${label}は何個？`;
+  // Both segment sizes use one common unit. For the total problem, total is the only unknown in the task; second quantity is left unlabeled.
+  const vals=mode==='total'?[which===0?String(A):'',which===1?String(B):'']:mode==='known'?[which===0?String(A):'□',which===1?String(B):'□']:[which===0?'□':'',which===1?'□':''];
+  const diag=rBars(['赤','青'],[a,b],vals,true);
+  if(mode==='total')diag.total='□';else if(mode==='share')diag.total=String(total);
+  let reason=mode==='total'?`${which?B:A}÷${which?b:a}×(${a}+${b})`:mode==='known'?`${which?B:A}÷${which?b:a}×${which?a:b}`:`${total}÷(${a}+${b})×${which?b:a}`;
+  return rQ('share',{a,b,k,mode,which},task,String(ans),'個',diag,reason);
+ })));
+}
+addB('ratio-share','全体を比に分ける',rShare('share'),'比の文章題');
+addB('ratio-other','一方の量から他方を求める',rShare('known'),'比の文章題');
+addB('ratio-total','比から全体の量を求める',rShare('total'),'比の文章題');
+const cmp=[];
+for(const [a,b] of rCoprime)for(const [c,d] of rCoprime){
+ if(a>b*3||c>d*3)continue;
+ const x=a*d,y=c*b,ans=x===y?'同じ':x>y?'A':'B';
+ cmp.push(rQ('ratio-cmp',{a,b,c,d},'比の値が大きいのはA、Bのどちら？（同じ場合は「同じ」）',ans,'',rTable(['比','左','右'],[['A',a,b],['B',c,d]]),`${a}÷${b} と ${c}÷${d} を比べる`));
+}
+addB('ratio-compare','比の値を比べる',cmp,'比の文章題');
+const ratioMix=rMix('ratio-mix','ratio','比の計算（混合）',ratios.slice());
+const addS=(id,title,pool,section='速さ・道のり・時間')=>{const u=rUnit(id,'speed',title,section,pool);speeds.push(u);return u;};
+const rSpeedTypes={hour:{dist:'km',time:'時間',speed:'km/時',word:'時速',rates:rSeq(20,120,5),times:[.5,1.5,2,2.5,3,4,5]},min:{dist:'m',time:'分',speed:'m/分',word:'分速',rates:rSeq(40,240,10),times:[2,3,4,5,6]},sec:{dist:'m',time:'秒',speed:'m/秒',word:'秒速',rates:rSeq(2,20),times:[2,3,4,5,6]}};
+function rSpeed(mode,kind){
+ const t=rSpeedTypes[kind],pool=[];
+ for(const v of t.rates)for(const h of t.times){
+  const d=v*h;if(!Number.isInteger(d))continue;
+  const task=mode==='speed'?`${h}${t.time}で${d}${t.dist}進む。${t.word}は？`:mode==='distance'?`${t.word}${v}${t.dist}で${h}${t.time}進む。道のりは？`:`${t.word}${v}${t.dist}で${d}${t.dist}進む。何${t.time}？`;
+  const diagram=rLine(`道のり(${t.dist})`,`時間(${t.time})`,[{x:0,a:'0',b:'0'},{x:1,a:rBlank(mode==='speed',v),b:'1'},{x:h,a:rBlank(mode==='distance',d),b:rBlank(mode==='time',h)}]);
+  const ans=mode==='speed'?v:mode==='distance'?d:h,unit=mode==='speed'?t.speed:mode==='distance'?t.dist:t.time,reason=mode==='speed'?`${d}÷${h}`:mode==='distance'?`${v}×${h}`:`${d}÷${v}`;
+  pool.push(rQ('speed',{mode,kind,v,h},task,rFmt(ans),unit,diagram,reason));
+ }
+ return pool;
+}
+for(const [kind,title] of [['hour','時速'],['min','分速'],['sec','秒速']]){
+ for(const [mode,name] of [['speed','速さ'],['distance','道のり'],['time','時間']])addS('speed-'+kind+'-'+mode,`${title}（${name}を求める）`,rSpeed(mode,kind),title+'の計算');
+}
+const conversions=[
+ ['km/時','m/分',rSeq(6,120,3),n=>n*1000/60,'×1000 ÷60'],
+ ['m/分','km/時',rSeq(40,400,10),n=>n*60/1000,'×60 ÷1000'],
+ ['m/分','m/秒',rSeq(60,1200,60),n=>n/60,'÷60'],
+ ['m/秒','m/分',rSeq(1,30),n=>n*60,'×60']
+];
+for(const [i,[from,to,nums,calc,reason]] of conversions.entries()){
+ const words={'km/時':'時速(km/時)','m/分':'分速(m/分)','m/秒':'秒速(m/秒)'};
+ addS('speed-convert-'+i,`${from}から${to}に`,nums.map(n=>rQ('speed-conv',{i,n},`${n}${from}を${words[to]}で表そう。`,rFmt(calc(n)),to,rBoxes([from,to],[String(n),'□']),rFmt(n)+reason)),'速さの単位換算');
+}
+const speedy=[];
+for(const kind of ['hour','min','sec']){
+ const t=rSpeedTypes[kind];
+ for(const v of t.rates.filter((_,i)=>i%2===0))for(const k of [2,3,4])for(const h of [2,3,4]){
+  const w=v+(kind==='sec'?1:5)*(k-3),d=v*k,e=w*h;if(w<=0)continue;
+  const answer=v===w?'同じ':v>w?'A':'B';
+  speedy.push(rQ('speed-compare',{kind,v,w,k,h},'AとBではどちらが速い？（同じ場合は「同じ」）',answer,'',rTable(['人',`道のり(${t.dist})`,`時間(${t.time})`],[['A',d,k],['B',e,h]]),`${d}÷${k} と ${e}÷${h} を比べる`));
+ }
+}
+addS('speed-compare','速さを比べる',speedy,'速さの活用');
+const speedMix=rMix('speed-mix','speed','速さの計算（混合）',speeds.slice());
+rMix('all','mix','割合・比・速さ（総合）',[basicRate,percentMix,ratioMix,speedMix]);
+units.push(...relUnits);
+
 const domainOf=u=>u.op==='kanji'?'kanji':u.domain||'math';
 
 function unitSection(u){
@@ -1110,6 +1320,7 @@ function generatePage(unit,stages,count=100,prepared=null){
  throw Error('問題の並び替えに失敗しました。もう一度お試しください。');
 }
 function makePages(unit,stages,count,questionsPerPage=100){
+ if(unit.domain==='relation'&&!REL_COUNTS.includes(questionsPerPage))throw Error('割合の問題数は5・10問から選んでください。');
  if(unit.domain==='angle'&&!ANGLE_COUNTS.includes(questionsPerPage))throw Error('角度の問題数は5・10問から選んでください。');
  if(unit.domain==='geometry'&&!GEO_COUNTS.includes(questionsPerPage))throw Error('図形の問題数は5・10・20問から選んでください。');
  const pools=unit.get(stages),pages=[],keys=new Set();
@@ -1138,35 +1349,35 @@ function readState(){try{let v=JSON.parse(localStorage.getItem(STORE)||'null');i
 let data=readState();function persist(){try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){storageWarning=true;}}
 const $=id=>document.getElementById(id);const el=(tag,cls,text)=>{let node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 let op='div',unitId='div-yes',selectedStages=[2,3],count=1,questionsPerPage=100,mode='problem',current=null,pageIndex=0,dirty=false;
-let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastFraction={op:'add',unitId:'frac-add-same',questionsPerPage:100},lastMeasure={op:'length',unitId:'measure-cm-mm-integer',questionsPerPage:100},lastGeometry={op:'geo-area',unitId:'geo-square-area',questionsPerPage:10},lastAngle={op:'angle-pro',unitId:'angle-read-right-10',questionsPerPage:5},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
+let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastFraction={op:'add',unitId:'frac-add-same',questionsPerPage:100},lastMeasure={op:'length',unitId:'measure-cm-mm-integer',questionsPerPage:100},lastGeometry={op:'geo-area',unitId:'geo-square-area',questionsPerPage:10},lastAngle={op:'angle-pro',unitId:'angle-read-right-10',questionsPerPage:5},lastRelation={op:'rel-rate',unitId:'rel-rate-rate',questionsPerPage:5},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
 const currentDomain=()=>domainOf(unitById[unitId]);
 const isKanjiSet=set=>unitById[set?.config?.unitId]?.op==='kanji'||set?.pages?.[0]?.[0]?.type==='kanji';
 function rememberSubject(){
  const cfg={op,unitId,questionsPerPage};
- if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else if(currentDomain()==='fraction')lastFraction=cfg;else if(currentDomain()==='measure')lastMeasure=cfg;else if(currentDomain()==='geometry')lastGeometry=cfg;else if(currentDomain()==='angle')lastAngle=cfg;else lastMath=cfg;
+ if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else if(currentDomain()==='fraction')lastFraction=cfg;else if(currentDomain()==='measure')lastMeasure=cfg;else if(currentDomain()==='geometry')lastGeometry=cfg;else if(currentDomain()==='angle')lastAngle=cfg;else if(currentDomain()==='relation')lastRelation=cfg;else lastMath=cfg;
 }
 function id(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);}
 function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function renderPeople(preferred){let opt=$('person');const old=preferred??opt.value;opt.replaceChildren();opt.add(new Option('選ばない（名前を空欄に）',''));data.people.forEach(p=>opt.add(new Option(p.name,p.id)));opt.value=data.people.some(p=>p.id===old)?old:'';}
 function stateConfig(){return {op,unitId,stages:selectedStages.slice(),count,questionsPerPage,personId:$('person').value,printName:$('printName').checked,dateMode:$('dateMode').value,date:$('date').value};}
-function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;questionsPerPage=(op==='kanji'?KANJI_COUNTS:currentDomain()==='geometry'?GEO_COUNTS:currentDomain()==='angle'?ANGLE_COUNTS:QUESTION_COUNTS).includes(c.questionsPerPage)?c.questionsPerPage:op==='kanji'?20:['geometry','angle'].includes(currentDomain())?10:100;rememberSubject();renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
+function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;questionsPerPage=(op==='kanji'?KANJI_COUNTS:currentDomain()==='geometry'?GEO_COUNTS:currentDomain()==='angle'?ANGLE_COUNTS:currentDomain()==='relation'?REL_COUNTS:QUESTION_COUNTS).includes(c.questionsPerPage)?c.questionsPerPage:op==='kanji'?20:['geometry','angle'].includes(currentDomain())?10:currentDomain()==='relation'?5:100;rememberSubject();renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
 function renderSettings(){
  const japanese=op==='kanji';
- const fraction=currentDomain()==='fraction',measurement=currentDomain()==='measure',geometry=currentDomain()==='geometry',angle=currentDomain()==='angle';
- $('ops').classList.toggle('fraction-ops',fraction);$('ops').classList.toggle('measure-ops',measurement);$('ops').classList.toggle('geometry-ops',geometry||angle);
- $('opLabel').textContent=measurement||geometry||angle?'種類':'計算';
- $('ops').setAttribute('aria-label',measurement?'量の種類':geometry||angle?'図形の種類':'計算の種類');
+ const fraction=currentDomain()==='fraction',measurement=currentDomain()==='measure',geometry=currentDomain()==='geometry',angle=currentDomain()==='angle',relation=currentDomain()==='relation';
+ $('ops').classList.toggle('fraction-ops',fraction);$('ops').classList.toggle('measure-ops',measurement);$('ops').classList.toggle('geometry-ops',geometry||angle);$('ops').classList.toggle('rel-ops',relation);
+ $('opLabel').textContent=measurement||geometry||angle||relation?'種類':'計算';
+ $('ops').setAttribute('aria-label',measurement?'量の種類':geometry||angle?'図形の種類':relation?'割合・比・速さの種類':'計算の種類');
  document.querySelectorAll('#ops button').forEach(b=>{
-   const show=angle?b.hasAttribute('data-angle-op'):geometry?b.hasAttribute('data-geometry-op'):measurement?b.hasAttribute('data-measure-op'):!b.hasAttribute('data-measure-op')&&!b.hasAttribute('data-geometry-op')&&!b.hasAttribute('data-angle-op')&&(b.dataset.op!=='basic'||fraction);
+   const show=relation?b.hasAttribute('data-rel-op'):angle?b.hasAttribute('data-angle-op'):geometry?b.hasAttribute('data-geometry-op'):measurement?b.hasAttribute('data-measure-op'):!b.hasAttribute('data-measure-op')&&!b.hasAttribute('data-geometry-op')&&!b.hasAttribute('data-angle-op')&&!b.hasAttribute('data-rel-op')&&(b.dataset.op!=='basic'||fraction);
    b.classList.toggle('hidden',!show);b.disabled=!show;
  });
  $('mathOpRow').classList.toggle('hidden',japanese);
  $('unitLabel').textContent=japanese?'学年':'単元';
- $('questionCounts').classList.toggle('japanese',japanese||geometry||angle);
- if(japanese&&!KANJI_COUNTS.includes(questionsPerPage))questionsPerPage=20;else if(geometry&&!GEO_COUNTS.includes(questionsPerPage))questionsPerPage=10;else if(angle&&!ANGLE_COUNTS.includes(questionsPerPage))questionsPerPage=10;
+ $('questionCounts').classList.toggle('japanese',japanese||geometry||angle||relation);
+ if(japanese&&!KANJI_COUNTS.includes(questionsPerPage))questionsPerPage=20;else if(geometry&&!GEO_COUNTS.includes(questionsPerPage))questionsPerPage=10;else if(angle&&!ANGLE_COUNTS.includes(questionsPerPage))questionsPerPage=10;else if(relation&&!REL_COUNTS.includes(questionsPerPage))questionsPerPage=5;
  document.querySelectorAll('#subjects button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.subject===currentDomain())));
  document.querySelectorAll('#questionCounts button').forEach(b=>{
-  const hidden=(japanese&&!KANJI_COUNTS.includes(+b.dataset.questions))||(geometry&&!GEO_COUNTS.includes(+b.dataset.questions))||(angle&&!ANGLE_COUNTS.includes(+b.dataset.questions));b.classList.toggle('hidden',hidden);b.disabled=hidden;
+  const hidden=(japanese&&!KANJI_COUNTS.includes(+b.dataset.questions))||(geometry&&!GEO_COUNTS.includes(+b.dataset.questions))||(angle&&!ANGLE_COUNTS.includes(+b.dataset.questions))||(relation&&!REL_COUNTS.includes(+b.dataset.questions));b.classList.toggle('hidden',hidden);b.disabled=hidden;
  });
  document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.op===op)));document.querySelectorAll('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===count)));document.querySelectorAll('button[data-questions]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.questions===questionsPerPage)));const u=$('unit');u.replaceChildren();renderUnitOptions(u,op,currentDomain());u.value=unitId;const unit=unitById[unitId];$('stageHint').textContent=unit.stages==='one'?'1つの段を選択':'2つ以上の段を選択';$('stageField').classList.toggle('hidden',!unit.stages);if(unit.stages==='one'&&selectedStages.length!==1)selectedStages=[selectedStages[0]||2];if(unit.stages==='multi'&&selectedStages.length<2)selectedStages=[selectedStages[0]||2,(selectedStages[0]===9?8:9)];$('stages').replaceChildren();D1.forEach(n=>{const b=el('button','',String(n));b.setAttribute('aria-label',n+'の段');b.setAttribute('aria-pressed',String(selectedStages.includes(n)));b.onclick=()=>{if(unit.stages==='one')selectedStages=[n];else if(selectedStages.includes(n)){if(selectedStages.length<=2){setStatus('複数の段は2つ以上選んでください。');return;}selectedStages=selectedStages.filter(x=>x!==n);}else selectedStages.push(n);renderSettings();markDirty();};$('stages').append(b);});$('date').classList.toggle('hidden',$('dateMode').value!=='fixed');}
 function setStatus(s){$('status').textContent=s+(storageWarning?' 端末保存を利用できない場合があります。':'');}
@@ -1651,10 +1862,88 @@ function angleItem(q,i,answer){
  item.append(question,graphic,bottom);return item;
 }
 
+// SVG vector diagrams; print in monochrome without relying on external graphic assets.
+function rText(svg,x,y,s,cls='rel-label',anchor='middle',extra={}){
+ return gNode(svg,'text',{x,y,class:cls,'text-anchor':anchor,'dominant-baseline':'middle',...extra},String(s));
+}
+function rLineSeg(svg,x1,y1,x2,y2,cls='rel-stroke',extra={}){
+ return gNode(svg,'line',{x1,y1,x2,y2,class:cls,...extra});
+}
+function rRect(svg,x,y,width,height,cls='rel-box',extra={}){
+ return gNode(svg,'rect',{x,y,width,height,class:cls,...extra});
+}
+function rAnswerValue(s,q,answer){
+ if(String(s)!=='□')return String(s);
+ return answer?q.answer:'□';
+}
+function relationDiagram(q,answer){
+ const d=q.diagram,svg=document.createElementNS(GNS,'svg');svg.setAttribute('viewBox','0 0 348 108');svg.setAttribute('class','rel-diagram');svg.setAttribute('role','img');
+ svg.setAttribute('aria-label',d.type==='line'?'二重数直線':d.type==='bars'?'比の関係図':d.type==='table'?'関係を表す表':'数の関係図');
+ const val=s=>rAnswerValue(s,q,answer);
+ if(d.type==='line'){
+  const x0=83,x1=311,max=Math.max(...d.points.map(p=>p.x)),x=z=>x0+(x1-x0)*z/max;
+  const yA=34,yB=78;
+  rText(svg,67,yA,d.top,'rel-axis-label','end');rText(svg,67,yB,d.bottom,'rel-axis-label','end');
+  for(const y of [yA,yB]){
+   rLineSeg(svg,x0-5,y,332,y,'rel-stroke');
+   gNode(svg,'path',{d:`M326 ${y-3.5} L333 ${y} L326 ${y+3.5}`,class:'rel-stroke',fill:'none'});
+  }
+  for(const p of d.points){
+   const px=x(p.x);rLineSeg(svg,px,yA,px,yB,'rel-guide',{'data-coordinate':p.x});
+   for(const y of [yA,yB])rLineSeg(svg,px,y-5,px,y+5,'rel-stroke');
+   const unknownA=p.a==='□',unknownB=p.b==='□';
+   rText(svg,px,18,val(p.a),unknownA?'rel-missing':'rel-label','middle',{'data-value':unknownA?'unknown':p.a,'data-row':'top'});
+   rText(svg,px,94,val(p.b),unknownB?'rel-missing':'rel-label','middle',{'data-value':unknownB?'unknown':p.b,'data-row':'bottom'});
+  }
+ }else if(d.type==='bars'){
+  const x0=70,max=Math.max(...d.lengths),scale=180/max,ys=d.total!==undefined?[12,43]:[25,63],h=22;
+  for(let i=0;i<2;i++){
+   const width=d.lengths[i]*scale,y=ys[i];
+   rText(svg,60,y+h/2,d.labels[i],'rel-axis-label','end');
+   rRect(svg,x0,y,width,h,i?'rel-bar alt':'rel-bar',{'data-length':d.lengths[i]});
+   if(d.segments)for(let j=1;j<d.lengths[i];j++)rLineSeg(svg,x0+j*scale,y,x0+j*scale,y+h,'rel-separator');
+   rText(svg,x0+width+7,y+h/2,val(d.values[i]),d.values[i]==='□'?'rel-missing':'rel-label','start');
+  }
+  if(d.total!==undefined){
+   // The total refers to both bars together, not just the longer bar.
+   rText(svg,174,88,'合わせて '+val(d.total)+'個',d.total==='□'?'rel-missing':'rel-label');
+  }
+ }else if(d.type==='boxes'){
+  const [left,right]=[15,193],w=140;
+  for(const [i,x] of [left,right].entries()){
+   rText(svg,x+w/2,20,d.labels[i],'rel-axis-label');
+   rRect(svg,x,34,w,48);
+   rText(svg,x+w/2,58,val(d.values[i]),d.values[i]==='□'?'rel-missing rel-big':'rel-big');
+  }
+  rLineSeg(svg,160,58,187,58);
+  gNode(svg,'path',{d:'M180 53 L187 58 L180 63',class:'rel-stroke',fill:'none'});
+  if(d.arrow)rText(svg,174,94,d.arrow,'rel-axis-label');
+ }else if(d.type==='table'){
+  const rows=[d.cols,...d.rows],cw=314/d.cols.length,rh=30,xx=17,yy=9;
+  for(let r=0;r<rows.length;r++)for(let c=0;c<rows[r].length;c++){
+   rRect(svg,xx+cw*c,yy+rh*r,cw,rh,r===0?'rel-cell header':'rel-cell');
+   const raw=rows[r][c],s=r?val(raw):String(raw);
+   rText(svg,xx+cw*(c+.5),yy+rh*(r+.5),s,r===0?'rel-axis-label':raw==='□'?'rel-missing':'rel-label');
+  }
+ }
+ return svg;
+}
+function relationItem(q,i,answer){
+ const item=el('div','geo-item rel-item'),head=el('div','geo-question rel-question');
+ head.append(el('span','geo-number numeric',String(i+1)+')'),printMixed(el('span','rel-task'),q.task));
+ const body=el('div','rel-body'),graphic=el('div','geo-graphic rel-graphic');
+ graphic.append(relationDiagram(q,answer));
+ const work=el('div','rel-work'),response=el('div','geo-response rel-response');
+ response.append(el('span','geo-answer-label','答え'),printMixed(el('span','geo-answer'),answer?q.answer:''),measurementUnit(q.unit));
+ if(answer)work.append(printMixed(el('div','rel-reason'),q.reason));
+ else work.append(el('div','rel-workspace',''));
+ work.append(response);body.append(graphic,work);item.append(head,body);return item;
+}
+
 function makeSheet(set,index,answer=false){
  if(isKanjiSet(set))return makeKanjiSheet(set,index,answer);
  const page=set.pages[index],n=page.length,layout=layoutFor(set,n);
- const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='geometry')sheet.dataset.geometry='true';if(unitById[set.config?.unitId]?.domain==='angle')sheet.dataset.angle='true';if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';if(unitById[set.config?.unitId]?.domain==='fraction')sheet.dataset.fraction='true';if(unitById[set.config?.unitId]?.domain==='measure'){sheet.dataset.measure='true';if(unitById[set.config?.unitId]?.long)sheet.dataset.long='true';}
+ const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='geometry')sheet.dataset.geometry='true';if(unitById[set.config?.unitId]?.domain==='angle')sheet.dataset.angle='true';if(unitById[set.config?.unitId]?.domain==='relation')sheet.dataset.relation='true';if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';if(unitById[set.config?.unitId]?.domain==='fraction')sheet.dataset.fraction='true';if(unitById[set.config?.unitId]?.domain==='measure'){sheet.dataset.measure='true';if(unitById[set.config?.unitId]?.long)sheet.dataset.long='true';}
  sheet.style.setProperty('--sheet-cols',String(layout.cols));sheet.style.setProperty('--sheet-rows',String(layout.rows));
  sheet.setAttribute('aria-label',`${index+1}枚目 ${answer?'解答':'問題'} ${n}問`);
  const head=el('div','sheet-head'),title=printMixed(el('h3','sheet-title'),set.title+'　'+n+'問');
@@ -1664,6 +1953,10 @@ function makeSheet(set,index,answer=false){
  const d=set.date?set.date.split('-'):null;
  meta.append(printMixed(el('span'),d?`${+d[1]}月 ${+d[2]}日`:'　　月　　日'),el('span','','時間：　　分　　秒'));
  head.append(meta);const instruction=unitById[set.config?.unitId]?.instruction;if(instruction)head.append(el('div','fraction-instruction',instruction));sheet.append(head);
+ if(sheet.dataset.relation==='true'){
+   const g=el('div','geo-grid rel-grid');const cols=n===5?1:2,rows=Math.ceil(n/cols);g.style.setProperty('--geo-cols',cols);g.style.setProperty('--geo-rows',rows);
+   page.forEach((q,i)=>g.append(relationItem(q,i,answer)));sheet.append(g);return sheet;
+ }
  if(sheet.dataset.angle==='true'){
    const g=el('div','geo-grid angle-grid');const cols=2,rows=Math.ceil(n/cols);g.style.setProperty('--geo-cols',cols);g.style.setProperty('--geo-rows',rows);
    page.forEach((q,i)=>g.append(angleItem(q,i,answer)));sheet.append(g);return sheet;
@@ -1699,7 +1992,7 @@ $('subjects').addEventListener('click',e=>{
  const b=e.target.closest('[data-subject]');if(!b)return;
  const want=b.dataset.subject;
  if(want===currentDomain())return;
- rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:want==='geometry'?lastGeometry:want==='angle'?lastAngle:lastMath);
+ rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:want==='geometry'?lastGeometry:want==='angle'?lastAngle:want==='relation'?lastRelation:lastMath);
  renderSettings();markDirty();
 });
 $('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';renderPreview();};$('answerMode').onclick=()=>{mode='answer';renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<current.pages.length){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
