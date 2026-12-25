@@ -615,8 +615,77 @@
 .jp-sheet.jp-has-legend[data-questions="20"] .jp-answer{width:13mm}
 
 </style>
-</head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.15.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
+<style>
+/* Family print sets. Worksheet styles remain unchanged. */
+#setBtn{color:var(--green-dark);background:#e8f3ea;border-color:#91bca0}
+#bothMode{white-space:nowrap}
+#setDialog{width:min(1040px,96vw);height:min(690px,calc(100dvh - 22px));max-height:none;padding:16px;overflow:hidden}
+#setDialog[open]{display:flex;flex-direction:column;gap:10px}
+.set-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+.set-head h2{font-size:19px;margin:0}.set-head p{font-size:12px;color:var(--muted);margin:2px 0 0}
+.set-head button{min-height:36px;padding:6px 12px}
+.set-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;flex:none}
+.set-tabs button{font-size:13px;padding:6px 3px;min-height:38px;white-space:nowrap}
+.set-panel{flex:1;min-height:0;min-width:0}
+#setEdit{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:16px}
+.set-config{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;overflow:auto}
+.set-config label{display:flex;flex-direction:column;font-size:12px;font-weight:600;color:#385348;gap:3px;min-width:0}
+.set-config input[type=text],.set-config input[type=date],.set-config select,.set-rows select{height:36px;width:100%;border:1px solid #ccd9d0;background:white;color:var(--ink);border-radius:7px;font-size:13px;padding:5px 7px;min-width:0}
+.set-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.set-check{display:flex;gap:14px;align-items:center}.set-check label{flex-direction:row;align-items:center;gap:4px;font-weight:400}.set-check input{accent-color:var(--green)}
+.set-picker{display:flex;flex-direction:column;gap:7px;background:#f4f7f4;border:1px solid var(--line);padding:10px;border-radius:10px}
+.set-picker h3,.set-plan h3{font-size:14px;margin:0}
+.set-picker-actions{display:flex;gap:6px}.set-picker-actions button{min-height:37px;font-size:12px;padding:5px 9px}.set-picker-actions .primary{flex:1}
+.set-plan{display:flex;flex-direction:column;gap:9px;min-height:0;min-width:0}
+.set-plan-head{display:flex;justify-content:space-between;align-items:center}.set-plan-head button{min-height:30px;padding:3px 10px;font-size:12px}
+.set-rows{display:flex;flex-direction:column;gap:6px;min-height:0;flex:1;overflow:auto}
+.set-row{border:1px solid var(--line);border-radius:9px;background:white;padding:7px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 6px;align-items:center;flex:none}
+.set-row-title{font-size:13px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.set-row-copy{font-size:11px;color:var(--muted)}
+.set-row select{height:30px;font-size:12px;min-width:100px;width:auto}
+.set-row-buttons{display:flex;gap:3px;justify-content:flex-end}
+.set-row-buttons button{font-size:13px;min-height:30px;min-width:32px;padding:2px 6px}
+.set-row-empty{border:1px dashed #b1c6b5;border-radius:9px;padding:20px;color:var(--muted);font-size:13px;text-align:center;margin:auto 0}
+.set-list-pager{display:flex;align-items:center;justify-content:center;gap:11px;flex:none;font-size:12px;color:var(--muted)}
+.set-list-pager button{min-height:30px;width:36px;padding:2px 6px;font-size:16px}
+.set-totals{font-size:14px;font-weight:700;border-top:1px solid var(--line);padding-top:6px;color:var(--green-dark)}
+.set-help{font-size:11px;color:var(--muted);margin:0;line-height:1.4}
+.set-stage{display:flex;align-items:center;gap:4px;font-size:11px}.set-stage>span{flex:none}.set-stage>div{display:flex;flex-wrap:wrap;gap:2px}.set-stage button{min-height:27px;min-width:25px;padding:2px 4px;font-size:11px}
+.set-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:6px;flex:none}
+#setNotice{margin:0;font-size:12px;color:var(--green-dark);line-height:1.3;min-width:0;overflow-wrap:anywhere}
+#setEditActions{display:flex;gap:6px;flex:none}#setEditActions button{min-height:40px;font-size:13px;padding:6px 10px;white-space:nowrap}
+#setListPanel{display:flex;flex-direction:column;gap:8px}.set-list{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto}
+.set-list-row{display:flex;align-items:center;gap:7px;flex:none;padding:9px;border:1px solid var(--line);border-radius:8px}
+.set-list-row>div{flex:1;min-width:0;overflow-wrap:anywhere}.set-list-row strong{font-size:14px}.set-list-row small{display:block;font-size:12px;color:var(--muted);margin-top:2px}.set-list-row button{min-height:34px;padding:4px 9px;font-size:12px;white-space:nowrap}
+@media screen and (min-width:760px) and (max-height:630px){
+ #setDialog{padding:9px 12px;gap:5px;height:calc(100dvh - 12px)}.set-head h2{font-size:16px}.set-head p{display:none}.set-head button{min-height:29px;padding:3px 9px;font-size:12px}
+ .set-tabs button{min-height:30px;padding:3px;font-size:12px}.set-config{gap:4px}.set-config label{font-size:10px;gap:1px}.set-config input[type=text],.set-config input[type=date],.set-config select{height:28px;font-size:12px;padding:3px 5px}
+ .set-picker{gap:4px;padding:6px}.set-picker h3,.set-plan h3{font-size:12px}.set-picker-actions button{min-height:28px;padding:3px 5px;font-size:11px}.set-check{gap:8px}
+ .set-plan{gap:4px}.set-row{padding:4px 5px;gap:2px 4px}.set-row-title{font-size:12px}.set-row-copy{font-size:10px}.set-row select,.set-row-buttons button{min-height:25px;height:25px;font-size:11px;padding:2px 4px}.set-list-pager button{min-height:25px;height:25px;font-size:15px}.set-totals{font-size:12px;padding-top:4px}.set-help{font-size:10px}
+ .set-foot{padding-top:4px}#setEditActions button{min-height:32px;font-size:12px;padding:4px 8px}#setNotice{font-size:11px}.set-stage button{min-height:23px;min-width:21px;font-size:10px}
+}
+@media screen and (max-width:759px){
+ header{flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:flex-end}
+ #setDialog{width:96vw;padding:9px;height:calc(100dvh - 12px);gap:6px;overflow:auto}
+ #setEdit{display:flex;flex-direction:column;overflow:auto;gap:10px}.set-config{flex:none;overflow:visible}.set-plan{min-height:190px;flex:none}.set-rows{overflow:visible}.set-tabs button{font-size:10px;min-height:34px}.set-head h2{font-size:16px}
+ .set-foot{flex-direction:column;align-items:stretch;gap:3px}#setEditActions{justify-content:flex-end}.set-head p{display:none}.set-list-row{padding:6px}.set-list-row button{font-size:11px;padding:4px 6px}
+}
+/* Mixed paper: force each sheet into an independent, fixed-size named page. */
+@media print{
+ .print-area .set-print-page{position:relative;display:block;width:210mm;height:296.8mm;page:mathPrint;break-inside:avoid;break-after:page;page-break-after:always}
+ .print-area .set-print-page[data-landscape="true"]{width:297mm;height:209.8mm;page:kanjiPrint}
+ .print-area .set-print-page:last-child{break-after:auto;page-break-after:auto}
+ .print-area .set-print-page>.sheet{position:absolute;top:0;left:0;page:auto!important;break-after:auto!important;page-break-after:auto!important;break-inside:avoid!important}
+}
+@media screen and (min-width:760px) and (max-height:500px){
+ .set-config label{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:4px;line-height:1.1}
+ .set-config .set-check label{display:flex;flex-direction:row;align-items:center;gap:3px}
+ .set-config .set-picker>label{grid-template-columns:48px minmax(0,1fr)}
+ .set-picker{gap:3px}.set-config{gap:4px}.set-picker-actions button{min-height:29px}
+}
+
+</style></head><body>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.16.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -627,11 +696,40 @@
 <div class="control-row"><label for="dateMode">日付</label><div class="date-controls"><select id="dateMode" class="select"><option value="blank">空欄（手書き）</option><option value="today">今日の日付</option><option value="fixed">日付を指定</option></select><input type="date" id="date" class="hidden" aria-label="日付を指定"></div></div>
 <div class="control-row"><span class="legend">問題数</span><div id="questionCounts" class="choices question-choices" role="group" aria-label="1枚の問題数"><button data-questions="5">5問</button><button data-questions="10">10問</button><button data-questions="20">20問</button><button data-questions="50">50問</button><button data-questions="100">100問</button></div></div><div class="control-row"><span class="legend">枚数</span><div id="counts" class="choices" role="group" aria-label="作成枚数"><button data-count="1">1枚</button><button data-count="3">3枚</button><button data-count="5">5枚</button><button data-count="10">10枚</button></div></div>
 <button class="primary make" id="generate">プリントを作成</button><p id="status" class="status" role="status" aria-live="polite"></p></aside>
-<section class="preview" aria-label="印刷プレビュー"><div class="preview-head"><div><h2>印刷プレビュー</h2><div id="summary" class="sub"></div></div><div class="mode" role="group" aria-label="表示する用紙"><button id="problemMode" aria-pressed="true">問題プリント</button><button id="answerMode" aria-pressed="false">解答一覧</button></div><div class="toolbar"><button class="primary" id="printBtn" disabled>書体を準備中</button></div></div><div class="stage"><div class="screen-paper" id="screen"></div></div><div class="pager"><button id="prev" aria-label="前のページ">‹</button><span id="pageNum">1 / 1</span><button id="next" aria-label="次のページ">›</button></div></section></main>
+<section class="preview" aria-label="印刷プレビュー"><div class="preview-head"><div><h2>印刷プレビュー</h2><div id="summary" class="sub"></div></div><div class="mode" role="group" aria-label="表示する用紙"><button id="problemMode" aria-pressed="true">問題プリント</button><button id="answerMode" aria-pressed="false">解答一覧</button><button id="bothMode" aria-pressed="false" class="hidden">問題＋解答</button></div><div class="toolbar"><button class="primary" id="printBtn" disabled>書体を準備中</button></div></div><div class="stage"><div class="screen-paper" id="screen"></div></div><div class="pager"><button id="prev" aria-label="前のページ">‹</button><span id="pageNum">1 / 1</span><button id="next" aria-label="次のページ">›</button></div></section></main>
 <div id="printArea" class="print-area"></div><div class="print-font-warning">印刷用書体を読み込み中です。画面に戻って「印刷・PDF保存」が有効になってから印刷してください。</div>
 <dialog id="peopleDialog"><div class="dialog-head"><h2>利用者の管理</h2><button data-close="peopleDialog">閉じる</button></div><div class="name-list" id="peopleList"></div><div class="add-row"><input id="newName" type="text" maxlength="12" placeholder="新しい名前" aria-label="新しい名前"><button class="primary" id="addPerson">追加</button></div><p class="dialog-note">名前はこの端末にのみ保存されます。<br>過去に作ったプリントの名前は変わりません。</p><p class="notice" id="nameNotice" role="status"></p></dialog>
 <dialog id="historyDialog"><div class="dialog-head"><h2>作成履歴</h2><button data-close="historyDialog">閉じる</button></div><div class="history-list" id="historyList"></div><p class="dialog-note">最近作成した20セットをこの端末に保存します。同じ問題を再印刷できます。</p></dialog>
 <dialog id="installDialog"><div class="dialog-head"><h2>アプリとして使う</h2><button data-close="installDialog">閉じる</button></div><div class="install-copy"><p>Chromebookのランチャーから、ブラウザのタブとは別のウィンドウで起動できます。</p><ol><li>Chromeの右上の「︙」を開きます。</li><li>「キャスト、保存、共有」から「ページをアプリとしてインストール」を選びます。アドレスバーにインストールのアイコンが出ている場合は、そこからも登録できます。</li><li>表示された案内に沿ってインストールしてください。</li></ol><p class="install-note">管理対象のアカウントではインストールが制限されることがあります。iPad・iPhoneはSafariの共有メニューからホーム画面に追加できます。</p></div></dialog>
+<dialog id="setDialog" aria-labelledby="setHeading">
+ <div class="set-head"><div><h2 id="setHeading">家庭学習プリントセット</h2><p>教科を組み合わせて、まとめて作成・印刷</p></div><button data-close="setDialog">閉じる</button></div>
+ <div class="set-tabs" role="group" aria-label="学習セットの機能"><button data-set-tab="edit" aria-pressed="true">セット作成</button><button data-set-tab="saved" aria-pressed="false">保存済み <span id="savedCount"></span></button><button data-set-tab="fav" aria-pressed="false">お気に入り <span id="favCount"></span></button><button data-set-tab="history" aria-pressed="false">セット履歴</button></div>
+ <section id="setEdit" class="set-panel">
+  <div class="set-config">
+   <div class="set-pair"><label>セット名<input id="setName" maxlength="32" type="text" placeholder="例：毎日の家庭学習"></label><label>利用者<select id="setPerson"></select></label></div>
+   <div class="set-check"><label><input type="checkbox" id="setPrintName" checked>名前を印刷</label><label><input type="checkbox" id="setPrintDate" checked>日付を印刷</label></div>
+   <div class="set-pair"><label>開始日<input id="setStart" type="date"></label><label>作成期間<select id="setDays"><option value="1">1日分</option><option value="5">5日分</option><option value="7">7日分</option></select></label></div>
+   <div class="set-picker">
+    <h3>単元を追加</h3>
+    <div class="set-pair"><label>教科<select id="pickSubject"></select></label><label>種類・学年<select id="pickOp"></select></label></div>
+    <label>単元<select id="pickUnit"></select></label>
+    <div id="pickStageRow" class="set-stage hidden"><span>九九の段</span><div id="pickStages"></div></div>
+    <div class="set-pair"><label>問題数／枚<select id="pickQuestion"></select></label><label>枚数<select id="pickCount"></select></label></div>
+    <div class="set-picker-actions"><button id="favoriteUnit" title="お気に入りに保存">☆ 保存</button><button id="addUnit" class="primary">＋ リストに追加</button></div>
+   </div>
+  </div>
+  <div class="set-plan">
+   <div class="set-plan-head"><h3>プリントの順番</h3><button id="newSet">新規</button></div>
+   <div id="setRows" class="set-rows"></div>
+   <div class="set-list-pager"><button id="setRowPrev" aria-label="前の単元一覧">‹</button><span id="setRowPage"></span><button id="setRowNext" aria-label="次の単元一覧">›</button></div>
+   <div id="setTotals" class="set-totals" aria-live="polite"></div>
+   <p class="set-help">毎日または曜日を指定。開始日から順番に、各教科の用紙を作成します。</p>
+  </div>
+ </section>
+ <section id="setListPanel" class="set-panel hidden"><div id="setList" class="set-list"></div><div class="set-list-pager"><button id="setListPrev" aria-label="前の一覧">‹</button><span id="setListPage"></span><button id="setListNext" aria-label="次の一覧">›</button></div></section>
+ <div class="set-foot"><p id="setNotice" role="status" aria-live="polite"></p><div id="setEditActions"><button id="saveSet">セットを保存</button><button class="primary" id="createBundle">まとめて作成</button></div></div>
+</dialog>
+
 <script>
 'use strict';
 // Domain layer: unit definitions and independent generators. Future subjects can register new engines and layouts.
@@ -2104,7 +2202,7 @@ function renderSettings(){
 function setStatus(s){$('status').textContent=s+(storageWarning?' 端末保存を利用できない場合があります。':'');}
 function markDirty(){dirty=true;setStatus('設定を変更しました。「プリントを作成」で反映します。');}
 function sheetTitle(unit,stages){return unit.title+(unit.stages?'（'+stages.slice().sort((a,b)=>a-b).join('・')+'の段）':'');}
-function createSet(save=true){try{const c=stateConfig(),unit=unitById[c.unitId];if(c.dateMode==='fixed'&&!c.date)throw Error('日付を指定してください。');let name=c.printName?(data.people.find(p=>p.id===c.personId)?.name||''):'';let date=c.dateMode==='today'?today():c.dateMode==='fixed'?c.date:'';current={id:id(),schema:1,created:new Date().toISOString(),config:c,title:sheetTitle(unit,c.stages),name,date,remainder:!!unit.remainder,questionsPerPage:c.questionsPerPage,pages:makePages(unit,c.stages,c.count,c.questionsPerPage)};mode='problem';pageIndex=0;dirty=false;if(save){data.history.unshift(current);data.history=data.history.slice(0,20);data.settings=c;persist();}renderPreview();setStatus(`${current.pages.length}枚・${current.pages.reduce((sum,page)=>sum+page.length,0)}問を作成しました。`+((unit.readingType==='focus'&&c.count*5>unit.get()[0].length||['social','science'].includes(unit.domain)&&c.count*c.questionsPerPage>unit.get()[0].length)?' 同じ問題もくり返します。':''));}catch(e){setStatus(e.message);}}
+function createSet(save=true){try{const c=stateConfig(),unit=unitById[c.unitId];if(c.dateMode==='fixed'&&!c.date)throw Error('日付を指定してください。');let name=c.printName?(data.people.find(p=>p.id===c.personId)?.name||''):'';let date=c.dateMode==='today'?today():c.dateMode==='fixed'?c.date:'';current={id:id(),schema:1,created:new Date().toISOString(),config:c,title:sheetTitle(unit,c.stages),name,date,remainder:!!unit.remainder,questionsPerPage:c.questionsPerPage,pages:makePages(unit,c.stages,c.count,c.questionsPerPage)};clearActiveBundle();mode='problem';pageIndex=0;dirty=false;if(save){data.history.unshift(current);data.history=data.history.slice(0,20);data.settings=c;persist();}renderPreview();setStatus(`${current.pages.length}枚・${current.pages.reduce((sum,page)=>sum+page.length,0)}問を作成しました。`+((unit.readingType==='focus'&&c.count*5>unit.get()[0].length||['social','science'].includes(unit.domain)&&c.count*c.questionsPerPage>unit.get()[0].length)?' 同じ問題もくり返します。':''));}catch(e){setStatus(e.message);}}
 // Layout layer: screen and print use the same A4 document factory.
 const symbol={add:'+',sub:'−',mul:'×',div:'÷'};
 // Apply the rounded numerical font to numeric runs while retaining Klee One
@@ -2122,7 +2220,7 @@ function updateFontUI(){
  const btn=$('printBtn');
  btn.disabled=!fontsReady&&!fontLoadError;
  btn.textContent=fontsReady?'印刷・PDF保存':fontLoadError?'書体を再読込':'書体を準備中';
- if(current)$('summary').textContent=`${current.pages.length}枚 · A4${isKanjiSet(current)?'横':'縦'} · ${current.pages[pageIndex]?.length||current.pages[0].length}問／枚`+(fontsReady?'':fontLoadError?' · 書体読込失敗':' · 書体読込中');
+ if(current)$('summary').textContent=isBundle(current)?setSummary()+(fontsReady?'':' · 書体読込中'):`${current.pages.length}枚 · A4${isKanjiSet(current)?'横':'縦'} · ${current.pages[pageIndex]?.length||current.pages[0].length}問／枚`+(fontsReady?'':fontLoadError?' · 書体読込失敗':' · 書体読込中');
 }
 async function loadPrintFonts(){
  fontsReady=false;fontLoadError=false;document.body.classList.remove('fonts-ready');updateFontUI();
@@ -3268,6 +3366,7 @@ function makeScienceSheet(set,index,answer=false){
 }
 
 function makeSheet(set,index,answer=false){
+ if(isBundle(set)){const ref=set.pages[index];return makeSheet(set.parts[ref.part],ref.index,answer);}
  if(unitById[set.config?.unitId]?.domain==='science')return makeScienceSheet(set,index,answer);
  if(unitById[set.config?.unitId]?.domain==='social')return makeSocialSheet(set,index,answer);
  if(unitById[set.config?.unitId]?.readingType)return makeReadingSheet(set,index,answer);
@@ -3321,11 +3420,92 @@ function makeSheet(set,index,answer=false){
 }
 function scalePreview(){const node=$('screen').firstElementChild;if(!node)return;const preview=$('screen'),stage=preview.parentElement;const desktop=matchMedia('(min-width:760px) and (min-height:430px)').matches;const landscape=node.classList.contains('kanji-sheet');const pageW=(landscape?297:210)*96/25.4,pageH=(landscape?210:297)*96/25.4;
 if(desktop){preview.style.height='100%';const sc=getComputedStyle(stage),availableH=stage.clientHeight-parseFloat(sc.paddingTop)-parseFloat(sc.paddingBottom);const scale=Math.min(1,preview.clientWidth/pageW,availableH/pageH);node.style.zoom=String(Math.max(.1,scale));}else{const scale=Math.min(1,preview.clientWidth/pageW);node.style.zoom=String(Math.max(.1,scale));preview.style.height=Math.ceil(pageH*scale)+'px';}}
-function preparePrint(){const area=$('printArea');area.replaceChildren();if(!current)return;current.pages.forEach((_,i)=>area.append(makeSheet(current,i,mode==='answer')));}
-function renderPreview(){if(!current)return;$('screen').replaceChildren(makeSheet(current,pageIndex,mode==='answer'));updateFontUI();$('pageNum').textContent=`${pageIndex+1} / ${current.pages.length}`;$('prev').disabled=pageIndex===0;$('next').disabled=pageIndex===current.pages.length-1;$('problemMode').setAttribute('aria-pressed',String(mode==='problem'));$('answerMode').setAttribute('aria-pressed',String(mode==='answer'));scalePreview();preparePrint();}
+function preparePrint(){const area=$('printArea');area.replaceChildren();if(!current)return;const frag=document.createDocumentFragment();for(let i=0;i<previewCount();i++){const sheet=makeSheet(current,actualPage(i),previewAnswer(i));if(isBundle(current)){const host=el('div','set-print-page');host.dataset.landscape=String(sheet.classList.contains('kanji-sheet'));host.append(sheet);frag.append(host);}else frag.append(sheet);}area.append(frag);}
+function renderPreview(){if(!current)return;const total=previewCount();pageIndex=Math.min(pageIndex,total-1);$('screen').replaceChildren(makeSheet(current,actualPage(pageIndex),previewAnswer(pageIndex)));updateFontUI();$('pageNum').textContent=`${pageIndex+1} / ${total}`;$('prev').disabled=pageIndex===0;$('next').disabled=pageIndex===total-1;$('problemMode').setAttribute('aria-pressed',String(mode==='problem'));$('answerMode').setAttribute('aria-pressed',String(mode==='answer'));$('bothMode').classList.toggle('hidden',!isBundle(current));$('bothMode').setAttribute('aria-pressed',String(mode==='both'));scalePreview();if(!isBundle(current))preparePrint();else $('printArea').replaceChildren();}
 function renderPeopleDialog(){const list=$('peopleList');list.replaceChildren();$('nameNotice').textContent='';data.people.forEach(p=>{let row=el('div','name-row');let input=el('input');input.type='text';input.maxLength=12;input.value=p.name;input.setAttribute('aria-label',p.name+'の名前を変更');let save=el('button','','変更'),del=el('button','danger','削除');save.onclick=()=>{const n=input.value.trim();if(!n){$('nameNotice').textContent='名前を入力してください。';return;}if(data.people.some(x=>x.id!==p.id&&x.name===n)){$('nameNotice').textContent='同じ名前が登録されています。';return;}p.name=n;persist();renderPeople();renderPeopleDialog();markDirty();};del.onclick=()=>{if(!confirm(`${p.name}を利用者一覧から削除しますか？ 作成履歴は残ります。`))return;data.people=data.people.filter(x=>x.id!==p.id);persist();renderPeople();renderPeopleDialog();markDirty();};row.append(input,save,del);list.append(row);});}
-function renderHistory(){let list=$('historyList');list.replaceChildren();if(!data.history.length){list.append(el('p','dialog-note','まだ履歴はありません。'));return;}data.history.forEach(set=>{let row=el('div','history-row'),copy=el('div','history-copy');copy.append(el('strong','',set.title),el('small','',`${set.name||'名前なし'} · ${set.pages.length}枚 × ${set.pages[0]?.length||100}問 · ${new Date(set.created).toLocaleString('ja-JP')}`));let open=el('button','','開く');open.onclick=()=>{current=set;applyConfig(set.config);pageIndex=0;mode='problem';dirty=false;renderPreview();$('historyDialog').close();setStatus('作成履歴から復元しました。');};row.append(copy,open);list.append(row);});}
+function renderHistory(){let list=$('historyList');list.replaceChildren();if(!data.history.length){list.append(el('p','dialog-note','まだ履歴はありません。'));return;}data.history.forEach(set=>{let row=el('div','history-row'),copy=el('div','history-copy');copy.append(el('strong','',set.title),el('small','',`${set.name||'名前なし'} · ${set.pages.length}枚 × ${set.pages[0]?.length||100}問 · ${new Date(set.created).toLocaleString('ja-JP')}`));let open=el('button','','開く');open.onclick=()=>{clearActiveBundle();current=set;applyConfig(set.config);pageIndex=0;mode='problem';dirty=false;renderPreview();$('historyDialog').close();setStatus('作成履歴から復元しました。');};row.append(copy,open);list.append(row);});}
+// Family sets use a separate, local-only key. Ordinary worksheet history is untouched.
+const SET_STORE='manabi-print-kobo-sets-v1',SET_MAX_PAGES=60,SET_MAX_ROWS=24;
+const SET_DOMAINS={math:'算数・整数',decimal:'算数・小数',fraction:'算数・分数',measure:'算数・測定',geometry:'算数・図形',angle:'算数・角度',relation:'算数・割合',data:'算数・データ',word:'算数・文章題',kanji:'国語',social:'社会',science:'理科'};
+const SET_DAYS=['日','月','火','水','木','金','土'];
+const cloneSet=x=>JSON.parse(JSON.stringify(x));
+function readSetData(){try{const v=JSON.parse(localStorage.getItem(SET_STORE)||'null');if(v?.schema===1&&['templates','favorites','history'].every(k=>Array.isArray(v[k])))return v;}catch(e){}return {schema:1,templates:[],favorites:[],history:[],active:null};}
+let setData=readSetData(),setDraft=null,setDirty=false,setTab='edit',setRowIndex=0,setListIndex=0,pickStages=[2,3];
+function writeSetData(next){try{localStorage.setItem(SET_STORE,JSON.stringify(next));setData=next;return true;}catch(e){return false;}}
+function setNotice(msg){$('setNotice').textContent=msg;}
+function setCounts(u){const d=domainOf(u);return d==='kanji'?jpCounts(u):d==='geometry'?GEO_COUNTS:d==='angle'?ANGLE_COUNTS:d==='relation'?REL_COUNTS:d==='data'?dtCounts(u):d==='word'?WORD_COUNTS:['social','science'].includes(d)?u.counts:QUESTION_COUNTS;}
+function setSheetCounts(u){return Array.from({length:Math.min(10,u.maxSheets||10)},(_,i)=>i+1);}
+function setOpKey(u){return domainOf(u)==='kanji'?'jp-g'+u.grade:u.op;}
+function setOpLabel(op){const b=[...document.querySelectorAll('#ops [data-op]')].find(x=>x.dataset.op===op);return b?.getAttribute('aria-label')||b?.textContent.trim()||op;}
+function fillOpts(node,entries,want){node.replaceChildren(...entries.map(([val,label])=>new Option(label,val)));if(entries.some(([v])=>String(v)===String(want)))node.value=String(want);}
+function setPickerDomain(wantOp,wantUnit,wantQ,wantCount,wantStages){const d=$('pickSubject').value,group=units.filter(u=>domainOf(u)===d),ops=[...new Set(group.map(setOpKey))];fillOpts($('pickOp'),ops.map(o=>[o,setOpLabel(o)]),wantOp);setPickerOp(wantUnit,wantQ,wantCount,wantStages);}
+function setPickerOp(wantUnit,wantQ,wantCount,wantStages){const domain=$('pickSubject').value,operation=$('pickOp').value,group=units.filter(u=>domainOf(u)===domain&&setOpKey(u)===operation);const node=$('pickUnit');node.replaceChildren();const groups=new Map();for(const u of group){const name=unitSection(u);if(!groups.has(name)){const g=document.createElement('optgroup');g.label=name;groups.set(name,g);node.append(g);}groups.get(name).append(new Option(u.label||u.title,u.id));}if(group.some(u=>u.id===wantUnit))node.value=wantUnit;setPickerUnit(wantQ,wantCount,wantStages);}
+function setPickerUnit(wantQ,wantCount,wantStages){const u=unitById[$('pickUnit').value];if(!u)return;const qs=setCounts(u);fillOpts($('pickQuestion'),qs.map(n=>[n,n+'問']),wantQ??Math.max(...qs));fillOpts($('pickCount'),setSheetCounts(u).map(n=>[n,n+'枚']),wantCount??1);pickStages=Array.isArray(wantStages)?wantStages.filter(n=>D1.includes(n)):[2,3];if(u.stages==='one')pickStages=[pickStages[0]||2];if(u.stages==='multi'&&pickStages.length<2)pickStages=[2,3];renderPickerStages();renderFavoriteBtn();}
+function renderPickerStages(){const u=unitById[$('pickUnit').value];$('pickStageRow').classList.toggle('hidden',!u?.stages);$('pickStages').replaceChildren();if(!u?.stages)return;for(const n of D1){const b=el('button','',String(n));b.setAttribute('aria-label',n+'の段');b.setAttribute('aria-pressed',String(pickStages.includes(n)));b.onclick=()=>{if(u.stages==='one')pickStages=[n];else if(!pickStages.includes(n))pickStages.push(n);else if(pickStages.length>2)pickStages=pickStages.filter(x=>x!==n);renderPickerStages();renderFavoriteBtn();};$('pickStages').append(b);}}
+function normalizeEntry(e){const u=unitById[e?.unitId];if(!u)throw Error('単元を選び直してください。');const q=Number(e.questionsPerPage),n=Number(e.count),stages=[...new Set((e.stages||[]).filter(x=>D1.includes(x)))].sort((a,b)=>a-b);if(!setCounts(u).includes(q)||!setSheetCounts(u).includes(n))throw Error('問題数・枚数を選び直してください。');if(u.stages==='one'&&stages.length!==1||u.stages==='multi'&&stages.length<2)throw Error('九九の段を選び直してください。');const day=String(e.day??'all');if(day!=='all'&&!['0','1','2','3','4','5','6'].includes(day))throw Error('曜日を選び直してください。');return {unitId:u.id,questionsPerPage:q,count:n,stages:u.stages?stages:[],day};}
+function pickerEntry(){return normalizeEntry({unitId:$('pickUnit').value,questionsPerPage:+$('pickQuestion').value,count:+$('pickCount').value,stages:pickStages,day:'all'});}
+const favoriteKey=e=>[e.unitId,e.questionsPerPage,e.count,e.stages.join(',')].join('|');
+function renderFavoriteBtn(){let entry;try{entry=pickerEntry();}catch(e){return;}$('favoriteUnit').textContent=setData.favorites.some(f=>favoriteKey(f)===favoriteKey(entry))?'★ 登録済み':'☆ 保存';$('favoriteUnit').disabled=setData.favorites.some(f=>favoriteKey(f)===favoriteKey(entry));}
+function newSetDraft(){return {id:id(),title:'毎日の家庭学習',personId:$('person').value,printName:$('printName').checked,printDate:true,days:7,entries:[]};}
+function setPersonOpts(want){fillOpts($('setPerson'),[['','名前なし（空欄）'],...data.people.map(p=>[p.id,p.name])],want);}
+function updateSetInputs(){setPersonOpts(setDraft.personId);$('setName').value=setDraft.title;$('setPrintName').checked=setDraft.printName;$('setPrintDate').checked=setDraft.printDate;$('setDays').value=String(setDraft.days||7);if(!$('setStart').value)$('setStart').value=today();}
+function syncSetInputs(){setDraft.title=$('setName').value.trim();setDraft.personId=$('setPerson').value;setDraft.printName=$('setPrintName').checked;setDraft.printDate=$('setPrintDate').checked;setDraft.days=+$('setDays').value;}
+function setDatePlan(start,days){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(start||'');if(!m||![1,5,7].includes(days))throw Error('開始日と作成期間を指定してください。');const d=new Date(+m[1],+m[2]-1,+m[3],12);if(d.getFullYear()!==+m[1]||d.getMonth()!==+m[2]-1||d.getDate()!==+m[3])throw Error('開始日を確認してください。');return Array.from({length:days},(_,i)=>{const v=new Date(d);v.setDate(d.getDate()+i);return {date:`${v.getFullYear()}-${String(v.getMonth()+1).padStart(2,'0')}-${String(v.getDate()).padStart(2,'0')}`,day:String(v.getDay())};});}
+function setSchedule(draft,start){const entries=draft.entries.map(normalizeEntry),dates=setDatePlan(start,draft.days);const jobs=dates.flatMap(d=>entries.filter(e=>e.day==='all'||e.day===d.day).map(e=>({...e,date:d.date})));return {jobs,pages:jobs.reduce((sum,j)=>sum+j.count,0),questions:jobs.reduce((sum,j)=>sum+j.count*j.questionsPerPage,0),dates};}
+function setRowsPerPage(){return innerHeight<=465?2:innerHeight<=690?3:innerHeight<=740?4:5;}
+function setListPerPage(){return innerHeight<=500?3:innerHeight<=650?4:6;}
+function setRowTitle(e){const u=unitById[e.unitId];return u?sheetTitle(u,e.stages||[]):'単元が見つかりません';}
+function setRowDetail(e){const u=unitById[e.unitId];return `${SET_DOMAINS[domainOf(u)]} · ${e.questionsPerPage}問 × ${e.count}枚`;}
+function setRowAction(label,title,callback){const b=el('button','',label);b.setAttribute('aria-label',title);b.title=title;b.onclick=callback;return b;}
+function renderSetRows(){const list=$('setRows'),per=setRowsPerPage(),all=setDraft.entries,last=Math.max(0,Math.ceil(all.length/per)-1);setRowIndex=Math.min(last,Math.max(0,setRowIndex));list.replaceChildren();if(!all.length)list.append(el('div','set-row-empty','左側から単元を追加してください。'));
+ all.slice(setRowIndex*per,(setRowIndex+1)*per).forEach((entry,j)=>{const i=setRowIndex*per+j,row=el('div','set-row');row.dataset.index=i;const title=el('div','set-row-title',`${i+1}. ${setRowTitle(entry)}`),detail=el('div','set-row-copy',setRowDetail(entry)),day=el('select');day.setAttribute('aria-label',`${i+1}番目の曜日`);fillOpts(day,[['all','毎日'],...[1,2,3,4,5,6,0].map(n=>[String(n),SET_DAYS[n]+'曜日'])],entry.day);day.onchange=()=>{entry.day=day.value;setDirty=true;renderSetTotals();};const actions=el('div','set-row-buttons');const up=setRowAction('↑','上に移動',()=>moveSetRow(i,-1)),down=setRowAction('↓','下に移動',()=>moveSetRow(i,1)),remove=setRowAction('×','単元を外す',()=>{all.splice(i,1);setDirty=true;renderSetRows();});up.disabled=i===0;down.disabled=i===all.length-1;actions.append(up,down,remove);row.append(title,day,detail,actions);list.append(row);});
+ $('setRowPrev').disabled=setRowIndex===0;$('setRowNext').disabled=setRowIndex>=last;$('setRowPage').textContent=`${setRowIndex+1} / ${last+1} · ${all.length}単元`;renderSetTotals();}
+function moveSetRow(i,d){const all=setDraft.entries,j=i+d;if(j<0||j>=all.length)return;[all[i],all[j]]=[all[j],all[i]];setRowIndex=Math.floor(j/setRowsPerPage());setDirty=true;renderSetRows();}
+function renderSetTotals(){try{syncSetInputs();const schedule=setSchedule(setDraft,$('setStart').value);$('setTotals').textContent=`${schedule.pages}枚・${schedule.questions}問（解答付きなら${schedule.pages*2}枚）`+(schedule.pages>SET_MAX_PAGES?'　上限60枚を超えています。':'');$('createBundle').disabled=!schedule.pages||schedule.pages>SET_MAX_PAGES;}catch(e){$('setTotals').textContent=e.message;$('createBundle').disabled=true;}}
+function addSetEntry(entry){if(setDraft.entries.length>=SET_MAX_ROWS){setNotice('1セットは24項目までです。');return;}try{setDraft.entries.push(normalizeEntry(entry));setRowIndex=Math.floor((setDraft.entries.length-1)/setRowsPerPage());setDirty=true;showSetTab('edit');setNotice('単元を追加しました。');}catch(e){setNotice(e.message);}}
+function updateSetBadges(){$('savedCount').textContent=setData.templates.length?'('+setData.templates.length+')':'';$('favCount').textContent=setData.favorites.length?'('+setData.favorites.length+')':'';}
+function confirmSetDraft(){return !setDirty||confirm('未保存のセット編集を破棄してよいですか？');}
+function showSetTab(tab){setTab=tab;$('setEdit').classList.toggle('hidden',tab!=='edit');$('setListPanel').classList.toggle('hidden',tab==='edit');$('setEditActions').classList.toggle('hidden',tab!=='edit');document.querySelectorAll('[data-set-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setTab===tab)));updateSetBadges();if(tab==='edit'){renderSetRows();renderFavoriteBtn();}else renderSetList();}
+function setListRow(title,sub,actions){const row=el('div','set-list-row'),copy=el('div');copy.append(el('strong','',title),el('small','',sub));row.append(copy,...actions);return row;}
+function deleteSetItem(key,index,label){if(!confirm(label+'を一覧から削除しますか？ 他の履歴・利用者情報は変更しません。'))return;const next=cloneSet(setData);if(key==='history'&&next.active===next.history[index].id)next.active=null;next[key].splice(index,1);if(!writeSetData(next)){setNotice('端末に保存できませんでした。');return;}showSetTab(setTab);setNotice('削除しました。');}
+function renderSetList(){const key=setTab==='saved'?'templates':setTab==='fav'?'favorites':'history',all=setData[key],per=setListPerPage(),last=Math.max(0,Math.ceil(all.length/per)-1);setListIndex=Math.min(last,Math.max(0,setListIndex));const list=$('setList');list.replaceChildren();
+ if(!all.length)list.append(el('div','set-row-empty',key==='templates'?'保存したセットはありません。セット作成から登録できます。':key==='favorites'?'お気に入りはありません。単元選択の「☆ 保存」で登録できます。':'セットの作成履歴はまだありません。'));
+ all.slice(setListIndex*per,(setListIndex+1)*per).forEach((item,j)=>{const i=setListIndex*per+j;let title,sub,main,del=setRowAction('削除','この項目を削除',()=>deleteSetItem(key,i,title));if(key==='templates'){title=item.title;sub=(data.people.find(p=>p.id===item.personId)?.name||'名前なし')+` · ${item.entries.length}単元 · ${item.days}日分`;main=setRowAction('開く','セットを編集',()=>{if(!confirmSetDraft())return;setDraft=cloneSet(item);setDirty=false;setRowIndex=0;updateSetInputs();showSetTab('edit');setNotice('保存済みセットを開きました。');});}else if(key==='favorites'){title=setRowTitle(item);sub=setRowDetail(item);main=setRowAction('追加','セットに追加',()=>addSetEntry(item));}else{title=item.title;sub=`${item.name||'名前なし'} · ${item.pages.length}枚 · ${item.start}から${item.days}日分`;main=setRowAction('再印刷','作成済みの問題を開く',()=>openBundle(item,true));}list.append(setListRow(title,sub,[main,del]));});
+ $('setListPrev').disabled=setListIndex===0;$('setListNext').disabled=setListIndex>=last;$('setListPage').textContent=`${setListIndex+1} / ${last+1} · ${all.length}件`;}
+function openSetDialog(){if(!setDraft){setDraft=newSetDraft();updateSetInputs();}else{syncSetInputs();setPersonOpts(setDraft.personId);}const u=unitById[unitId];fillOpts($('pickSubject'),Object.entries(SET_DOMAINS),currentDomain());setPickerDomain(setOpKey(u),u.id,questionsPerPage,count,selectedStages);setRowIndex=Math.min(setRowIndex,Math.max(0,Math.ceil(setDraft.entries.length/setRowsPerPage())-1));showSetTab('edit');setNotice('');$('setDialog').showModal();}
+function saveSetTemplate(){try{syncSetInputs();if(!setDraft.title)throw Error('セット名を入力してください。');if(!setDraft.entries.length)throw Error('単元を1つ以上追加してください。');const item={...cloneSet(setDraft),entries:setDraft.entries.map(normalizeEntry)};const next=cloneSet(setData);const i=next.templates.findIndex(t=>t.id===item.id);if(i<0&&next.templates.length>=50)throw Error('セットは50件まで保存できます。');if(i<0)next.templates.unshift(item);else next.templates[i]=item;if(!writeSetData(next))throw Error('端末の保存容量を確認してください。保存済みのセットは変更していません。');setDirty=false;updateSetBadges();setNotice('この端末にセットを保存しました。');}catch(e){setNotice(e.message);}}
+function bundlePart(job,pages,name,personId,printName,printDate){const u=unitById[job.unitId];return {schema:1,config:{unitId:u.id,op:u.op,stages:job.stages,count:job.count,questionsPerPage:job.questionsPerPage,personId,printName,dateMode:printDate?'fixed':'blank',date:job.date},title:sheetTitle(u,job.stages),name,date:printDate?job.date:'',scheduledDate:job.date,remainder:!!u.remainder,questionsPerPage:job.questionsPerPage,pages};}
+function generateBundle(draft,start){const schedule=setSchedule(draft,start);if(!draft.title||!schedule.pages||schedule.pages>SET_MAX_PAGES)throw Error('セット名・単元を確認してください。問題プリントは60枚までです。');
+ const name=draft.printName?(data.people.find(p=>p.id===draft.personId)?.name||''):'',groups=new Map();
+ // Generate one bank for matching conditions across dates. Recycle only when the original bank requires it.
+ const key=j=>[j.unitId,j.questionsPerPage,j.stages.join(',')].join('|');
+ for(const j of schedule.jobs){const k=key(j);if(!groups.has(k))groups.set(k,{job:j,count:0,pages:[],offset:0});groups.get(k).count+=j.count;}
+ for(const g of groups.values()){const u=unitById[g.job.unitId];let remaining=g.count;while(remaining){const n=u.readingType?Math.min(remaining,u.maxSheets||10):remaining;const pg=makePages(u,g.job.stages,n,g.job.questionsPerPage);if(pg.length!==n||pg.some(p=>p.length!==g.job.questionsPerPage))throw Error('単元の問題数を確認してください：'+u.title);g.pages.push(...pg);remaining-=n;}}
+ const parts=schedule.jobs.map(j=>{const g=groups.get(key(j)),pg=g.pages.slice(g.offset,g.offset+j.count);g.offset+=j.count;return bundlePart(j,pg,name,draft.personId,draft.printName,draft.printDate);});
+ const pages=parts.flatMap((p,i)=>p.pages.map((q,j)=>({part:i,index:j,length:q.length})));
+ return {kind:'bundle',schema:1,id:id(),title:draft.title,name,personId:draft.personId,created:new Date().toISOString(),start,days:draft.days,parts,pages,questions:schedule.questions};
+}
+function createBundle(){try{syncSetInputs();const bundle=generateBundle(setDraft,$('setStart').value),next=cloneSet(setData);next.history.unshift(bundle);next.history=next.history.slice(0,10);next.active=bundle.id;const saved=writeSetData(next);openBundle(bundle,false);setStatus(`${bundle.title}：${bundle.pages.length}枚・${bundle.questions}問を作成しました。`+(saved?' セット履歴に保存しました。':' 端末容量のため履歴を保存できませんでした。今すぐ印刷できます。'));}catch(e){setNotice(e.message);}}
+function openBundle(bundle,remember){if(remember){const next=cloneSet(setData);next.active=bundle.id;writeSetData(next);}current=bundle;mode='problem';pageIndex=0;dirty=false;$('setDialog').close();renderPreview();setStatus('セット履歴から復元しました。同じ問題を印刷できます。');}
+function clearActiveBundle(){if(setData.active){const next=cloneSet(setData);next.active=null;writeSetData(next);}}
+const isBundle=s=>s?.kind==='bundle'&&Array.isArray(s.parts);
+function previewCount(){return current?.pages.length*(mode==='both'&&isBundle(current)?2:1)||1;}
+function actualPage(i){return i%current.pages.length;}
+function previewAnswer(i){return mode==='answer'||mode==='both'&&i>=current.pages.length;}
+function setSummary(){const i=actualPage(pageIndex),ref=current.pages[i],part=current.parts[ref.part],u=unitById[part.config.unitId];return `${current.title} · ${current.pages.length}枚 · ${part.scheduledDate.slice(5).replace('-','/')} · ${SET_DOMAINS[domainOf(u)]} · A4${isKanjiSet(part)?'横':'縦'} · ${ref.length}問`;}
+function bundleBindings(){
+ $('setBtn').onclick=openSetDialog;document.querySelectorAll('[data-set-tab]').forEach(b=>b.onclick=()=>{setListIndex=0;setNotice('');showSetTab(b.dataset.setTab);});$('pickSubject').onchange=()=>setPickerDomain();$('pickOp').onchange=()=>setPickerOp();$('pickUnit').onchange=()=>setPickerUnit();$('pickQuestion').onchange=$('pickCount').onchange=renderFavoriteBtn;
+ $('addUnit').onclick=()=>{try{addSetEntry(pickerEntry());}catch(e){setNotice(e.message);}};
+ $('favoriteUnit').onclick=()=>{try{const e=pickerEntry(),next=cloneSet(setData);if(next.favorites.length>=100)throw Error('お気に入りは100件までです。');if(next.favorites.some(f=>favoriteKey(f)===favoriteKey(e)))return;next.favorites.unshift(e);if(!writeSetData(next))throw Error('端末に保存できませんでした。');updateSetBadges();renderFavoriteBtn();setNotice('お気に入りに登録しました。');}catch(e){setNotice(e.message);}};
+ $('newSet').onclick=()=>{if(!confirmSetDraft())return;setDraft=newSetDraft();setDirty=false;setRowIndex=0;updateSetInputs();renderSetRows();setNotice('新しいセットを作成します。');};
+ ['setName','setPerson','setPrintName','setPrintDate','setDays'].forEach(k=>$(k).addEventListener(k==='setName'?'input':'change',()=>{setDirty=true;renderSetTotals();}));$('setStart').onchange=renderSetTotals;
+ $('setRowPrev').onclick=()=>{setRowIndex--;renderSetRows();};$('setRowNext').onclick=()=>{setRowIndex++;renderSetRows();};$('setListPrev').onclick=()=>{setListIndex--;renderSetList();};$('setListNext').onclick=()=>{setListIndex++;renderSetList();};$('saveSet').onclick=saveSetTemplate;$('createBundle').onclick=createBundle;
+ $('bothMode').onclick=()=>{if(isBundle(current)){mode='both';pageIndex=0;renderPreview();}};
+ window.addEventListener('resize',()=>{if($('setDialog').open){if(setTab==='edit')renderSetRows();else renderSetList();}});
+}
+
 // UI bindings.
+bundleBindings();
 $('subjects').addEventListener('click',e=>{
  const b=e.target.closest('[data-subject]');if(!b)return;
  const want=b.dataset.subject;
@@ -3333,7 +3513,7 @@ $('subjects').addEventListener('click',e=>{
  rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:want==='geometry'?lastGeometry:want==='angle'?lastAngle:want==='relation'?lastRelation:want==='data'?lastData:want==='word'?lastWord:want==='social'?lastSocial:want==='science'?lastScience:lastMath);
  renderSettings();markDirty();
 });
-$('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();if(domain==='kanji'&&b.dataset.jpOp){const g=Number(b.dataset.op.slice(-1));const kind=unitById[unitId].jpKind;unitId=(kind&&unitById['jp-'+g+'-'+kind])?'jp-'+g+'-'+kind:'kanji-g'+g;op='kanji';renderSettings();markDirty();return;}op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b&&!b.disabled){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';renderPreview();};$('answerMode').onclick=()=>{mode='answer';renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<current.pages.length){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
+$('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();if(domain==='kanji'&&b.dataset.jpOp){const g=Number(b.dataset.op.slice(-1));const kind=unitById[unitId].jpKind;unitId=(kind&&unitById['jp-'+g+'-'+kind])?'jp-'+g+'-'+kind:'kanji-g'+g;op='kanji';renderSettings();markDirty();return;}op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b&&!b.disabled){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('answerMode').onclick=()=>{mode='answer';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<previewCount()){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);const activeBundle=setData.history.find(b=>b.id===setData.active&&isBundle(b));if(activeBundle){current=activeBundle;renderPreview();setStatus('前回の学習セットを表示しています。');}else if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
 loadPrintFonts();
 // Installable app shell; native Chrome install prompt when offered.
 let deferredInstall=null;
