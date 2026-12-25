@@ -368,13 +368,49 @@
 .sheet[data-relation][data-questions="5"] .rel-response .geo-answer{min-height:9mm}
 .sheet[data-relation][data-questions="5"] .rel-reason{font-size:10.5pt;line-height:1.4}
 @media screen and (min-width:760px) and (max-height:630px){.subject-choices{gap:2px}.subject-choices button{font-size:10px}.operation.rel-ops button{font-size:14px}.operation.rel-ops small{font-size:9px}}
+
+/* 1.10 data literacy: graphite-only vector diagrams and ample hand-drawing space. */
+.subject-choices{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.subject-choices button{font-size:12px;min-height:29px}
+.operation.data-ops{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.operation.data-ops button{font-size:15px}
+.operation.data-ops small{font-size:9px}
+.dt-item{padding:1.2mm 1.6mm;gap:.5mm}
+.dt-question{font-size:11pt;white-space:normal;line-height:1.25;min-height:4.5mm;align-items:flex-start}
+.dt-task{min-width:0;overflow-wrap:anywhere}
+.dt-body{display:flex;flex:1;min-height:0;gap:2mm}
+.dt-graphic,.dt-source{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.dt-graphic{flex:0 0 67%}
+.dt-draw .dt-source{flex:0 0 36%}
+.dt-draw .dt-graphic{flex:1}
+.dt-work{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:.5mm 0 1mm}
+.dt-space{flex:1}
+.dt-response{font-size:11pt;min-height:8mm;gap:.8mm}
+.dt-response .geo-answer{min-height:7mm;white-space:normal;line-height:1.1;overflow-wrap:anywhere}
+.dt-response .measure-unit{font-size:9pt;white-space:nowrap}
+.dt-reason{font-size:10pt;overflow-wrap:anywhere;line-height:1.3}
+.dt-diagram{display:block;width:100%;height:100%;max-height:100%}
+.dt-diagram text{font-family:"Manabi Nunito","Manabi Klee",sans-serif;fill:#111;font-weight:400}
+.dt-edge{stroke:#222;stroke-width:1.15;stroke-linejoin:round}
+.dt-grid{gap:1.5mm}
+.dt-diagram .dt-grid{stroke:#777;stroke-width:.65}
+.dt-plot{stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dt-halo{stroke:white;stroke-width:2.8px;paint-order:stroke;stroke-linejoin:round}
+.sheet[data-data][data-questions="10"] .dt-question{font-size:9.5pt;min-height:7mm}
+.sheet[data-data][data-questions="10"] .dt-body{flex-direction:column;gap:0}
+.sheet[data-data][data-questions="10"] .dt-graphic{flex:1}
+.sheet[data-data][data-questions="10"] .dt-work{flex:none;padding:0}
+.sheet[data-data][data-questions="10"] .dt-response{font-size:10pt;min-height:5.4mm}
+.sheet[data-data][data-questions="10"] .dt-response .geo-answer{min-height:5mm}
+.sheet[data-data][data-questions="10"] .dt-reason{font-size:8pt;line-height:1.1}
+@media screen and (min-width:760px) and (max-height:630px){.subject-choices{gap:2px}.subject-choices button{font-size:11px;min-height:25px}.operation.data-ops button{font-size:13px}.operation.data-ops small{font-size:8px}}
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.9.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.10.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
-<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
+<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
 <div class="control-row person-row"><label for="person">利用者</label><div class="control-content"><div class="person-controls"><select id="person" class="select"></select><button id="peopleBtn">名前を管理</button></div><label class="subfield"><input type="checkbox" id="printName" checked>名前を印刷する</label></div></div>
-<div class="control-row" id="mathOpRow"><span class="legend" id="opLabel">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button><button data-op="basic" class="hidden">≡<small>基礎</small></button><button data-op="length" data-measure-op class="hidden" aria-label="長さ"><span>↔</span><small>長さ</small></button><button data-op="mass" data-measure-op class="hidden" aria-label="重さ"><span>g</span><small>重さ</small></button><button data-op="capacity" data-measure-op class="hidden" aria-label="かさ"><span>L</span><small>かさ</small></button><button data-op="time" data-measure-op class="hidden" aria-label="時間"><span>時</span><small>時間</small></button><button data-op="area" data-measure-op class="hidden" aria-label="面積"><span>m²</span><small>面積</small></button><button data-op="volume" data-measure-op class="hidden" aria-label="体積"><span>m³</span><small>体積</small></button><button data-op="measuremix" data-measure-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="geo-area" data-geometry-op class="hidden" aria-label="面積"><span>▱</span><small>面積</small></button><button data-op="geo-perimeter" data-geometry-op class="hidden" aria-label="周り"><span>□</span><small>周り</small></button><button data-op="geo-circle" data-geometry-op class="hidden" aria-label="円"><span>○</span><small>円</small></button><button data-op="geo-volume" data-geometry-op class="hidden" aria-label="体積"><span>立</span><small>体積</small></button><button data-op="geo-composite" data-geometry-op class="hidden" aria-label="複合"><span>⊞</span><small>複合</small></button><button data-op="geo-mix" data-geometry-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="angle-pro" data-angle-op class="hidden" aria-label="分度器"><span>∠</span><small>分度器</small></button><button data-op="angle-calc" data-angle-op class="hidden" aria-label="角度の計算"><span>∡</span><small>角度</small></button><button data-op="angle-line" data-angle-op class="hidden" aria-label="平行・垂直・四角形"><span>⊥</span><small>直線</small></button><button data-op="angle-sym" data-angle-op class="hidden" aria-label="線対称・点対称"><span>◐</span><small>対称</small></button><button data-op="angle-net" data-angle-op class="hidden" aria-label="展開図"><span>□</span><small>展開図</small></button><button data-op="angle-mix" data-angle-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="rel-rate" data-rel-op class="hidden" aria-label="割合"><span>÷</span><small>割合</small></button><button data-op="rel-percent" data-rel-op class="hidden" aria-label="百分率・歩合"><span>%</span><small>百分率</small></button><button data-op="rel-ratio" data-rel-op class="hidden" aria-label="比"><span>：</span><small>比</small></button><button data-op="rel-speed" data-rel-op class="hidden" aria-label="速さ"><span>→</span><small>速さ</small></button><button data-op="rel-mix" data-rel-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button></div></div>
+<div class="control-row" id="mathOpRow"><span class="legend" id="opLabel">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button><button data-op="basic" class="hidden">≡<small>基礎</small></button><button data-op="length" data-measure-op class="hidden" aria-label="長さ"><span>↔</span><small>長さ</small></button><button data-op="mass" data-measure-op class="hidden" aria-label="重さ"><span>g</span><small>重さ</small></button><button data-op="capacity" data-measure-op class="hidden" aria-label="かさ"><span>L</span><small>かさ</small></button><button data-op="time" data-measure-op class="hidden" aria-label="時間"><span>時</span><small>時間</small></button><button data-op="area" data-measure-op class="hidden" aria-label="面積"><span>m²</span><small>面積</small></button><button data-op="volume" data-measure-op class="hidden" aria-label="体積"><span>m³</span><small>体積</small></button><button data-op="measuremix" data-measure-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="geo-area" data-geometry-op class="hidden" aria-label="面積"><span>▱</span><small>面積</small></button><button data-op="geo-perimeter" data-geometry-op class="hidden" aria-label="周り"><span>□</span><small>周り</small></button><button data-op="geo-circle" data-geometry-op class="hidden" aria-label="円"><span>○</span><small>円</small></button><button data-op="geo-volume" data-geometry-op class="hidden" aria-label="体積"><span>立</span><small>体積</small></button><button data-op="geo-composite" data-geometry-op class="hidden" aria-label="複合"><span>⊞</span><small>複合</small></button><button data-op="geo-mix" data-geometry-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="angle-pro" data-angle-op class="hidden" aria-label="分度器"><span>∠</span><small>分度器</small></button><button data-op="angle-calc" data-angle-op class="hidden" aria-label="角度の計算"><span>∡</span><small>角度</small></button><button data-op="angle-line" data-angle-op class="hidden" aria-label="平行・垂直・四角形"><span>⊥</span><small>直線</small></button><button data-op="angle-sym" data-angle-op class="hidden" aria-label="線対称・点対称"><span>◐</span><small>対称</small></button><button data-op="angle-net" data-angle-op class="hidden" aria-label="展開図"><span>□</span><small>展開図</small></button><button data-op="angle-mix" data-angle-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="rel-rate" data-rel-op class="hidden" aria-label="割合"><span>÷</span><small>割合</small></button><button data-op="rel-percent" data-rel-op class="hidden" aria-label="百分率・歩合"><span>%</span><small>百分率</small></button><button data-op="rel-ratio" data-rel-op class="hidden" aria-label="比"><span>：</span><small>比</small></button><button data-op="rel-speed" data-rel-op class="hidden" aria-label="速さ"><span>→</span><small>速さ</small></button><button data-op="rel-mix" data-rel-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="data-table" data-data-op class="hidden" aria-label="表・絵グラフ"><span>表</span><small>表・絵</small></button><button data-op="data-bar" data-data-op class="hidden" aria-label="棒グラフ"><span>▥</span><small>棒</small></button><button data-op="data-line" data-data-op class="hidden" aria-label="折れ線グラフ"><span>╱</span><small>折れ線</small></button><button data-op="data-share" data-data-op class="hidden" aria-label="円・帯グラフ"><span>◔</span><small>円・帯</small></button><button data-op="data-stats" data-data-op class="hidden" aria-label="平均・代表値"><span>x̄</span><small>代表値</small></button><button data-op="data-freq" data-data-op class="hidden" aria-label="度数・ドット"><span>••</span><small>度数</small></button><button data-op="data-mix" data-data-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button></div></div>
 <div class="control-row"><label id="unitLabel" for="unit">単元</label><select id="unit" class="select"></select></div>
 <div id="stageField" class="control-row hidden"><label for="stages">九九の段</label><div class="stage-control"><div id="stages" class="stage-choices" role="group" aria-label="九九の段"></div><span id="stageHint" class="sub stage-hint">複数の段を選択</span></div></div>
 <div class="control-row"><label for="dateMode">日付</label><div class="date-controls"><select id="dateMode" class="select"><option value="blank">空欄（手書き）</option><option value="today">今日の日付</option><option value="fixed">日付を指定</option></select><input type="date" id="date" class="hidden" aria-label="日付を指定"></div></div>
@@ -1275,6 +1311,124 @@ const speedMix=rMix('speed-mix','speed','速さの計算（混合）',speeds.sli
 rMix('all','mix','割合・比・速さ（総合）',[basicRate,percentMix,ratioMix,speedMix]);
 units.push(...relUnits);
 
+// Original synthetic examples: no actual survey or pupil data.
+const DATA_COUNTS=[5,10],dataUnits=[];
+const dtSum=a=>a.reduce((s,v)=>s+v,0),dtSort=a=>a.slice().sort((a,b)=>a-b);
+const dtFmt=v=>String(Math.round(v*1000)/1000);
+const dtContexts=[
+ {title:'すきなくだもの',labels:['りんご','みかん','ぶどう','もも'],unit:'人'},
+ {title:'すきな色',labels:['赤','青','黄','緑'],unit:'人'},
+ {title:'読んだ本の種類',labels:['物語','科学','歴史','図鑑'],unit:'冊'},
+ {title:'花だんの花',labels:['バラ','ゆり','きく','パンジー'],unit:'本'},
+ {title:'すきな遊び',labels:['おにご','なわとび','ボール','かくれん'],unit:'人'},
+ {title:'集めた木の実',labels:['どんぐり','くり','まつぼっくり','くるみ'],unit:'個'}
+];
+// Use short, complete labels, never truncate meaning.
+dtContexts[4].labels=['おにごっこ','なわとび','ボール','かくれんぼ'];
+dtContexts[5].labels=['どんぐり','くり','まつかさ','くるみ'];
+const dtTimeContexts=[
+ {title:'午前の気温',labels:['9時','10時','11時','12時'],unit:'℃',base:10,step:2},
+ {title:'読書の時間',labels:['月','火','水','木'],unit:'分',base:0,step:5},
+ {title:'図書室の貸出数',labels:['月','火','水','木'],unit:'冊',base:0,step:5},
+ {title:'水の量',labels:['1日','2日','3日','4日'],unit:'L',base:0,step:2}
+];
+function dtR(seed){let x=(seed+17)>>>0;return n=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return Math.floor(x/4294967296*n);};}
+function dtShuffle(a,r){a=a.slice();for(let j=a.length-1;j>0;j--){let k=r(j+1);[a[j],a[k]]=[a[k],a[j]];}return a;}
+function dtCommon(seed,kind){
+ const r=dtR(seed*313+37);
+ const c=dtContexts[seed%dtContexts.length];
+ if(kind==='picture')return {...c,values:dtShuffle([2+r(2),4+r(2),6+r(2),8+r(2)],r)};
+ if(kind==='bar'||kind==='double'){
+  const step=seed%2?5:2,values=dtShuffle([3+r(2),5+r(2),7+r(2),9+r(2)],r).map(v=>v*step);
+  return {...c,values,step,max:12*step,second:dtShuffle([2+r(2),4+r(2),6+r(2),8+r(2)],r).map(v=>v*step)};
+ }
+ if(kind==='line'){
+  const a=dtTimeContexts[seed%dtTimeContexts.length],values=dtShuffle([2+r(2),4+r(2),6+r(2),8+r(2)],r).map(v=>a.base+v*a.step);
+  // Zero-origin axes for all examples.
+  const step=a.step,max=Math.ceil(Math.max(...values)/step)*step+step;
+  return {...a,values,step,max};
+ }
+ if(kind==='pie'||kind==='band'){
+  // Integer tenths, all positive and sum to exactly ten; draw on 10% scale.
+  const sets=[[4,3,2,1],[5,2,2,1],[3,3,3,1],[6,2,1,1],[4,4,1,1],[3,3,2,2]];
+  const values=dtShuffle(sets[r(sets.length)],r).map(v=>v*10);
+  return {...c,values,unit:'%',total:[20,40,50,100,200][r(5)],step:10,max:100};
+ }
+ if(kind==='raw'||kind==='median'||kind==='mean'||kind==='dot'||kind==='frequency'){
+  const lo=2+r(5),n=seed%2?8:7,mode=lo+2,raw=[mode,mode,mode,lo,lo+4,lo+1,lo+3];
+  if(n===8)raw.push(lo+4);
+  // Vary offsets and counts; mode remains unique.
+  if(seed%3===0)raw[6]=mode;
+  if(kind==='mean'){const m=5+r(14),d=1+r(4),a=seed%2?[m-d,m+d,m-1,m+1,m-2,m+2]:[m-d,m+d,m-1,m+1,m];return {title:'読書の記録',unit:'冊',raw:dtShuffle(a,r)};}
+  if(kind==='frequency'){
+   const start=10+r(3)*10;const values=[1+r(3),3+r(3),6+r(2),2+r(3)];const raw=values.flatMap((f,i)=>Array.from({length:f},(_,j)=>start+i*5+r(5)));
+   return {title:'ボール投げの記録',unit:'m',raw:dtShuffle(raw,r),start,step:5,values,labels:values.map((_,i)=>[start+i*5,start+(i+1)*5])};
+  }
+  return {title:'読書の記録',unit:'冊',raw:dtShuffle(raw,r),min:lo,max:lo+4,step:1};
+ }
+ return {...c,values:dtShuffle([3+r(3),7+r(3),11+r(3),15+r(3)],r)};
+}
+function dtQuestion(kind,mode,seed){
+ const d=dtCommon(seed,kind),v=d.values||d.raw,target=(seed*7)%4,other=(target+1)%4;
+ const name=i=>d.labels[i],sum=dtSum(v),max=Math.max(...v),min=Math.min(...v);
+ let task,answer,unit=d.unit,reason='',draw=false,view=kind,missing=null;
+ switch(mode){
+  case 'read':task=name(target)+'は'+(kind==='line'?'いくつ？':'何'+d.unit+'？');answer=v[target];break;
+  case 'total':task='合わせていくつ？';answer=sum;reason=v.join('＋');break;
+  case 'max':task='いちばん多いのはどれ？';answer=name(v.indexOf(max));unit='';break;
+  case 'min':task='いちばん少ないのはどれ？';answer=name(v.indexOf(min));unit='';break;
+  case 'diff':task=name(target)+'と'+name(other)+'の差は？';answer=Math.abs(v[target]-v[other]);reason=Math.max(v[target],v[other])+'－'+Math.min(v[target],v[other]);break;
+  case 'missing':missing=target;task='合計から、表の空欄をうめよう。';answer=v[target];reason=sum+'－（'+v.filter((_,i)=>i!==target).join('＋')+'）';break;
+  case 'unit':task='たての1目もりはいくつ？';answer=d.step;break;
+  case 'change':task=name(target%3)+'から'+name(target%3+1)+'への変化の大きさは？';answer=Math.abs(v[target%3+1]-v[target%3]);break;
+  case 'rise':{const k=target%3;task=name(k)+'から'+name(k+1)+'へ、増えた？ 減った？';answer=v[k+1]>v[k]?'増えた':'減った';unit='';break;}
+  case 'double':task=name(target)+'のAとBの差は？';answer=Math.abs(v[target]-d.second[target]);break;
+  case 'double-total':task=name(target)+'のAとBを合わせると？';answer=v[target]+d.second[target];break;
+  case 'percent':task=name(target)+'の割合は何%？';answer=v[target];unit='%';break;
+  case 'p-diff':task=name(target)+'と'+name(other)+'の割合の差は何ポイント？';answer=Math.abs(v[target]-v[other]);unit='ポイント';break;
+  case 'p-part':unit=dtContexts[seed%dtContexts.length].unit;task='全体が'+d.total+unit+'のとき、'+name(target)+'は？';answer=d.total*v[target]/100;reason=d.total+'×'+v[target]+'÷100';break;
+  case 'avg':task='平均を求めよう。';answer=dtSum(d.raw)/d.raw.length;reason=dtSum(d.raw)+'÷'+d.raw.length;break;
+  case 'median':{const s=dtSort(d.raw),i=Math.floor(s.length/2);task='中央値を求めよう。';answer=s.length%2?s[i]:(s[i-1]+s[i])/2;reason='小さい順：'+s.join('、');break;}
+  case 'mode':{const counts=new Map();d.raw.forEach(x=>counts.set(x,(counts.get(x)||0)+1));task='最頻値（最も多く出る値）は？';answer=[...counts].sort((a,b)=>b[1]-a[1])[0][0];break;}
+  case 'range':task='範囲（最大値－最小値）は？';answer=max-min;reason=max+'－'+min;break;
+  case 'raw-max':task='最大値は？';answer=max;break;
+  case 'raw-min':task='最小値は？';answer=min;break;
+  case 'dot-count':{const x=d.min+target;task=x+d.unit+'の人は何人？';answer=d.raw.filter(y=>y===x).length;unit='人';break;}
+  case 'dot-total':case 'freq-total':task='全部で何人の記録？';answer=d.raw.length;unit='人';break;
+  case 'freq-read':{const [a,b]=d.labels[target];task=a+'m以上'+b+'m未満は何人？';answer=v[target];unit='人';break;}
+  case 'freq-max':{const [a,b]=d.labels[v.indexOf(max)];task='人数が最も多い階級は？';answer=a+'m以上'+b+'m未満';unit='';break;}
+  case 'freq-missing':missing=target;task='合計から、表の空欄をうめよう。';answer=v[target];unit='人';reason=d.raw.length+'－（'+v.filter((_,i)=>i!==target).join('＋')+'）';break;
+  case 'draw':task=({picture:'表を見て、○の数で絵グラフを完成させよう。',bar:'表を見て、棒グラフをかこう。',line:'表を見て、折れ線グラフをかこう。',pie:'表を見て、円グラフを完成させよう。',band:'表を見て、帯グラフを完成させよう。',dot:'記録を見て、ドットプロットをかこう。',frequency:'記録を階級ごとに数え、度数分布表を完成させよう。'})[kind];answer='図のとおり';unit='';draw=true;break;
+  default:throw Error('unknown data task '+mode);
+ }
+ return {id:'data:'+kind+':'+mode+':'+seed,type:'data',kind,mode,seed,d,task,answer:typeof answer==='number'?dtFmt(answer):String(answer),unit,reason,draw,view,missing};
+}
+function dtAdd(id,op,title,kind,mode,section,filter){
+ const pool=[],keys=new Set();for(let seed=0;seed<240;seed++){const q=dtQuestion(kind,mode,seed);const key=JSON.stringify([q.d,q.task,q.answer,q.missing]);if((!filter||filter(q))&&!keys.has(key)){pool.push(q);keys.add(key);}}
+ const u={id:'data-'+id,domain:'data',op:'data-'+op,title,section,get:()=>[pool],draw:mode==='draw',instruction:'表やグラフをよく見て、答えましょう。'};dataUnits.push(u);return u;
+}
+function dtMix(id,op,title,list){const u={id:'data-'+id,domain:'data',op:'data-'+op,title,section:'まとめ',draw:list.some(u=>u.draw),instruction:'表やグラフを読み取り、必要なときはかきましょう。',get:()=>list.flatMap(u=>u.get())};dataUnits.push(u);return u;}
+const dtGroups=[];
+function dtRegister(op,section,defs){
+ const list=defs.map(([id,title,kind,mode])=>dtAdd(id,op,title,kind,mode,section));dtMix(op+'-mix',op,section+'（混合）',list);dtGroups.push(...list);
+}
+dtRegister('table','表・絵グラフ',[
+ ['table-read','表から数を読み取る','table','read'],['table-total','表から合計を求める','table','total'],['table-max','表からいちばん多いもの','table','max'],['table-diff','表から差を求める','table','diff'],['table-missing','表の空欄をうめる','table','missing'],
+ ['picture-read','絵グラフの読み取り','picture','read'],['picture-total','絵グラフの合計','picture','total'],['picture-draw','絵グラフをかく','picture','draw']]);
+dtRegister('bar','棒グラフ',[
+ ['bar-read','棒グラフの読み取り','bar','read'],['bar-unit','棒グラフの1目もり','bar','unit'],['bar-max','棒グラフの最大','bar','max'],['bar-min','棒グラフの最小','bar','min'],['bar-diff','棒グラフで差を求める','bar','diff'],['bar-draw','棒グラフをかく','bar','draw'],['double-diff','2つの棒グラフの比較','double','double'],['double-total','2つの棒グラフの合計','double','double-total']]);
+dtRegister('line','折れ線グラフ',[
+ ['line-read','折れ線グラフの読み取り','line','read'],['line-change','変化の大きさ','line','change'],['line-rise','増え方・減り方','line','rise'],['line-draw','折れ線グラフをかく','line','draw']]);
+dtRegister('share','円・帯グラフ',[
+ ['pie-read','円グラフの割合','pie','percent'],['pie-diff','円グラフで割合を比べる','pie','p-diff'],['pie-part','円グラフから量を求める','pie','p-part'],['pie-draw','円グラフをかく','pie','draw'],['band-read','帯グラフの割合','band','percent'],['band-diff','帯グラフで割合を比べる','band','p-diff'],['band-part','帯グラフから量を求める','band','p-part'],['band-draw','帯グラフをかく','band','draw']]);
+dtRegister('stats','平均・代表値',[
+ ['mean','平均を求める','mean','avg'],['median','中央値を求める','median','median'],['mode','最頻値を求める','raw','mode'],['range','データの範囲','raw','range'],['raw-max','データの最大値','raw','raw-max'],['raw-min','データの最小値','raw','raw-min']]);
+dtRegister('freq','度数・ドット',[
+ ['dot-count','ドットプロットの読み取り','dot','dot-count'],['dot-total','ドットプロットの人数','dot','dot-total'],['dot-mode','ドットプロットの最頻値','dot','mode'],['dot-median','ドットプロットの中央値','dot','median'],['dot-draw','ドットプロットをかく','dot','draw'],['freq-read','度数分布表の読み取り','frequency','freq-read'],['freq-max','最も人数が多い階級','frequency','freq-max'],['freq-total','度数の合計','frequency','freq-total'],['freq-missing','度数分布表の空欄','frequency','freq-missing'],['freq-draw','度数分布表を作る','frequency','draw']]);
+dtMix('all','mix','データの活用（総合）',dtGroups);
+const dtCounts=u=>u?.draw?[5]:DATA_COUNTS;
+units.push(...dataUnits);
+
 const domainOf=u=>u.op==='kanji'?'kanji':u.domain||'math';
 
 function unitSection(u){
@@ -1320,6 +1474,7 @@ function generatePage(unit,stages,count=100,prepared=null){
  throw Error('問題の並び替えに失敗しました。もう一度お試しください。');
 }
 function makePages(unit,stages,count,questionsPerPage=100){
+ if(unit.domain==='data'&&!dtCounts(unit).includes(questionsPerPage))throw Error('データの活用の問題数を選び直してください。');
  if(unit.domain==='relation'&&!REL_COUNTS.includes(questionsPerPage))throw Error('割合の問題数は5・10問から選んでください。');
  if(unit.domain==='angle'&&!ANGLE_COUNTS.includes(questionsPerPage))throw Error('角度の問題数は5・10問から選んでください。');
  if(unit.domain==='geometry'&&!GEO_COUNTS.includes(questionsPerPage))throw Error('図形の問題数は5・10・20問から選んでください。');
@@ -1349,35 +1504,35 @@ function readState(){try{let v=JSON.parse(localStorage.getItem(STORE)||'null');i
 let data=readState();function persist(){try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){storageWarning=true;}}
 const $=id=>document.getElementById(id);const el=(tag,cls,text)=>{let node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 let op='div',unitId='div-yes',selectedStages=[2,3],count=1,questionsPerPage=100,mode='problem',current=null,pageIndex=0,dirty=false;
-let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastFraction={op:'add',unitId:'frac-add-same',questionsPerPage:100},lastMeasure={op:'length',unitId:'measure-cm-mm-integer',questionsPerPage:100},lastGeometry={op:'geo-area',unitId:'geo-square-area',questionsPerPage:10},lastAngle={op:'angle-pro',unitId:'angle-read-right-10',questionsPerPage:5},lastRelation={op:'rel-rate',unitId:'rel-rate-rate',questionsPerPage:5},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
+let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastFraction={op:'add',unitId:'frac-add-same',questionsPerPage:100},lastMeasure={op:'length',unitId:'measure-cm-mm-integer',questionsPerPage:100},lastGeometry={op:'geo-area',unitId:'geo-square-area',questionsPerPage:10},lastAngle={op:'angle-pro',unitId:'angle-read-right-10',questionsPerPage:5},lastData={op:'data-table',unitId:'data-table-read',questionsPerPage:5},lastRelation={op:'rel-rate',unitId:'rel-rate-rate',questionsPerPage:5},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
 const currentDomain=()=>domainOf(unitById[unitId]);
 const isKanjiSet=set=>unitById[set?.config?.unitId]?.op==='kanji'||set?.pages?.[0]?.[0]?.type==='kanji';
 function rememberSubject(){
  const cfg={op,unitId,questionsPerPage};
- if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else if(currentDomain()==='fraction')lastFraction=cfg;else if(currentDomain()==='measure')lastMeasure=cfg;else if(currentDomain()==='geometry')lastGeometry=cfg;else if(currentDomain()==='angle')lastAngle=cfg;else if(currentDomain()==='relation')lastRelation=cfg;else lastMath=cfg;
+ if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else if(currentDomain()==='fraction')lastFraction=cfg;else if(currentDomain()==='measure')lastMeasure=cfg;else if(currentDomain()==='geometry')lastGeometry=cfg;else if(currentDomain()==='angle')lastAngle=cfg;else if(currentDomain()==='relation')lastRelation=cfg;else if(currentDomain()==='data')lastData=cfg;else lastMath=cfg;
 }
 function id(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);}
 function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function renderPeople(preferred){let opt=$('person');const old=preferred??opt.value;opt.replaceChildren();opt.add(new Option('選ばない（名前を空欄に）',''));data.people.forEach(p=>opt.add(new Option(p.name,p.id)));opt.value=data.people.some(p=>p.id===old)?old:'';}
 function stateConfig(){return {op,unitId,stages:selectedStages.slice(),count,questionsPerPage,personId:$('person').value,printName:$('printName').checked,dateMode:$('dateMode').value,date:$('date').value};}
-function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;questionsPerPage=(op==='kanji'?KANJI_COUNTS:currentDomain()==='geometry'?GEO_COUNTS:currentDomain()==='angle'?ANGLE_COUNTS:currentDomain()==='relation'?REL_COUNTS:QUESTION_COUNTS).includes(c.questionsPerPage)?c.questionsPerPage:op==='kanji'?20:['geometry','angle'].includes(currentDomain())?10:currentDomain()==='relation'?5:100;rememberSubject();renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
+function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;questionsPerPage=(op==='kanji'?KANJI_COUNTS:currentDomain()==='geometry'?GEO_COUNTS:currentDomain()==='angle'?ANGLE_COUNTS:currentDomain()==='relation'?REL_COUNTS:currentDomain()==='data'?dtCounts(unitById[unitId]):QUESTION_COUNTS).includes(c.questionsPerPage)?c.questionsPerPage:op==='kanji'?20:['geometry','angle'].includes(currentDomain())?10:['relation','data'].includes(currentDomain())?5:100;rememberSubject();renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
 function renderSettings(){
  const japanese=op==='kanji';
- const fraction=currentDomain()==='fraction',measurement=currentDomain()==='measure',geometry=currentDomain()==='geometry',angle=currentDomain()==='angle',relation=currentDomain()==='relation';
- $('ops').classList.toggle('fraction-ops',fraction);$('ops').classList.toggle('measure-ops',measurement);$('ops').classList.toggle('geometry-ops',geometry||angle);$('ops').classList.toggle('rel-ops',relation);
- $('opLabel').textContent=measurement||geometry||angle||relation?'種類':'計算';
- $('ops').setAttribute('aria-label',measurement?'量の種類':geometry||angle?'図形の種類':relation?'割合・比・速さの種類':'計算の種類');
+ const fraction=currentDomain()==='fraction',measurement=currentDomain()==='measure',geometry=currentDomain()==='geometry',angle=currentDomain()==='angle',relation=currentDomain()==='relation',datasetDomain=currentDomain()==='data';
+ $('ops').classList.toggle('fraction-ops',fraction);$('ops').classList.toggle('measure-ops',measurement);$('ops').classList.toggle('geometry-ops',geometry||angle);$('ops').classList.toggle('rel-ops',relation);$('ops').classList.toggle('data-ops',datasetDomain);
+ $('opLabel').textContent=measurement||geometry||angle||relation||datasetDomain?'種類':'計算';
+ $('ops').setAttribute('aria-label',measurement?'量の種類':geometry||angle?'図形の種類':relation?'割合・比・速さの種類':datasetDomain?'データの種類':'計算の種類');
  document.querySelectorAll('#ops button').forEach(b=>{
-   const show=relation?b.hasAttribute('data-rel-op'):angle?b.hasAttribute('data-angle-op'):geometry?b.hasAttribute('data-geometry-op'):measurement?b.hasAttribute('data-measure-op'):!b.hasAttribute('data-measure-op')&&!b.hasAttribute('data-geometry-op')&&!b.hasAttribute('data-angle-op')&&!b.hasAttribute('data-rel-op')&&(b.dataset.op!=='basic'||fraction);
+   const show=datasetDomain?b.hasAttribute('data-data-op'):relation?b.hasAttribute('data-rel-op'):angle?b.hasAttribute('data-angle-op'):geometry?b.hasAttribute('data-geometry-op'):measurement?b.hasAttribute('data-measure-op'):!b.hasAttribute('data-measure-op')&&!b.hasAttribute('data-geometry-op')&&!b.hasAttribute('data-angle-op')&&!b.hasAttribute('data-rel-op')&&!b.hasAttribute('data-data-op')&&(b.dataset.op!=='basic'||fraction);
    b.classList.toggle('hidden',!show);b.disabled=!show;
  });
  $('mathOpRow').classList.toggle('hidden',japanese);
  $('unitLabel').textContent=japanese?'学年':'単元';
- $('questionCounts').classList.toggle('japanese',japanese||geometry||angle||relation);
- if(japanese&&!KANJI_COUNTS.includes(questionsPerPage))questionsPerPage=20;else if(geometry&&!GEO_COUNTS.includes(questionsPerPage))questionsPerPage=10;else if(angle&&!ANGLE_COUNTS.includes(questionsPerPage))questionsPerPage=10;else if(relation&&!REL_COUNTS.includes(questionsPerPage))questionsPerPage=5;
+ $('questionCounts').classList.toggle('japanese',japanese||geometry||angle||relation||datasetDomain);
+ if(japanese&&!KANJI_COUNTS.includes(questionsPerPage))questionsPerPage=20;else if(geometry&&!GEO_COUNTS.includes(questionsPerPage))questionsPerPage=10;else if(angle&&!ANGLE_COUNTS.includes(questionsPerPage))questionsPerPage=10;else if(relation&&!REL_COUNTS.includes(questionsPerPage))questionsPerPage=5;else if(datasetDomain&&!dtCounts(unitById[unitId]).includes(questionsPerPage))questionsPerPage=5;
  document.querySelectorAll('#subjects button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.subject===currentDomain())));
  document.querySelectorAll('#questionCounts button').forEach(b=>{
-  const hidden=(japanese&&!KANJI_COUNTS.includes(+b.dataset.questions))||(geometry&&!GEO_COUNTS.includes(+b.dataset.questions))||(angle&&!ANGLE_COUNTS.includes(+b.dataset.questions))||(relation&&!REL_COUNTS.includes(+b.dataset.questions));b.classList.toggle('hidden',hidden);b.disabled=hidden;
+  const hidden=(japanese&&!KANJI_COUNTS.includes(+b.dataset.questions))||(geometry&&!GEO_COUNTS.includes(+b.dataset.questions))||(angle&&!ANGLE_COUNTS.includes(+b.dataset.questions))||(relation&&!REL_COUNTS.includes(+b.dataset.questions))||(datasetDomain&&!dtCounts(unitById[unitId]).includes(+b.dataset.questions));b.classList.toggle('hidden',hidden);b.disabled=hidden;
  });
  document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.op===op)));document.querySelectorAll('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===count)));document.querySelectorAll('button[data-questions]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.questions===questionsPerPage)));const u=$('unit');u.replaceChildren();renderUnitOptions(u,op,currentDomain());u.value=unitId;const unit=unitById[unitId];$('stageHint').textContent=unit.stages==='one'?'1つの段を選択':'2つ以上の段を選択';$('stageField').classList.toggle('hidden',!unit.stages);if(unit.stages==='one'&&selectedStages.length!==1)selectedStages=[selectedStages[0]||2];if(unit.stages==='multi'&&selectedStages.length<2)selectedStages=[selectedStages[0]||2,(selectedStages[0]===9?8:9)];$('stages').replaceChildren();D1.forEach(n=>{const b=el('button','',String(n));b.setAttribute('aria-label',n+'の段');b.setAttribute('aria-pressed',String(selectedStages.includes(n)));b.onclick=()=>{if(unit.stages==='one')selectedStages=[n];else if(selectedStages.includes(n)){if(selectedStages.length<=2){setStatus('複数の段は2つ以上選んでください。');return;}selectedStages=selectedStages.filter(x=>x!==n);}else selectedStages.push(n);renderSettings();markDirty();};$('stages').append(b);});$('date').classList.toggle('hidden',$('dateMode').value!=='fixed');}
 function setStatus(s){$('status').textContent=s+(storageWarning?' 端末保存を利用できない場合があります。':'');}
@@ -1940,10 +2095,183 @@ function relationItem(q,i,answer){
  work.append(response);body.append(graphic,work);item.append(head,body);return item;
 }
 
+// Native vector graphs: exact numeric geometry, white/gray/patterns, printable offline.
+let dtSvgId=0;
+function dtSvg(w,h,label){
+ const svg=document.createElementNS(GNS,'svg');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('class','dt-diagram');svg.setAttribute('role','img');svg.setAttribute('aria-label',label);return svg;
+}
+function dtT(svg,x,y,s,size=14,anchor='middle',extra={}){
+ return gNode(svg,'text',{x,y,'font-size':size,'text-anchor':anchor,'dominant-baseline':'middle',...extra},String(s));
+}
+function dtL(svg,x1,y1,x2,y2,cls='dt-edge',extra={}){return gNode(svg,'line',{x1,y1,x2,y2,class:cls,...extra});}
+function dtRct(svg,x,y,w,h,fill='white',extra={}){return gNode(svg,'rect',{x,y,width:w,height:h,fill,class:'dt-edge',...extra});}
+function dtPatterns(svg){
+ const defs=gNode(svg,'defs'),prefix='dtp'+(++dtSvgId),fills=['white'];
+ for(let i=1;i<=3;i++){
+  const id=prefix+i,p=gNode(defs,'pattern',{id,width:7,height:7,patternUnits:'userSpaceOnUse'});
+  gNode(p,'rect',{width:7,height:7,fill:'#fff'});
+  if(i===1)gNode(p,'path',{d:'M-2 2L2 -2M0 7L7 0M5 9L9 5',stroke:'#444','stroke-width':1.1});
+  if(i===2)gNode(p,'circle',{cx:3.5,cy:3.5,r:1.15,fill:'#333'});
+  if(i===3)gNode(p,'path',{d:'M0 3.5H7M3.5 0V7',stroke:'#555','stroke-width':.8});
+  fills.push('url(#'+id+')');
+ }return fills;
+}
+function dtTable(svg,rows,x,y,w,h,{header=true,highlight=null}={}){
+ const cw=w/rows[0].length,rh=h/rows.length;
+ rows.forEach((row,i)=>row.forEach((v,j)=>{
+  dtRct(svg,x+j*cw,y+i*rh,cw,rh,i===0&&header?'#eeeeee':'white',{'data-row':i,'data-col':j});
+  dtT(svg,x+(j+.5)*cw,y+(i+.5)*rh,v,Math.min(14,(cw-7)/(String(v).length||1),rh*.68), 'middle',highlight&&highlight[0]===i&&highlight[1]===j?{'class':'dt-filled'}:{});
+ }));
+}
+function dtDataTable(q,answer){
+ const d=q.d,svg=dtSvg(400,142,d.title+'の表');
+ dtT(svg,200,14,d.title,14);
+ const labels=d.labels,values=d.values.map((v,i)=>q.missing===i&&!answer?'':v);
+ const rows=[['種類',...labels],[d.unit==='%'?'割合(%)':'数('+d.unit+')',...values]];
+ if(q.missing!==null){rows[0].push('合計');rows[1].push(dtSum(d.values));}
+ dtTable(svg,rows,5,33,390,80);return svg;
+}
+function dtRaw(svg,d,x=8,y=23,w=384,h=98){
+ const rows=[];const cols=d.raw.length<=8?4:6;
+ for(let i=0;i<d.raw.length;i+=cols){const a=d.raw.slice(i,i+cols);while(a.length<cols)a.push('');rows.push(a);}
+ dtT(svg,x+w/2,y-10,d.title+' ('+d.unit+')',14);
+ dtTable(svg,rows,x,y+5,w,h-5,{header:false});
+}
+function dtRawGraph(q){const svg=dtSvg(400,142,q.d.title);dtRaw(svg,q.d,12,35,376,88);return svg;}
+function dtPicture(q,answer){
+ const d=q.d,svg=dtSvg(400,142,d.title+'の絵グラフ');
+ const blank=q.draw&&!answer;
+ dtT(svg,200,13,d.title+'　○1つ＝1'+d.unit,13);
+ const y0=25,rh=27,x0=106,x1=392;
+ for(let i=0;i<4;i++){
+  const yy=y0+i*rh;dtRct(svg,8,yy,x1-8,rh);
+  dtL(svg,x0,yy,x0,yy+rh);dtT(svg,57,yy+rh/2,d.labels[i],13);
+  if(!blank)for(let j=0;j<d.values[i];j++)gNode(svg,'circle',{cx:x0+15+j*25,cy:yy+rh/2,r:7.7,fill:'white',class:'dt-edge','data-index':i});
+ }
+ return svg;
+}
+function dtCartesian(q,answer){
+ const d=q.d,svg=dtSvg(400,154,d.title+'の'+(q.kind==='line'?'折れ線グラフ':'棒グラフ')),blank=q.draw&&!answer;
+ const left=44,right=389,top=30,bottom=125,height=bottom-top,w=right-left;
+ const y=v=>bottom-v/d.max*height,x=i=>left+w*(i+.5)/4;
+ dtT(svg,q.kind==='double'?178:216,14,d.title,14);dtT(svg,3,13,'('+d.unit+')',11,'start');
+ const major=Math.ceil((d.max/d.step)/5);
+ for(let v=0;v<=d.max;v+=d.step){
+  dtL(svg,left,y(v),right,y(v),'dt-grid',{'data-grid-value':v});
+  if((v/d.step)%major===0)dtT(svg,left-7,y(v),v,10,'end');
+ }
+ dtL(svg,left,top,left,bottom);dtL(svg,left,bottom,right,bottom);
+ if(q.kind==='line'){
+   for(let i=0;i<4;i++)dtL(svg,x(i),top,x(i),bottom,'dt-grid');
+   if(!blank){
+    gNode(svg,'polyline',{points:d.values.map((v,i)=>x(i)+','+y(v)).join(' '),class:'dt-plot',fill:'none'});
+    d.values.forEach((v,i)=>gNode(svg,'circle',{cx:x(i),cy:y(v),r:2.6,fill:'#111','data-value':v}));
+   }
+ }else{
+  const fill=dtPatterns(svg);
+  if(!blank)d.values.forEach((v,i)=>{
+   if(q.kind==='double'){
+    dtRct(svg,x(i)-26,y(v),24,bottom-y(v),fill[0],{'data-value':v,'data-series':'A'});
+    dtRct(svg,x(i)+2,y(d.second[i]),24,bottom-y(d.second[i]),fill[1],{'data-value':d.second[i],'data-series':'B'});
+   }else dtRct(svg,x(i)-19,y(v),38,bottom-y(v),'#e2e2e2',{'data-value':v});
+  });
+  if(q.kind==='double'){dtRct(svg,310,10,12,9,fill[0]);dtT(svg,325,15,'A',11,'start');dtRct(svg,347,10,12,9,fill[1]);dtT(svg,362,15,'B',11,'start');}
+ }
+ d.labels.forEach((s,i)=>dtT(svg,x(i),139,s,Math.min(13,78/String(s).length)));
+ return svg;
+}
+function dtShare(q,answer){
+ const d=q.d,blank=q.draw&&!answer,pie=q.kind==='pie',svg=dtSvg(400,150,d.title+'の'+(pie?'円グラフ':'帯グラフ'));
+ const fills=dtPatterns(svg);dtT(svg,pie?282:200,15,d.title+(pie?'':'（%）'),14);
+ if(pie){
+  const cx=104,cy=85,R=51,xy=p=>[cx+R*Math.sin(2*Math.PI*p/100),cy-R*Math.cos(2*Math.PI*p/100)];
+  let cum=0;
+  if(!blank)d.values.forEach((v,i)=>{
+    const a=xy(cum),b=xy(cum+v);gNode(svg,'path',{d:`M ${cx} ${cy} L ${a.join(' ')} A ${R} ${R} 0 ${v>50?1:0} 1 ${b.join(' ')} Z`,fill:fills[i],class:'dt-edge','data-value':v});
+    const mid=(cum+v/2)*2*Math.PI/100,px=cx+42*Math.sin(mid),py=cy-42*Math.cos(mid);dtT(svg,px,py,v+'%',10,'middle',{'class':'dt-halo'});cum+=v;
+  });
+  else {gNode(svg,'circle',{cx,cy,r:R,fill:'white',class:'dt-edge'});dtL(svg,cx,cy,cx,cy-R);}
+  for(let p=0;p<100;p+=10){
+   const a=xy(p),b=[cx+(R+5)*Math.sin(2*Math.PI*p/100),cy-(R+5)*Math.cos(2*Math.PI*p/100)];dtL(svg,...a,...b);
+  }
+  gNode(svg,'circle',{cx,cy,r:1.8,fill:'#111'});
+  dtT(svg,104,20,'0%',10);
+  d.labels.forEach((s,i)=>{dtRct(svg,192,28+i*29,21,18,fills[i]);dtT(svg,222,37+i*29,s,15,'start');});
+ }else{
+  const x=13,y=31,w=374,h=44;let cum=0;
+  if(blank)dtRct(svg,x,y,w,h);
+  else d.values.forEach((v,i)=>{
+   dtRct(svg,x+w*cum/100,y,w*v/100,h,fills[i],{'data-value':v});
+   dtT(svg,x+w*(cum+v/2)/100,y+h/2,v+'%',13,'middle',{'class':'dt-halo'});cum+=v;
+  });
+  for(let n=0;n<=100;n+=10){const px=x+w*n/100;dtL(svg,px,y+h,px,y+h+5);dtT(svg,px,y+h+13,n,10);}
+  d.labels.forEach((s,i)=>{const col=i%2,row=Math.floor(i/2),xx=28+col*188,yy=108+row*20;dtRct(svg,xx,yy,15,12,fills[i]);dtT(svg,xx+20,yy+6,s,13,'start');});
+ }
+ return svg;
+}
+function dtDot(q,answer){
+ const d=q.d,svg=dtSvg(400,142,d.title+'のドットプロット'),blank=q.draw&&!answer;
+ const x0=44,x1=358,y=116,w=x1-x0,n=d.max-d.min;
+ dtT(svg,200,14,d.title,14);dtL(svg,x0-18,y,x1+18,y);
+ for(let i=0;i<=n;i++){
+  const xx=x0+i*w/n,v=d.min+i,count=d.raw.filter(x=>x===v).length;
+  dtL(svg,xx,y,xx,y+5);dtT(svg,xx,y+15,v,13);
+  if(blank)dtL(svg,xx,23,xx,y,'dt-grid');
+  else for(let j=0;j<count;j++)gNode(svg,'circle',{cx:xx,cy:y-11-16*j,r:4.5,fill:'#222','data-value':v});
+ }
+ dtT(svg,397,131,'('+d.unit+')',12,'end');return svg;
+}
+function dtFrequency(q,answer){
+ const d=q.d,svg=dtSvg(400,142,d.title+'の度数分布表');
+ dtT(svg,200,13,'階級（'+d.unit+'）と度数（人）',14);
+ const rows=[['階級（m）','度数（人）'],...d.labels.map(([a,b],i)=>[a+'以上 '+b+'未満',(q.draw||q.missing===i)&&!answer?'':d.values[i]]),['合計',d.raw.length]];
+ dtTable(svg,rows,67,25,266,114);
+ return svg;
+}
+function dtDiagram(q,answer){
+ if(q.kind==='table')return dtDataTable(q,answer);
+ if(q.kind==='picture')return dtPicture(q,answer);
+ if(['bar','double','line'].includes(q.kind))return dtCartesian(q,answer);
+ if(['pie','band'].includes(q.kind))return dtShare(q,answer);
+ if(q.kind==='dot')return dtDot(q,answer);
+ if(q.kind==='frequency')return dtFrequency(q,answer);
+ return dtRawGraph(q);
+}
+function dtDrawSource(q){
+ const d=q.d,svg=dtSvg(230,142,d.title+'の元のデータ');
+ dtT(svg,115,13,d.title+(d.raw?' ('+d.unit+')':''),14);
+ if(d.raw){
+   const rows=[];for(let i=0;i<d.raw.length;i+=4){const row=d.raw.slice(i,i+4);while(row.length<4)row.push('');rows.push(row);}
+   dtTable(svg,rows,8,28,214,108,{header:false});
+ }else{
+   const rows=[['種類',d.unit==='%'?'割合(%)':'数('+d.unit+')'],...d.labels.map((v,i)=>[v,d.values[i]])];
+   dtTable(svg,rows,8,25,214,112);
+ }
+ return svg;
+}
+function dataItem(q,i,answer){
+ const item=el('div','geo-item dt-item'+(q.draw?' dt-draw':'')),head=el('div','geo-question dt-question');
+ head.append(el('span','geo-number numeric',String(i+1)+')'),printMixed(el('span','dt-task'),q.task));
+ const body=el('div','dt-body');
+ if(q.draw){
+   const source=el('div','dt-source');
+   source.append(dtDrawSource(q));
+   const graphic=el('div','dt-graphic');graphic.append(dtDiagram(q,answer));body.append(source,graphic);
+ }else{
+   const graphic=el('div','dt-graphic');graphic.append(dtDiagram(q,answer));
+   const work=el('div','dt-work'),response=el('div','geo-response dt-response');
+   if(answer&&q.reason)work.append(printMixed(el('div','dt-reason'),q.reason));
+   else work.append(el('div','dt-space'));
+   response.append(el('span','geo-answer-label','答え'),printMixed(el('span','geo-answer'),answer?q.answer:''),measurementUnit(q.unit));
+   work.append(response);body.append(graphic,work);
+ }
+ item.append(head,body);return item;
+}
+
 function makeSheet(set,index,answer=false){
  if(isKanjiSet(set))return makeKanjiSheet(set,index,answer);
  const page=set.pages[index],n=page.length,layout=layoutFor(set,n);
- const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='geometry')sheet.dataset.geometry='true';if(unitById[set.config?.unitId]?.domain==='angle')sheet.dataset.angle='true';if(unitById[set.config?.unitId]?.domain==='relation')sheet.dataset.relation='true';if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';if(unitById[set.config?.unitId]?.domain==='fraction')sheet.dataset.fraction='true';if(unitById[set.config?.unitId]?.domain==='measure'){sheet.dataset.measure='true';if(unitById[set.config?.unitId]?.long)sheet.dataset.long='true';}
+ const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='geometry')sheet.dataset.geometry='true';if(unitById[set.config?.unitId]?.domain==='angle')sheet.dataset.angle='true';if(unitById[set.config?.unitId]?.domain==='relation')sheet.dataset.relation='true';if(unitById[set.config?.unitId]?.domain==='data')sheet.dataset.data='true';if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';if(unitById[set.config?.unitId]?.domain==='fraction')sheet.dataset.fraction='true';if(unitById[set.config?.unitId]?.domain==='measure'){sheet.dataset.measure='true';if(unitById[set.config?.unitId]?.long)sheet.dataset.long='true';}
  sheet.style.setProperty('--sheet-cols',String(layout.cols));sheet.style.setProperty('--sheet-rows',String(layout.rows));
  sheet.setAttribute('aria-label',`${index+1}枚目 ${answer?'解答':'問題'} ${n}問`);
  const head=el('div','sheet-head'),title=printMixed(el('h3','sheet-title'),set.title+'　'+n+'問');
@@ -1953,6 +2281,10 @@ function makeSheet(set,index,answer=false){
  const d=set.date?set.date.split('-'):null;
  meta.append(printMixed(el('span'),d?`${+d[1]}月 ${+d[2]}日`:'　　月　　日'),el('span','','時間：　　分　　秒'));
  head.append(meta);const instruction=unitById[set.config?.unitId]?.instruction;if(instruction)head.append(el('div','fraction-instruction',instruction));sheet.append(head);
+ if(sheet.dataset.data==='true'){
+   const g=el('div','geo-grid dt-grid');const cols=n===5?1:2,rows=Math.ceil(n/cols);g.style.setProperty('--geo-cols',cols);g.style.setProperty('--geo-rows',rows);
+   page.forEach((q,i)=>g.append(dataItem(q,i,answer)));sheet.append(g);return sheet;
+ }
  if(sheet.dataset.relation==='true'){
    const g=el('div','geo-grid rel-grid');const cols=n===5?1:2,rows=Math.ceil(n/cols);g.style.setProperty('--geo-cols',cols);g.style.setProperty('--geo-rows',rows);
    page.forEach((q,i)=>g.append(relationItem(q,i,answer)));sheet.append(g);return sheet;
@@ -1992,7 +2324,7 @@ $('subjects').addEventListener('click',e=>{
  const b=e.target.closest('[data-subject]');if(!b)return;
  const want=b.dataset.subject;
  if(want===currentDomain())return;
- rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:want==='geometry'?lastGeometry:want==='angle'?lastAngle:want==='relation'?lastRelation:lastMath);
+ rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:want==='geometry'?lastGeometry:want==='angle'?lastAngle:want==='relation'?lastRelation:want==='data'?lastData:lastMath);
  renderSettings();markDirty();
 });
 $('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';renderPreview();};$('answerMode').onclick=()=>{mode='answer';renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<current.pages.length){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
