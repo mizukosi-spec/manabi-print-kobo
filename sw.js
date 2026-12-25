@@ -1,7 +1,7 @@
 'use strict';
 // Cache names are scoped to this app only, preserving other GitHub Pages apps.
 const CACHE_PREFIX='manabi-print-kobo-shell-';
-const CACHE=CACHE_PREFIX+'1.17.2';
+const CACHE=CACHE_PREFIX+'1.17.3';
 const ROOT=new URL(self.registration.scope);
 const INDEX=new URL('index.html',ROOT).href;
 const ASSETS=['','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','Nunito-Regular.woff2','KleeOne-Regular.woff2','Nunito-Regular-OFL.txt','KleeOne-Regular-OFL.txt'].map(p=>new URL(p,ROOT).href);
