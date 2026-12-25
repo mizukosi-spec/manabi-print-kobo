@@ -404,13 +404,45 @@
 .sheet[data-data][data-questions="10"] .dt-response .geo-answer{min-height:5mm}
 .sheet[data-data][data-questions="10"] .dt-reason{font-size:8pt;line-height:1.1}
 @media screen and (min-width:760px) and (max-height:630px){.subject-choices{gap:2px}.subject-choices button{font-size:11px;min-height:25px}.operation.data-ops button{font-size:13px}.operation.data-ops small{font-size:8px}}
+
+/* 1.11 grade-specific word problems. Print workspace and answer fields are separate. */
+.operation.word-ops{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.operation.word-ops button{font-size:17px}
+.operation.word-ops small{font-size:10px}
+.wp-grid{display:grid;grid-template-rows:repeat(var(--wp-rows),minmax(0,1fr));flex:1;min-height:0}
+.wp-item{display:flex;flex-direction:column;min-width:0;min-height:0;padding:2.2mm 1mm 2.4mm;border-bottom:.18mm solid #aaa;gap:.7mm}
+.wp-item:last-child{border-bottom:0}
+.wp-question{display:flex;align-items:baseline;gap:2mm;line-height:1.55;font-size:13pt}
+.wp-number{color:#222;flex:0 0 6mm;text-align:right;font-size:11.5pt}
+.wp-task{min-width:0;line-break:strict;overflow-wrap:break-word}
+.wp-workspace{flex:1;min-height:0;margin-left:8mm}
+.wp-explain{font-size:11pt;line-height:1.3;color:#333}
+.wp-response{display:flex;align-items:stretch;gap:4mm;margin-left:8mm;min-height:9mm}
+.wp-equation,.wp-result{display:flex;align-items:baseline;gap:1mm;min-width:0}
+.wp-equation{flex:1}
+.wp-result{flex:0 0 37%;max-width:48%}
+.wp-label{font-size:10.5pt;flex:none}
+.wp-line{flex:1;min-width:0;border-bottom:.25mm solid #333;min-height:8mm;line-height:1.4;overflow-wrap:anywhere;font-size:12pt}
+.wp-answer{font-size:13pt}
+.wp-result .measure-unit{flex:none;font-size:11pt}
+.wp-item .fraction-number{vertical-align:middle;font-size:.91em;display:inline-flex;margin:0 .45mm}
+.wp-item .frac-stack{font-size:.78em;line-height:1.12}
+.sheet[data-word][data-grade="1"] .wp-question,.sheet[data-word][data-grade="2"] .wp-question{font-size:14pt;line-height:1.6}
+.sheet[data-word][data-questions="10"] .wp-item{padding:1mm .6mm 1.2mm;gap:.5mm}
+.sheet[data-word][data-questions="10"] .wp-question{font-size:10.8pt;line-height:1.38}
+.sheet[data-word][data-questions="10"] .wp-number{font-size:10pt}
+.sheet[data-word][data-questions="10"] .wp-response{min-height:6.5mm;gap:3mm}
+.sheet[data-word][data-questions="10"] .wp-line{font-size:10.5pt;min-height:6.2mm}
+.sheet[data-word][data-questions="10"] .wp-label,.sheet[data-word][data-questions="10"] .measure-unit{font-size:9pt}
+.sheet[data-word][data-questions="10"] .wp-explain{font-size:9pt;line-height:1.2}
+@media screen and (min-width:760px) and (max-height:630px){.operation.word-ops button{font-size:15px}.operation.word-ops small{font-size:9px}}
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.10.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.11.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
-<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
+<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
 <div class="control-row person-row"><label for="person">利用者</label><div class="control-content"><div class="person-controls"><select id="person" class="select"></select><button id="peopleBtn">名前を管理</button></div><label class="subfield"><input type="checkbox" id="printName" checked>名前を印刷する</label></div></div>
-<div class="control-row" id="mathOpRow"><span class="legend" id="opLabel">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button><button data-op="basic" class="hidden">≡<small>基礎</small></button><button data-op="length" data-measure-op class="hidden" aria-label="長さ"><span>↔</span><small>長さ</small></button><button data-op="mass" data-measure-op class="hidden" aria-label="重さ"><span>g</span><small>重さ</small></button><button data-op="capacity" data-measure-op class="hidden" aria-label="かさ"><span>L</span><small>かさ</small></button><button data-op="time" data-measure-op class="hidden" aria-label="時間"><span>時</span><small>時間</small></button><button data-op="area" data-measure-op class="hidden" aria-label="面積"><span>m²</span><small>面積</small></button><button data-op="volume" data-measure-op class="hidden" aria-label="体積"><span>m³</span><small>体積</small></button><button data-op="measuremix" data-measure-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="geo-area" data-geometry-op class="hidden" aria-label="面積"><span>▱</span><small>面積</small></button><button data-op="geo-perimeter" data-geometry-op class="hidden" aria-label="周り"><span>□</span><small>周り</small></button><button data-op="geo-circle" data-geometry-op class="hidden" aria-label="円"><span>○</span><small>円</small></button><button data-op="geo-volume" data-geometry-op class="hidden" aria-label="体積"><span>立</span><small>体積</small></button><button data-op="geo-composite" data-geometry-op class="hidden" aria-label="複合"><span>⊞</span><small>複合</small></button><button data-op="geo-mix" data-geometry-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="angle-pro" data-angle-op class="hidden" aria-label="分度器"><span>∠</span><small>分度器</small></button><button data-op="angle-calc" data-angle-op class="hidden" aria-label="角度の計算"><span>∡</span><small>角度</small></button><button data-op="angle-line" data-angle-op class="hidden" aria-label="平行・垂直・四角形"><span>⊥</span><small>直線</small></button><button data-op="angle-sym" data-angle-op class="hidden" aria-label="線対称・点対称"><span>◐</span><small>対称</small></button><button data-op="angle-net" data-angle-op class="hidden" aria-label="展開図"><span>□</span><small>展開図</small></button><button data-op="angle-mix" data-angle-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="rel-rate" data-rel-op class="hidden" aria-label="割合"><span>÷</span><small>割合</small></button><button data-op="rel-percent" data-rel-op class="hidden" aria-label="百分率・歩合"><span>%</span><small>百分率</small></button><button data-op="rel-ratio" data-rel-op class="hidden" aria-label="比"><span>：</span><small>比</small></button><button data-op="rel-speed" data-rel-op class="hidden" aria-label="速さ"><span>→</span><small>速さ</small></button><button data-op="rel-mix" data-rel-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="data-table" data-data-op class="hidden" aria-label="表・絵グラフ"><span>表</span><small>表・絵</small></button><button data-op="data-bar" data-data-op class="hidden" aria-label="棒グラフ"><span>▥</span><small>棒</small></button><button data-op="data-line" data-data-op class="hidden" aria-label="折れ線グラフ"><span>╱</span><small>折れ線</small></button><button data-op="data-share" data-data-op class="hidden" aria-label="円・帯グラフ"><span>◔</span><small>円・帯</small></button><button data-op="data-stats" data-data-op class="hidden" aria-label="平均・代表値"><span>x̄</span><small>代表値</small></button><button data-op="data-freq" data-data-op class="hidden" aria-label="度数・ドット"><span>••</span><small>度数</small></button><button data-op="data-mix" data-data-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button></div></div>
+<div class="control-row" id="mathOpRow"><span class="legend" id="opLabel">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button><button data-op="basic" class="hidden">≡<small>基礎</small></button><button data-op="length" data-measure-op class="hidden" aria-label="長さ"><span>↔</span><small>長さ</small></button><button data-op="mass" data-measure-op class="hidden" aria-label="重さ"><span>g</span><small>重さ</small></button><button data-op="capacity" data-measure-op class="hidden" aria-label="かさ"><span>L</span><small>かさ</small></button><button data-op="time" data-measure-op class="hidden" aria-label="時間"><span>時</span><small>時間</small></button><button data-op="area" data-measure-op class="hidden" aria-label="面積"><span>m²</span><small>面積</small></button><button data-op="volume" data-measure-op class="hidden" aria-label="体積"><span>m³</span><small>体積</small></button><button data-op="measuremix" data-measure-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="geo-area" data-geometry-op class="hidden" aria-label="面積"><span>▱</span><small>面積</small></button><button data-op="geo-perimeter" data-geometry-op class="hidden" aria-label="周り"><span>□</span><small>周り</small></button><button data-op="geo-circle" data-geometry-op class="hidden" aria-label="円"><span>○</span><small>円</small></button><button data-op="geo-volume" data-geometry-op class="hidden" aria-label="体積"><span>立</span><small>体積</small></button><button data-op="geo-composite" data-geometry-op class="hidden" aria-label="複合"><span>⊞</span><small>複合</small></button><button data-op="geo-mix" data-geometry-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="angle-pro" data-angle-op class="hidden" aria-label="分度器"><span>∠</span><small>分度器</small></button><button data-op="angle-calc" data-angle-op class="hidden" aria-label="角度の計算"><span>∡</span><small>角度</small></button><button data-op="angle-line" data-angle-op class="hidden" aria-label="平行・垂直・四角形"><span>⊥</span><small>直線</small></button><button data-op="angle-sym" data-angle-op class="hidden" aria-label="線対称・点対称"><span>◐</span><small>対称</small></button><button data-op="angle-net" data-angle-op class="hidden" aria-label="展開図"><span>□</span><small>展開図</small></button><button data-op="angle-mix" data-angle-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="rel-rate" data-rel-op class="hidden" aria-label="割合"><span>÷</span><small>割合</small></button><button data-op="rel-percent" data-rel-op class="hidden" aria-label="百分率・歩合"><span>%</span><small>百分率</small></button><button data-op="rel-ratio" data-rel-op class="hidden" aria-label="比"><span>：</span><small>比</small></button><button data-op="rel-speed" data-rel-op class="hidden" aria-label="速さ"><span>→</span><small>速さ</small></button><button data-op="rel-mix" data-rel-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="data-table" data-data-op class="hidden" aria-label="表・絵グラフ"><span>表</span><small>表・絵</small></button><button data-op="data-bar" data-data-op class="hidden" aria-label="棒グラフ"><span>▥</span><small>棒</small></button><button data-op="data-line" data-data-op class="hidden" aria-label="折れ線グラフ"><span>╱</span><small>折れ線</small></button><button data-op="data-share" data-data-op class="hidden" aria-label="円・帯グラフ"><span>◔</span><small>円・帯</small></button><button data-op="data-stats" data-data-op class="hidden" aria-label="平均・代表値"><span>x̄</span><small>代表値</small></button><button data-op="data-freq" data-data-op class="hidden" aria-label="度数・ドット"><span>••</span><small>度数</small></button><button data-op="data-mix" data-data-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="word-g1" data-word-op class="hidden" aria-label="小学1年"><span>1</span><small>年生</small></button><button data-op="word-g2" data-word-op class="hidden" aria-label="小学2年"><span>2</span><small>年生</small></button><button data-op="word-g3" data-word-op class="hidden" aria-label="小学3年"><span>3</span><small>年生</small></button><button data-op="word-g4" data-word-op class="hidden" aria-label="小学4年"><span>4</span><small>年生</small></button><button data-op="word-g5" data-word-op class="hidden" aria-label="小学5年"><span>5</span><small>年生</small></button><button data-op="word-g6" data-word-op class="hidden" aria-label="小学6年"><span>6</span><small>年生</small></button></div></div>
 <div class="control-row"><label id="unitLabel" for="unit">単元</label><select id="unit" class="select"></select></div>
 <div id="stageField" class="control-row hidden"><label for="stages">九九の段</label><div class="stage-control"><div id="stages" class="stage-choices" role="group" aria-label="九九の段"></div><span id="stageHint" class="sub stage-hint">複数の段を選択</span></div></div>
 <div class="control-row"><label for="dateMode">日付</label><div class="date-controls"><select id="dateMode" class="select"><option value="blank">空欄（手書き）</option><option value="today">今日の日付</option><option value="fixed">日付を指定</option></select><input type="date" id="date" class="hidden" aria-label="日付を指定"></div></div>
@@ -1429,6 +1461,156 @@ dtMix('all','mix','データの活用（総合）',dtGroups);
 const dtCounts=u=>u?.draw?[5]:DATA_COUNTS;
 units.push(...dataUnits);
 
+// Original contextual arithmetic problems. Grade bands reference MEXT 2017 elementary arithmetic,
+// content progression table pp. 12–15; not a textbook-specific sequence.
+const WORD_COUNTS=[5,10],wordUnits=[],wpGrades={};
+const wpGcd=(a,b)=>b?wpGcd(b,a%b):Math.abs(a);
+const wpNorm=(n,d)=>{if(!d)throw Error('division by zero');if(d<0){n=-n;d=-d;}const g=wpGcd(n,d);return [n/g,d/g];};
+function wpRat(x){if(Array.isArray(x))return wpNorm(x[0],x[1]);const s=String(x);if(s.includes('/')){const a=s.split('/').map(Number);return wpNorm(...a);}const p=(s.split('.')[1]||'').length;return wpNorm(Math.round(Number(x)*10**p),10**p);}
+const wpFr=(a,b)=>a+'/'+b;
+const wpE=(op,a,b)=>[op,a,b];
+const wpAdd=(a,b)=>wpE('+',a,b),wpSub=(a,b)=>wpE('−',a,b),wpMul=(a,b)=>wpE('×',a,b),wpDiv=(a,b)=>wpE('÷',a,b);
+function wpValue(e){if(!Array.isArray(e))return wpRat(e);const [op,a,b]=e,[n,d]=wpValue(a),[m,f]=wpValue(b);switch(op){case '+':return wpNorm(n*f+m*d,d*f);case '−':return wpNorm(n*f-m*d,d*f);case '×':return wpNorm(n*m,d*f);case '÷':return wpNorm(n*f,d*m);default:throw Error('unknown op');}}
+const wpFmt=v=>String(Math.round(Number(v)*1000000)/1000000);
+function wpShow([n,d],format){if(d===1)return String(n);if(format==='fraction')return n+'/'+d;if(1000000%d===0)return wpFmt(n/d);return n+'/'+d;}
+function wpFormula(e,outer=false){if(!Array.isArray(e))return String(e);const [op,a,b]=e,st=wpFormula(a,true)+' '+op+' '+wpFormula(b,true);return outer?'（'+st+'）':st;}
+function wpR(seed){let s=(seed+1)>>>0;return (lo,hi)=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return lo+Math.floor(s/4294967296*(hi-lo+1));};}
+const wpPick=(r,x)=>x[r(0,x.length-1)];
+const wpCountLow=[['りんご','こ'],['みかん','こ'],['えんぴつ','ほん'],['はな','ほん'],['ほん','さつ'],['おりがみ','まい'],['あめ','こ'],['シール','まい']];
+const wpCountMid=[['消しゴム','個'],['みかん','個'],['ノート','冊'],['花','本'],['カード','枚'],['鉛筆','本'],['折り紙','枚'],['本','冊']];
+const wpGoods=[['ノート','冊'],['消しゴム','個'],['鉛筆','本'],['パン','個'],['切手','枚'],['カード','枚']];
+function wpCtx(r,grade){return wpPick(r,grade<=2?wpCountLow:wpCountMid);}
+function wpStory(task,e,unit,format='decimal',extra={}){return {task,e,unit,format,...extra};}
+function wpMakeUnit(grade,id,title,section,difficulty,fn){
+ const pool=[],seen=new Set();
+ for(let seed=0;seed<360;seed++){
+  const r=wpR(seed*137+grade*3907+id.split('').reduce((s,c)=>s+c.charCodeAt(0)*19,0)),d=fn(r,seed);
+  const q={id:'wp-'+grade+'-'+id+'-'+seed,type:'word',grade,kind:id,section,difficulty,...d};
+  const [n,den]=wpValue(d.e);const val=n/den;
+  q.answer=d.special==='remainder'?Math.floor(val)+' あまり '+(Number(d.e[1])%Number(d.e[2])):d.special==='ceil'?String(Math.ceil(val)):d.special==='floor'?String(Math.floor(val)):wpShow([n,den],d.format);
+  q.equation=d.special==='remainder'?wpFormula(d.e)+' = '+q.answer:d.special==='ceil'||d.special==='floor'?wpFormula(d.e)+' = '+Math.floor(val)+' あまり '+(Number(d.e[1])%Number(d.e[2])):wpFormula(d.e)+' = '+q.answer;
+  if(grade<=2)q.equation=q.equation.replace(/[（）]/g,'');
+  if(grade===3&&d.format==='fraction'&&d.e[1].includes('/')&&d.e[2].includes('/')){
+   const [a,d1]=d.e[1].split('/').map(Number),[b,d2]=d.e[2].split('/').map(Number);
+   if(d1===d2){const sum=d.e[0]==='+'?a+b:a-b;q.answer=sum===d1?'1':wpFr(sum,d1);q.equation=wpFormula(d.e)+' = '+q.answer;}
+  }
+  const key=q.task;if(!seen.has(key)){seen.add(key);pool.push(q);}
+ }
+ const u={id:'word-'+grade+'-'+id,domain:'word',op:'word-g'+grade,grade,title:'小学'+grade+'年　'+title,section,difficulty,instruction:grade<=2?'おはなしを よんで、しきと こたえを かきましょう。':'問題を読んで、式と答えを書きましょう。',get:()=>[pool]};wordUnits.push(u);(wpGrades[grade]??=[]).push(u);return u;
+}
+function wpMix(grade,section,title,list,id){const u={id:'word-'+grade+'-'+id,domain:'word',op:'word-g'+grade,grade,title:'小学'+grade+'年　'+title,section,instruction:grade<=2?'おはなしを よんで、しきと こたえを かきましょう。':'問題を読んで、式と答えを書きましょう。',get:()=>list.flatMap(u=>u.get())};wordUnits.push(u);return u;}
+function wpAddUnit(g,id,title,section,diff,fn){return wpMakeUnit(g,id,title,section,diff,fn);}
+// First grade: hiragana-dominant, concrete count situations; all results 0–20 except simple tens.
+const wpLow=(r,k,limit)=>{const [x,u]=wpCtx(r,1);let a,b;
+ if(k==='join'||k==='increase'){a=r(limit===10?1:6,limit===10?8:9);b=r(limit===10?1:Math.max(2,11-a),limit===10?10-a:9);}
+ else{a=r(limit===10?3:11,limit===10?10:18);b=r(limit===10?1:a-9,limit===10?a-1:9);}
+ if(k==='join')return wpStory(x+'が かごに '+a+u+'、はこに '+b+u+' あります。あわせて なん'+u+' ありますか。',wpAdd(a,b),u);
+ if(k==='increase')return wpStory(x+'が '+a+u+' ありました。'+b+u+' もらいました。いま なん'+u+' ありますか。',wpAdd(a,b),u);
+ if(k==='remove')return wpStory(x+'が '+a+u+' ありました。'+b+u+' あげました。のこりは なん'+u+' ですか。',wpSub(a,b),u);
+ if(k==='diff')return wpStory('あきさんは '+x+'を '+a+u+'、はるさんは '+b+u+' もっています。あきさんのほうが なん'+u+' おおいですか。',wpSub(a,b),u);
+ return wpStory(x+'が '+a+u+' あります。うち '+b+u+'は はこに はいっています。はこの そとには なん'+u+' ありますか。',wpSub(a,b),u);
+};
+for(const [id,k,title] of [['join','join','たしざん（あわせて）'],['more','increase','たしざん（ふえる）'],['left','remove','ひきざん（のこり）'],['diff','diff','ひきざん（ちがい）'],['part','part','ひきざん（ぜんぶと いちぶ）']]){
+ wpAddUnit(1,id+'-10',title+'・10まで','10までのたし算・ひき算','basic',r=>wpLow(r,k,10));
+}
+for(const [id,k,title] of [['carry','join','くりあがりのある たしざん'],['borrow','remove','くりさがりのある ひきざん']])wpAddUnit(1,id,title,'20までのたし算・ひき算','basic',r=>wpLow(r,k,20));
+wpAddUnit(1,'three','3つの かずの たしざん','3つの数','standard',r=>{const [x,u]=wpCtx(r,1),a=r(1,6),b=r(1,6),c=r(1,6);return wpStory(x+'が '+a+u+'、'+b+u+'、'+c+u+' あります。ぜんぶで なん'+u+' ありますか。',wpAdd(wpAdd(a,b),c),u);});
+wpAddUnit(1,'order','なんばんめ','順番','standard',r=>{const a=r(2,9),b=r(2,9);return wpStory('こどもが 1れつに ならんでいます。まえから '+a+'ばんめの こどもは、うしろから '+b+'ばんめです。ぜんぶで なんにん いますか。',wpSub(wpAdd(a,b),1),'にん');});
+wpAddUnit(1,'tens','10のまとまり','大きな数','standard',r=>{const a=r(1,4)*10,b=r(1,4)*10,[x,u]=wpCtx(r,1);return wpStory(x+'が '+a+u+' あります。さらに '+b+u+' もらいました。あわせて なん'+u+' ですか。',wpAdd(a,b),u);});
+// Second grade: 2/3 digit addition/subtraction, multiplication, measurement.
+for(const [id,op,title] of [['add','+','2けたの たし算'],['sub','−','2けたの ひき算'],['add3','+','3けたの たし算'],['sub3','−','3けたの ひき算']]){
+ wpAddUnit(2,id,title,'たし算・ひき算','basic',(r,i)=>{const [x,u]=wpCtx(r,2),large=id.endsWith('3'),a=r(large?120:21,large?600:95),b=r(large?101:10,op==='−'?a-1:large?350:98);return op==='+'?wpStory(x+'が '+a+u+' あります。'+b+u+' ふえました。ぜんぶで 何'+u+' ですか。',wpAdd(a,b),u):wpStory(x+'が '+a+u+' あります。'+b+u+' つかいました。のこりは 何'+u+' ですか。',wpSub(a,b),u);});
+}
+wpAddUnit(2,'two-step','たしてから ひく','たし算・ひき算','standard',r=>{const a=r(20,55),b=r(12,40),c=r(5,a+b-5);return wpStory('おりがみが '+a+'まい あります。'+b+'まい もらい、そのあと '+c+'まい つかいました。のこりは 何まい ですか。',wpSub(wpAdd(a,b),c),'まい');});
+wpAddUnit(2,'groups','かけ算（同じ数のまとまり）','かけ算','basic',r=>{const [x,u]=wpCtx(r,2),a=r(2,9),b=r(2,9);return wpStory('1つの はこに '+x+'が '+a+u+'ずつ 入っています。はこが '+b+'つ あります。ぜんぶで 何'+u+' ですか。',wpMul(a,b),u);});
+wpAddUnit(2,'people','かけ算（1人分と人数）','かけ算','basic',r=>{const [x,u]=wpCtx(r,2),a=r(2,9),b=r(2,9);return wpStory('1人に '+x+'を '+a+u+'ずつ わたします。'+b+'人に わたすには、何'+u+' いりますか。',wpMul(a,b),u);});
+wpAddUnit(2,'money','買いもの（代金）','かけ算','standard',r=>{const [x,u]=wpPick(r,[['あめ','こ'],['シール','まい'],['えんぴつ','ほん']]),a=r(2,9)*10,b=r(2,9);return wpStory(x+'が 1'+u+' '+a+'円です。'+b+u+' 買うと、何円に なりますか。',wpMul(a,b),'円');});
+wpAddUnit(2,'length','長さ（cmとmm）','量と測定','basic',r=>{const a=r(2,9),b=r(1,9);return wpStory('ひもが '+a+'cm '+b+'mm あります。ぜんぶで 何mm ですか。',wpAdd(wpMul(a,10),b),'mm');});
+wpAddUnit(2,'capacity','かさ（LとdL）','量と測定','basic',r=>{const a=r(1,8),b=r(1,9);return wpStory('水が '+a+'L '+b+'dL あります。ぜんぶで 何dL ですか。',wpAdd(wpMul(a,10),b),'dL');});
+wpAddUnit(2,'time','時こくと時間（同じ時台）','量と測定','basic',r=>{const h=r(7,16),a=r(0,35),b=r(a+5,59);return wpStory(h+'時'+a+'分から '+h+'時'+b+'分まで 本を 読みました。何分間 読みましたか。',wpSub(b,a),'分');});
+// Third grade.
+wpAddUnit(3,'big-add','3・4けたのたし算','整数の計算','basic',r=>{const a=r(350,4500),b=r(250,4000);return wpStory('図書館には物語の本が'+a+'冊、その他の本が'+b+'冊あります。合わせて何冊ありますか。',wpAdd(a,b),'冊');});
+wpAddUnit(3,'big-sub','3・4けたのひき算','整数の計算','basic',r=>{const a=r(1500,9800),b=r(240,a-100);return wpStory('集めた古紙が'+a+'kgありました。そのうち'+b+'kgを運びました。残りは何kgですか。',wpSub(a,b),'kg');});
+wpAddUnit(3,'mul21','2・3けた×1けた','整数の計算','basic',r=>{const [x,u]=wpCtx(r,3),a=r(12,180),b=r(2,9);return wpStory('1箱に'+x+'が'+a+u+'入っています。'+b+'箱では何'+u+'ありますか。',wpMul(a,b),u);});
+wpAddUnit(3,'mul22','2けた×2けた','整数の計算','basic',r=>{const [x,u]=wpPick(r,wpGoods),a=r(12,98),b=r(12,39);return wpStory(x+'が1'+u+a+'円です。'+b+u+'買うと、代金は何円ですか。',wpMul(a,b),'円');});
+wpAddUnit(3,'share','わり算（等分除）','わり算','basic',r=>{const [x,u]=wpCtx(r,3),a=r(2,9),b=r(2,9);return wpStory(x+'が'+a*b+u+'あります。'+b+'人に同じ数ずつ分けると、1人分は何'+u+'ですか。',wpDiv(a*b,b),u);});
+wpAddUnit(3,'group','わり算（包含除）','わり算','basic',r=>{const [x,u]=wpCtx(r,3),a=r(2,9),b=r(2,9);return wpStory(x+'を'+a*b+u+'、1つの箱に'+a+u+'ずつ入れます。何箱できますか。',wpDiv(a*b,a),'箱');});
+wpAddUnit(3,'remainder','あまりのあるわり算','わり算','basic',r=>{const [x,u]=wpCtx(r,3),a=r(2,9),b=r(2,9),c=r(1,a-1),n=a*b+c;return wpStory(x+'が'+n+u+'あります。1人に'+a+u+'ずつ分けると、何人に分けられ、何'+u+'あまりますか。',wpDiv(n,a),'','decimal',{special:'remainder',quotUnit:'人',remUnit:u});});
+wpAddUnit(3,'ceil','あまりを考える（必要な数）','わり算','standard',r=>{const a=r(2,9),b=r(2,9),n=a*b+r(1,a-1);return wpStory(n+'人が車に乗ります。1台に子どもが'+a+'人まで乗れるとき、全員が乗るには何台必要ですか。',wpDiv(n,a),'台','decimal',{special:'ceil',explain:'あまりの人にも1台必要。'});});
+wpAddUnit(3,'floor','あまりを考える（できる数）','わり算','standard',r=>{const [x,u]=wpCtx(r,3),a=r(2,9),b=r(2,9),n=a*b+r(1,a-1);return wpStory(x+'が'+n+u+'あります。'+a+u+'で1組を作ります。完全な組は何組できますか。',wpDiv(n,a),'組','decimal',{special:'floor',explain:'あまりは1組に数えない。'});});
+wpAddUnit(3,'length','道のり（kmとm）','量と測定','basic',r=>{const a=r(1,6),b=r(1,9)*100;return wpStory('家から公園までの道のりは'+a+'km'+b+'mです。何mですか。',wpAdd(wpMul(a,1000),b),'m');});
+wpAddUnit(3,'mass','重さ（kgとg）','量と測定','basic',r=>{const a=r(1,5),b=r(1,9)*100;return wpStory('荷物の重さは'+a+'kg'+b+'gです。何gですか。',wpAdd(wpMul(a,1000),b),'g');});
+wpAddUnit(3,'time','時間（時をまたぐ）','量と測定','standard',r=>{const h=r(7,15),a=r(10,55),b=r(5,35);return wpStory(h+'時'+a+'分から'+(h+1)+'時'+b+'分まで勉強しました。何分間ですか。',wpAdd(wpSub(60,a),b),'分');});
+for(const [id,k,title] of [['dec-add','+','小数のたし算'],['dec-sub','−','小数のひき算']])wpAddUnit(3,id,title,'小数・分数','basic',r=>{const a=r(12,48)/10,b=r(1,k==='−'?Math.round(a*10)-1:38)/10;return k==='+'?wpStory('ジュースが'+wpFmt(a)+'Lと'+wpFmt(b)+'Lあります。合わせて何Lですか。',wpAdd(a,b),'L'):wpStory('ひもが'+wpFmt(a)+'mあります。'+wpFmt(b)+'m切ると、残りは何mですか。',wpSub(a,b),'m');});
+for(const [id,k,title] of [['frac-add','+','同分母の分数のたし算'],['frac-sub','−','同分母の分数のひき算']])wpAddUnit(3,id,title,'小数・分数','basic',r=>{const d=r(3,9),a=r(k==='−'?2:1,d-1),b=r(1,k==='−'?a-1:d-a);return wpStory(k==='+'?wpFr(a,d)+'Lと'+wpFr(b,d)+'Lの水があります。合わせて何Lですか。':wpFr(a,d)+'mのリボンから'+wpFr(b,d)+'m使いました。残りは何mですか。',k==='+'?wpAdd(wpFr(a,d),wpFr(b,d)):wpSub(wpFr(a,d),wpFr(b,d)),k==='+'?'L':'m','fraction');});
+// Fourth grade.
+wpAddUnit(4,'div2','2けたでわるわり算','整数・数量の関係','basic',r=>{const a=r(12,48),b=r(12,36);return wpStory('工場で'+a*b+'個の部品を作りました。'+a+'個ずつ箱に入れると、何箱になりますか。',wpDiv(a*b,a),'箱');});
+wpAddUnit(4,'div2-rem','2けたでわる（あまり）','整数・数量の関係','basic',r=>{const a=r(12,48),b=r(10,26),n=a*b+r(1,a-1);return wpStory('カードが'+n+'枚あります。'+a+'枚ずつ束にすると、何束できて何枚余りますか。',wpDiv(n,a),'','decimal',{special:'remainder',quotUnit:'束',remUnit:'枚'});});
+wpAddUnit(4,'shopping','買い物とおつり','整数・数量の関係','standard',r=>{const [x,u]=wpPick(r,wpGoods),a=r(12,65)*10,b=r(2,6),pay=Math.ceil(a*b/1000)*1000+1000;return wpStory(x+'1'+u+'は'+a+'円です。'+b+u+'買って'+pay+'円出すと、おつりはいくらですか。',wpSub(pay,wpMul(a,b)),'円');});
+wpAddUnit(4,'parentheses','まとまりのある計算','整数・数量の関係','standard',r=>{const a=r(25,80),b=r(30,90),n=r(3,12);return wpStory('お菓子の袋に、あめ'+a+'個とチョコレート'+b+'個を入れます。同じ袋を'+n+'袋作ると、全部で何個ですか。',wpMul(wpAdd(a,b),n),'個');});
+wpAddUnit(4,'multiple','何倍かを求める','整数・数量の関係','basic',r=>{const a=r(12,50),b=r(2,9);return wpStory('短いロープは'+a+'m、長いロープは'+a*b+'mです。長いロープは短いロープの何倍ですか。',wpDiv(a*b,a),'倍');});
+wpAddUnit(4,'decimal-mul','小数×整数','小数・分数','basic',r=>{const a=r(11,95)/10,b=r(2,9);return wpStory('1本が'+wpFmt(a)+'mのテープを'+b+'本つなぎます。全部の長さは何mですか。',wpMul(a,b),'m');});
+wpAddUnit(4,'decimal-div','小数÷整数','小数・分数','basic',r=>{const a=r(12,48)/10,b=r(2,9),total=wpFmt(a*b);return wpStory(total+'Lの水を'+b+'つの容器に同じ量ずつ入れます。1つ分は何Lですか。',wpDiv(total,b),'L');});
+wpAddUnit(4,'frac-add','同分母の分数のたし算','小数・分数','basic',r=>{const d=r(3,9),a=r(2,d+2),b=r(2,d+3);return wpStory(wpFr(a,d)+'mと'+wpFr(b,d)+'mのリボンをつなぎます。長さは何mですか。',wpAdd(wpFr(a,d),wpFr(b,d)),'m','fraction');});
+wpAddUnit(4,'frac-sub','同分母の分数のひき算','小数・分数','basic',r=>{const d=r(3,9),a=r(d+1,d*2+1),b=r(1,a-1);return wpStory(wpFr(a,d)+'Lの水から'+wpFr(b,d)+'L使いました。残りは何Lですか。',wpSub(wpFr(a,d),wpFr(b,d)),'L','fraction');});
+wpAddUnit(4,'rect-area','長方形・正方形の面積','面積と角度','basic',(r,i)=>{const a=r(4,30),b=i%2?a:r(3,25);return wpStory(i%2?'1辺が'+a+'mの正方形の花だんがあります。面積は何m²ですか。':'たて'+a+'m、横'+b+'mの長方形の畑があります。面積は何m²ですか。',wpMul(a,b),'m²');});
+wpAddUnit(4,'rect-missing','面積から辺の長さ','面積と角度','standard',r=>{const a=r(4,25),b=r(3,24);return wpStory('長方形の畑の面積は'+a*b+'m²、たては'+a+'mです。横は何mですか。',wpDiv(a*b,a),'m');});
+wpAddUnit(4,'area-cut','面積（切り取った形）','面積と角度','standard',r=>{const a=r(8,20),b=r(8,20),c=r(2,a-2),d=r(2,b-2);return wpStory('たて'+a+'cm、横'+b+'cmの長方形の紙から、たて'+c+'cm、横'+d+'cmの長方形を切り取ります。残りの面積は何cm²ですか。',wpSub(wpMul(a,b),wpMul(c,d)),'cm²');});
+wpAddUnit(4,'angle','角度（直線上の角）','面積と角度','basic',r=>{const a=r(3,15)*10;return wpStory('直線上の1点から半直線を引くと、2つの角ができます。一方の角が'+a+'度のとき、もう一方は何度ですか。',wpSub(180,a),'度');});
+wpAddUnit(4,'estimate','概数で見積もる','整数・数量の関係','standard',r=>{const a=r(12,69)*100+r(1,99),b=r(12,69)*100+r(1,99),ra=Math.round(a/100)*100,rb=Math.round(b/100)*100;return wpStory('本がA店に'+a+'冊、B店に'+b+'冊あります。それぞれ百の位までの概数にして、合計のおよその冊数を求めましょう。',wpAdd(ra,rb),'冊');});
+// Fifth grade.
+wpAddUnit(5,'decimal-mul','小数×小数','小数・分数','basic',r=>{const a=r(12,48)/10,b=r(11,59)/10;return wpStory('1mの重さが'+wpFmt(a)+'kgの棒があります。'+wpFmt(b)+'mでは何kgですか。',wpMul(a,b),'kg');});
+wpAddUnit(5,'decimal-div','小数÷小数','小数・分数','basic',r=>{const a=r(12,48)/10,b=r(11,59)/10,n=wpFmt(a*b);return wpStory(wpFmt(b)+'mの棒の重さが'+n+'kgです。1m当たりの重さは何kgですか。',wpDiv(n,b),'kg');});
+for(const [id,k,title] of [['frac-add','+','異分母の分数のたし算'],['frac-sub','−','異分母の分数のひき算']])wpAddUnit(5,id,title,'小数・分数','basic',r=>{const d=r(3,9),f=wpPick(r,[2,3,4,5,6,7,8,9].filter(n=>n!==d)),a=r(k==='−'?d:1,k==='−'?d+3:d-1),b=r(1,f-1);return wpStory(k==='+'?wpFr(a,d)+'Lの水に'+wpFr(b,f)+'Lを足しました。全部で何Lですか。':wpFr(a,d)+'mのリボンから'+wpFr(b,f)+'m使いました。残りは何mですか。',k==='+'?wpAdd(wpFr(a,d),wpFr(b,f)):wpSub(wpFr(a,d),wpFr(b,f)),k==='+'?'L':'m','fraction');});
+wpAddUnit(5,'common-multiple','公倍数','整数の性質','standard',r=>{const a=r(2,12),b=wpPick(r,[3,4,5,6,7,8,9,10,11,12].filter(x=>x!==a)),g=wpGcd(a,b);return wpStory('2つのランプが同時に光りました。Aは'+a+'秒ごと、Bは'+b+'秒ごとに光ります。次に同時に光るのは何秒後ですか。',wpMul(wpDiv(a,g),b),'秒','decimal',{explain:'最小公倍数を求める。'});});
+wpAddUnit(5,'common-divisor','公約数','整数の性質','standard',r=>{const n=r(2,9),a=n*r(2,8),b=n*r(2,8);return wpStory('赤いカード'+a+'枚と青いカード'+b+'枚を、どちらも余りなく同じ内容のセットに分けます。最大で何セットできますか。',wpGcd(a,b),'セット','decimal',{equationOverride:a+'と'+b+'の最大公約数 = '+wpGcd(a,b),explain:'それぞれの約数のうち、共通で最も大きい数。'});});
+wpAddUnit(5,'average','平均','単位量・割合','basic',r=>{const m=r(8,24),a=r(1,5),b=r(1,5),vals=[m-a,m+b,m+a-b];return wpStory('3日間に読んだページ数は'+vals.join('、')+'ページでした。1日当たり平均何ページですか。',wpDiv(wpAdd(wpAdd(vals[0],vals[1]),vals[2]),3),'ページ');});
+wpAddUnit(5,'unit','単位量当たりの大きさ','単位量・割合','basic',r=>{const a=r(12,49),b=r(3,12);return wpStory('面積'+b+'m²の畑で'+a*b+'kgの野菜を収穫しました。1m²当たり何kgですか。',wpDiv(a*b,b),'kg');});
+wpAddUnit(5,'percent','百分率を求める','単位量・割合','basic',r=>{const base=wpPick(r,[20,40,50,100,200,300,400]),p=wpPick(r,[10,20,30,40,50,60,70,80,90]),a=base*p/100;return wpStory(base+'人のうち'+a+'人が本を借りました。本を借りた人は全体の何%ですか。',wpMul(wpDiv(a,base),100),'%');});
+wpAddUnit(5,'percent-part','割合から比べる量','単位量・割合','basic',r=>{const base=r(2,20)*100,p=r(1,9)*10;return wpStory(base+'冊の本のうち'+p+'%が科学の本です。科学の本は何冊ですか。',wpMul(base,wpDiv(p,100)),'冊');});
+wpAddUnit(5,'percent-base','割合からもとにする量','単位量・割合','standard',r=>{const base=r(2,20)*50,p=r(1,9)*10;return wpStory('合計の'+p+'%にあたる数量が'+base*p/100+'個です。合計は何個ですか。',wpDiv(base*p/100,wpDiv(p,100)),'個');});
+wpAddUnit(5,'discount','割引・増量','単位量・割合','standard',(r,i)=>{const a=r(3,24)*100,p=r(1,5)*10;return i%2?wpStory(a+'円の品物が'+p+'%引きで売られています。売値は何円ですか。',wpMul(a,wpSub(1,wpDiv(p,100))),'円'):wpStory(a+'mL入りの飲み物が'+p+'%増量されました。増量後は何mLですか。',wpMul(a,wpAdd(1,wpDiv(p,100))),'mL');});
+wpAddUnit(5,'speed','速さを求める','速さ','basic',r=>{const a=r(25,75),b=r(2,6);return wpStory('自転車で'+a*b+'mを'+b+'分で進みました。分速何mですか。',wpDiv(a*b,b),'m/分');});
+wpAddUnit(5,'distance','道のりを求める','速さ','basic',r=>{const a=r(4,9)*10,b=r(2,6);return wpStory('車が時速'+a+'kmで'+b+'時間走りました。道のりは何kmですか。',wpMul(a,b),'km');});
+wpAddUnit(5,'duration','時間を求める','速さ','basic',r=>{const a=r(45,90),b=r(4,18);return wpStory('分速'+a+'mで歩いて'+a*b+'m進みました。何分かかりましたか。',wpDiv(a*b,a),'分');});
+wpAddUnit(5,'triangle','三角形の面積','面積と体積','basic',r=>{const a=r(4,20),b=r(3,20);return wpStory('底辺'+a+'cm、高さ'+b+'cmの三角形の旗があります。面積は何cm²ですか。',wpDiv(wpMul(a,b),2),'cm²');});
+wpAddUnit(5,'parallelogram','平行四辺形の面積','面積と体積','basic',r=>{const a=r(4,25),b=r(3,20);return wpStory('底辺'+a+'m、高さ'+b+'mの平行四辺形の花だんがあります。面積は何m²ですか。',wpMul(a,b),'m²');});
+wpAddUnit(5,'trapezoid','台形の面積','面積と体積','standard',r=>{const a=r(3,12),b=r(a+1,a+10),c=r(3,16);return wpStory('上底'+a+'cm、下底'+b+'cm、高さ'+c+'cmの台形の紙があります。面積は何cm²ですか。',wpDiv(wpMul(wpAdd(a,b),c),2),'cm²');});
+wpAddUnit(5,'rhombus','ひし形の面積','面積と体積','basic',r=>{const a=r(4,20),b=r(3,20);return wpStory('対角線の長さが'+a+'cmと'+b+'cmのひし形があります。面積は何cm²ですか。',wpDiv(wpMul(a,b),2),'cm²');});
+wpAddUnit(5,'volume','直方体の体積','面積と体積','basic',r=>{const a=r(3,12),b=r(3,15),c=r(3,18);return wpStory('たて'+a+'cm、横'+b+'cm、高さ'+c+'cmの直方体の箱があります。体積は何cm³ですか。',wpMul(wpMul(a,b),c),'cm³');});
+wpAddUnit(5,'circumference','円周の長さ','面積と体積','basic',r=>{const a=r(4,25);return wpStory('直径'+a+'cmの円形の皿があります。円周は何cmですか。円周率は3.14とします。',wpMul(a,3.14),'cm');});
+// Sixth grade.
+wpAddUnit(6,'fraction-int-mul','分数×整数','分数の計算','basic',r=>{const d=r(3,9),a=r(1,d-1),b=r(2,9);return wpStory('1本が'+wpFr(a,d)+'mのテープが'+b+'本あります。全部で何mですか。',wpMul(wpFr(a,d),b),'m','fraction');});
+wpAddUnit(6,'fraction-int-div','分数÷整数','分数の計算','basic',r=>{const d=r(3,9),a=r(1,d-1),b=r(2,9);return wpStory(wpFr(a,d)+'Lのジュースを'+b+'人で等しく分けます。1人分は何Lですか。',wpDiv(wpFr(a,d),b),'L','fraction');});
+wpAddUnit(6,'fraction-mul','分数×分数','分数の計算','basic',r=>{const d=r(3,9),f=r(3,9),a=r(1,d-1),b=r(1,f-1);return wpStory('1mの重さが'+wpFr(a,d)+'kgの棒があります。'+wpFr(b,f)+'mでは何kgですか。',wpMul(wpFr(a,d),wpFr(b,f)),'kg','fraction');});
+wpAddUnit(6,'fraction-div','分数÷分数','分数の計算','basic',r=>{const d=r(3,9),f=r(3,9),a=r(1,d-1),b=r(1,f-1);return wpStory(wpFr(b,f)+'mの棒の重さが'+wpFr(a,d)+'kgです。1m当たりの重さは何kgですか。',wpDiv(wpFr(a,d),wpFr(b,f)),'kg','fraction');});
+wpAddUnit(6,'ratio-share','比を利用して分ける','比・比例','basic',r=>{const a=r(2,6),b=r(2,7),m=r(3,18),n=(a+b)*m;return wpStory(n+'枚のカードをAさんとBさんで'+a+'：'+b+'に分けます。Aさんは何枚もらいますか。',wpMul(n,wpDiv(a,a+b)),'枚');});
+wpAddUnit(6,'ratio-other','比を利用して量を求める','比・比例','standard',r=>{const a=r(2,6),b=r(2,7),m=r(3,18);return wpStory('赤い玉と青い玉の個数の比は'+a+'：'+b+'です。赤い玉が'+a*m+'個あるとき、青い玉は何個ですか。',wpMul(wpDiv(a*m,a),b),'個');});
+wpAddUnit(6,'proportion','比例する量','比・比例','basic',r=>{const a=r(3,12),b=r(6,30),c=r(15,30);return wpStory('同じ重さの品物が'+a+'個で'+a*b+'gあります。'+c+'個では何gですか。',wpMul(wpDiv(a*b,a),c),'g');});
+wpAddUnit(6,'inverse','反比例する量','比・比例','standard',r=>{const a=r(3,8),b=wpPick(r,[2,3,4,5,6,7,8].filter(x=>x!==a)),t=r(2,8)*b;return wpStory('同じ速さで作業する'+a+'人が'+t+'分で仕事を終えます。'+b+'人で同じ仕事をすると、何分で終わりますか。（作業量は人数×時間に比例するとします。）',wpDiv(wpMul(a,t),b),'分');});
+wpAddUnit(6,'scale','縮図と実際の長さ','比・比例','standard',r=>{const scale=wpPick(r,[1000,2000,5000,10000,20000]),a=r(2,15);return wpStory('縮尺1：'+scale+'の地図で、学校から駅までの直線距離が'+a+'cmです。実際の直線距離は何mですか。',wpDiv(wpMul(a,scale),100),'m');});
+wpAddUnit(6,'circle','円の面積','面積と体積','basic',r=>{const a=r(3,18);return wpStory('半径'+a+'cmの円形の紙があります。面積は何cm²ですか。円周率は3.14とします。',wpMul(wpMul(a,a),3.14),'cm²');});
+wpAddUnit(6,'prism','角柱の体積','面積と体積','basic',r=>{const a=r(3,15),b=r(3,14),h=r(3,18);return wpStory('底面が底辺'+a+'cm、高さ'+b+'cmの三角形で、柱の高さが'+h+'cmの三角柱があります。体積は何cm³ですか。',wpMul(wpDiv(wpMul(a,b),2),h),'cm³');});
+wpAddUnit(6,'cylinder','円柱の体積','面積と体積','basic',r=>{const a=r(2,10),b=r(4,18);return wpStory('底面の半径が'+a+'cm、高さが'+b+'cmの円柱があります。体積は何cm³ですか。円周率は3.14とします。',wpMul(wpMul(wpMul(a,a),3.14),b),'cm³');});
+wpAddUnit(6,'median','データの中央値','データの活用','basic',r=>{const m=r(10,36),a=r(1,5),b=r(1,5),vals=[m+b,m-a,m,m+b+2,m-a-2];return wpStory('5人の読書ページ数は'+vals.join('、')+'ページです。中央値は何ページですか。',m,'ページ','decimal',{equationOverride:vals.slice().sort((a,b)=>a-b).join('、'),explain:'小さい順に並べたときの中央（3番目）。'});});
+wpAddUnit(6,'mode','データの最頻値','データの活用','basic',r=>{const m=r(10,28),a=r(1,4),b=r(1,4),vals=[m+a,m,m-b,m,m+a+1,m];return wpStory('6人の読書ページ数は'+vals.join('、')+'ページです。最頻値は何ページですか。',m,'ページ','decimal',{equationOverride:m+'が3回',explain:'最も多く現れる値。'});});
+wpAddUnit(6,'range','データの範囲','データの活用','basic',r=>{const a=r(10,20),b=r(a+3,a+15),vals=[a+2,b,a,b-1,a+1];return wpStory('5人のボール投げの記録は'+vals.join('、')+'mです。範囲（最大値－最小値）は何mですか。',wpSub(b,a),'m');});
+wpAddUnit(6,'two-speed','速さと道のりの応用','総合的な文章題','standard',r=>{const a=r(45,80),b=r(2,8),c=r(40,90),d=r(2,8);return wpStory('行きは分速'+a+'mで'+b+'分、帰りは別の道を分速'+c+'mで'+d+'分歩きました。往復で歩いた道のりは何mですか。',wpAdd(wpMul(a,b),wpMul(c,d)),'m');});
+for(let grade=1;grade<=6;grade++){
+ const list=wpGrades[grade].slice(),basic=list.filter(u=>u.difficulty==='basic'),standard=list.filter(u=>u.difficulty==='standard');
+ wpMix(grade,'まとめ','基本の文章題（混合）',basic,'basic-mix');
+ wpMix(grade,'まとめ','考える文章題（混合）',standard,'standard-mix');
+ wpMix(grade,'まとめ','学年別総合問題',list,'all');
+}
+// Correct special result/formula formatting. Explicit units are part of remainder answers.
+for(const u of Object.values(wpGrades).flat())for(const q of u.get()[0]){
+ if(q.equationOverride){q.equation=q.equationOverride;}
+ if(q.special==='remainder'){
+   const a=Number(q.e[1]),b=Number(q.e[2]);q.answer=Math.floor(a/b)+q.quotUnit+'、あまり '+(a%b)+q.remUnit;
+ }
+}
+units.push(...wordUnits);
+
 const domainOf=u=>u.op==='kanji'?'kanji':u.domain||'math';
 
 function unitSection(u){
@@ -1445,7 +1627,7 @@ function renderUnitOptions(select,operation,domain){
   if(operation==='kanji'){select.add(new Option('小学'+u.grade+'年（50問）',u.id));continue;}
   const label=unitSection(u);
   if(!groups.has(label)){const g=document.createElement('optgroup');g.label=label;groups.set(label,g);select.append(g);}
-  groups.get(label).append(new Option(u.title,u.id));
+  groups.get(label).append(new Option(u.domain==='word'?u.title.replace(/^小学[1-6]年　/,''):u.title,u.id));
  }
 }
 function chainFormula(q){
@@ -1474,6 +1656,7 @@ function generatePage(unit,stages,count=100,prepared=null){
  throw Error('問題の並び替えに失敗しました。もう一度お試しください。');
 }
 function makePages(unit,stages,count,questionsPerPage=100){
+ if(unit.domain==='word'&&!WORD_COUNTS.includes(questionsPerPage))throw Error('文章題の問題数を選び直してください。');
  if(unit.domain==='data'&&!dtCounts(unit).includes(questionsPerPage))throw Error('データの活用の問題数を選び直してください。');
  if(unit.domain==='relation'&&!REL_COUNTS.includes(questionsPerPage))throw Error('割合の問題数は5・10問から選んでください。');
  if(unit.domain==='angle'&&!ANGLE_COUNTS.includes(questionsPerPage))throw Error('角度の問題数は5・10問から選んでください。');
@@ -1504,35 +1687,35 @@ function readState(){try{let v=JSON.parse(localStorage.getItem(STORE)||'null');i
 let data=readState();function persist(){try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){storageWarning=true;}}
 const $=id=>document.getElementById(id);const el=(tag,cls,text)=>{let node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 let op='div',unitId='div-yes',selectedStages=[2,3],count=1,questionsPerPage=100,mode='problem',current=null,pageIndex=0,dirty=false;
-let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastFraction={op:'add',unitId:'frac-add-same',questionsPerPage:100},lastMeasure={op:'length',unitId:'measure-cm-mm-integer',questionsPerPage:100},lastGeometry={op:'geo-area',unitId:'geo-square-area',questionsPerPage:10},lastAngle={op:'angle-pro',unitId:'angle-read-right-10',questionsPerPage:5},lastData={op:'data-table',unitId:'data-table-read',questionsPerPage:5},lastRelation={op:'rel-rate',unitId:'rel-rate-rate',questionsPerPage:5},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
+let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastFraction={op:'add',unitId:'frac-add-same',questionsPerPage:100},lastMeasure={op:'length',unitId:'measure-cm-mm-integer',questionsPerPage:100},lastGeometry={op:'geo-area',unitId:'geo-square-area',questionsPerPage:10},lastAngle={op:'angle-pro',unitId:'angle-read-right-10',questionsPerPage:5},lastWord={op:'word-g1',unitId:'word-1-join-10',questionsPerPage:5},lastData={op:'data-table',unitId:'data-table-read',questionsPerPage:5},lastRelation={op:'rel-rate',unitId:'rel-rate-rate',questionsPerPage:5},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
 const currentDomain=()=>domainOf(unitById[unitId]);
 const isKanjiSet=set=>unitById[set?.config?.unitId]?.op==='kanji'||set?.pages?.[0]?.[0]?.type==='kanji';
 function rememberSubject(){
  const cfg={op,unitId,questionsPerPage};
- if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else if(currentDomain()==='fraction')lastFraction=cfg;else if(currentDomain()==='measure')lastMeasure=cfg;else if(currentDomain()==='geometry')lastGeometry=cfg;else if(currentDomain()==='angle')lastAngle=cfg;else if(currentDomain()==='relation')lastRelation=cfg;else if(currentDomain()==='data')lastData=cfg;else lastMath=cfg;
+ if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else if(currentDomain()==='fraction')lastFraction=cfg;else if(currentDomain()==='measure')lastMeasure=cfg;else if(currentDomain()==='geometry')lastGeometry=cfg;else if(currentDomain()==='angle')lastAngle=cfg;else if(currentDomain()==='relation')lastRelation=cfg;else if(currentDomain()==='data')lastData=cfg;else if(currentDomain()==='word')lastWord=cfg;else lastMath=cfg;
 }
 function id(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);}
 function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function renderPeople(preferred){let opt=$('person');const old=preferred??opt.value;opt.replaceChildren();opt.add(new Option('選ばない（名前を空欄に）',''));data.people.forEach(p=>opt.add(new Option(p.name,p.id)));opt.value=data.people.some(p=>p.id===old)?old:'';}
 function stateConfig(){return {op,unitId,stages:selectedStages.slice(),count,questionsPerPage,personId:$('person').value,printName:$('printName').checked,dateMode:$('dateMode').value,date:$('date').value};}
-function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;questionsPerPage=(op==='kanji'?KANJI_COUNTS:currentDomain()==='geometry'?GEO_COUNTS:currentDomain()==='angle'?ANGLE_COUNTS:currentDomain()==='relation'?REL_COUNTS:currentDomain()==='data'?dtCounts(unitById[unitId]):QUESTION_COUNTS).includes(c.questionsPerPage)?c.questionsPerPage:op==='kanji'?20:['geometry','angle'].includes(currentDomain())?10:['relation','data'].includes(currentDomain())?5:100;rememberSubject();renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
+function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;questionsPerPage=(op==='kanji'?KANJI_COUNTS:currentDomain()==='geometry'?GEO_COUNTS:currentDomain()==='angle'?ANGLE_COUNTS:currentDomain()==='relation'?REL_COUNTS:currentDomain()==='data'?dtCounts(unitById[unitId]):currentDomain()==='word'?WORD_COUNTS:QUESTION_COUNTS).includes(c.questionsPerPage)?c.questionsPerPage:op==='kanji'?20:['geometry','angle'].includes(currentDomain())?10:['relation','data','word'].includes(currentDomain())?5:100;rememberSubject();renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
 function renderSettings(){
  const japanese=op==='kanji';
- const fraction=currentDomain()==='fraction',measurement=currentDomain()==='measure',geometry=currentDomain()==='geometry',angle=currentDomain()==='angle',relation=currentDomain()==='relation',datasetDomain=currentDomain()==='data';
- $('ops').classList.toggle('fraction-ops',fraction);$('ops').classList.toggle('measure-ops',measurement);$('ops').classList.toggle('geometry-ops',geometry||angle);$('ops').classList.toggle('rel-ops',relation);$('ops').classList.toggle('data-ops',datasetDomain);
- $('opLabel').textContent=measurement||geometry||angle||relation||datasetDomain?'種類':'計算';
- $('ops').setAttribute('aria-label',measurement?'量の種類':geometry||angle?'図形の種類':relation?'割合・比・速さの種類':datasetDomain?'データの種類':'計算の種類');
+ const fraction=currentDomain()==='fraction',measurement=currentDomain()==='measure',geometry=currentDomain()==='geometry',angle=currentDomain()==='angle',relation=currentDomain()==='relation',datasetDomain=currentDomain()==='data',wordDomain=currentDomain()==='word';
+ $('ops').classList.toggle('fraction-ops',fraction);$('ops').classList.toggle('measure-ops',measurement);$('ops').classList.toggle('geometry-ops',geometry||angle);$('ops').classList.toggle('rel-ops',relation);$('ops').classList.toggle('data-ops',datasetDomain);$('ops').classList.toggle('word-ops',wordDomain);
+ $('opLabel').textContent=wordDomain?'学年':measurement||geometry||angle||relation||datasetDomain?'種類':'計算';
+ $('ops').setAttribute('aria-label',measurement?'量の種類':geometry||angle?'図形の種類':relation?'割合・比・速さの種類':datasetDomain?'データの種類':wordDomain?'学年':'計算の種類');
  document.querySelectorAll('#ops button').forEach(b=>{
-   const show=datasetDomain?b.hasAttribute('data-data-op'):relation?b.hasAttribute('data-rel-op'):angle?b.hasAttribute('data-angle-op'):geometry?b.hasAttribute('data-geometry-op'):measurement?b.hasAttribute('data-measure-op'):!b.hasAttribute('data-measure-op')&&!b.hasAttribute('data-geometry-op')&&!b.hasAttribute('data-angle-op')&&!b.hasAttribute('data-rel-op')&&!b.hasAttribute('data-data-op')&&(b.dataset.op!=='basic'||fraction);
+   const show=wordDomain?b.hasAttribute('data-word-op'):datasetDomain?b.hasAttribute('data-data-op'):relation?b.hasAttribute('data-rel-op'):angle?b.hasAttribute('data-angle-op'):geometry?b.hasAttribute('data-geometry-op'):measurement?b.hasAttribute('data-measure-op'):!b.hasAttribute('data-measure-op')&&!b.hasAttribute('data-geometry-op')&&!b.hasAttribute('data-angle-op')&&!b.hasAttribute('data-rel-op')&&!b.hasAttribute('data-data-op')&&!b.hasAttribute('data-word-op')&&(b.dataset.op!=='basic'||fraction);
    b.classList.toggle('hidden',!show);b.disabled=!show;
  });
  $('mathOpRow').classList.toggle('hidden',japanese);
  $('unitLabel').textContent=japanese?'学年':'単元';
- $('questionCounts').classList.toggle('japanese',japanese||geometry||angle||relation||datasetDomain);
- if(japanese&&!KANJI_COUNTS.includes(questionsPerPage))questionsPerPage=20;else if(geometry&&!GEO_COUNTS.includes(questionsPerPage))questionsPerPage=10;else if(angle&&!ANGLE_COUNTS.includes(questionsPerPage))questionsPerPage=10;else if(relation&&!REL_COUNTS.includes(questionsPerPage))questionsPerPage=5;else if(datasetDomain&&!dtCounts(unitById[unitId]).includes(questionsPerPage))questionsPerPage=5;
+ $('questionCounts').classList.toggle('japanese',japanese||geometry||angle||relation||datasetDomain||wordDomain);
+ if(japanese&&!KANJI_COUNTS.includes(questionsPerPage))questionsPerPage=20;else if(geometry&&!GEO_COUNTS.includes(questionsPerPage))questionsPerPage=10;else if(angle&&!ANGLE_COUNTS.includes(questionsPerPage))questionsPerPage=10;else if(relation&&!REL_COUNTS.includes(questionsPerPage))questionsPerPage=5;else if(datasetDomain&&!dtCounts(unitById[unitId]).includes(questionsPerPage))questionsPerPage=5;else if(wordDomain&&!WORD_COUNTS.includes(questionsPerPage))questionsPerPage=5;
  document.querySelectorAll('#subjects button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.subject===currentDomain())));
  document.querySelectorAll('#questionCounts button').forEach(b=>{
-  const hidden=(japanese&&!KANJI_COUNTS.includes(+b.dataset.questions))||(geometry&&!GEO_COUNTS.includes(+b.dataset.questions))||(angle&&!ANGLE_COUNTS.includes(+b.dataset.questions))||(relation&&!REL_COUNTS.includes(+b.dataset.questions))||(datasetDomain&&!dtCounts(unitById[unitId]).includes(+b.dataset.questions));b.classList.toggle('hidden',hidden);b.disabled=hidden;
+  const hidden=(japanese&&!KANJI_COUNTS.includes(+b.dataset.questions))||(geometry&&!GEO_COUNTS.includes(+b.dataset.questions))||(angle&&!ANGLE_COUNTS.includes(+b.dataset.questions))||(relation&&!REL_COUNTS.includes(+b.dataset.questions))||(datasetDomain&&!dtCounts(unitById[unitId]).includes(+b.dataset.questions))||(wordDomain&&!WORD_COUNTS.includes(+b.dataset.questions));b.classList.toggle('hidden',hidden);b.disabled=hidden;
  });
  document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.op===op)));document.querySelectorAll('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===count)));document.querySelectorAll('button[data-questions]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.questions===questionsPerPage)));const u=$('unit');u.replaceChildren();renderUnitOptions(u,op,currentDomain());u.value=unitId;const unit=unitById[unitId];$('stageHint').textContent=unit.stages==='one'?'1つの段を選択':'2つ以上の段を選択';$('stageField').classList.toggle('hidden',!unit.stages);if(unit.stages==='one'&&selectedStages.length!==1)selectedStages=[selectedStages[0]||2];if(unit.stages==='multi'&&selectedStages.length<2)selectedStages=[selectedStages[0]||2,(selectedStages[0]===9?8:9)];$('stages').replaceChildren();D1.forEach(n=>{const b=el('button','',String(n));b.setAttribute('aria-label',n+'の段');b.setAttribute('aria-pressed',String(selectedStages.includes(n)));b.onclick=()=>{if(unit.stages==='one')selectedStages=[n];else if(selectedStages.includes(n)){if(selectedStages.length<=2){setStatus('複数の段は2つ以上選んでください。');return;}selectedStages=selectedStages.filter(x=>x!==n);}else selectedStages.push(n);renderSettings();markDirty();};$('stages').append(b);});$('date').classList.toggle('hidden',$('dateMode').value!=='fixed');}
 function setStatus(s){$('status').textContent=s+(storageWarning?' 端末保存を利用できない場合があります。':'');}
@@ -2268,10 +2451,31 @@ function dataItem(q,i,answer){
  item.append(head,body);return item;
 }
 
+// Stacked fractions match the existing arithmetic typeface. The problem and answer
+// share identical page grids; only the worked example and answer are filled.
+function wpPrint(node,content){
+ for(const part of String(content).split(/([0-9]+\/[0-9]+)/g)){
+  if(!part)continue;
+  if(/^\d+\/\d+$/.test(part))node.append(fractionNode(part.split('/').map(Number)));
+  else printMixed(node,part);
+ }
+ return node;
+}
+function wordItem(q,i,answer){
+ const item=el('div','wp-item'),head=el('div','wp-question');
+ head.append(el('span','wp-number numeric',String(i+1)+'.'),wpPrint(el('span','wp-task'),q.task));
+ const workspace=el('div','wp-workspace');
+ if(answer&&q.explain)workspace.append(wpPrint(el('div','wp-explain'),q.explain));
+ const response=el('div','wp-response'),equation=el('div','wp-equation'),result=el('div','wp-result');
+ equation.append(el('span','wp-label',q.grade<=2?'しき':'式・考え方'),wpPrint(el('span','wp-line'),answer?q.equation:''));
+ result.append(el('span','wp-label',q.grade<=2?'こたえ':'答え'),wpPrint(el('span','wp-line wp-answer'),answer?q.answer:''),measurementUnit(q.unit));
+ response.append(equation,result);item.append(head,workspace,response);return item;
+}
+
 function makeSheet(set,index,answer=false){
  if(isKanjiSet(set))return makeKanjiSheet(set,index,answer);
  const page=set.pages[index],n=page.length,layout=layoutFor(set,n);
- const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='geometry')sheet.dataset.geometry='true';if(unitById[set.config?.unitId]?.domain==='angle')sheet.dataset.angle='true';if(unitById[set.config?.unitId]?.domain==='relation')sheet.dataset.relation='true';if(unitById[set.config?.unitId]?.domain==='data')sheet.dataset.data='true';if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';if(unitById[set.config?.unitId]?.domain==='fraction')sheet.dataset.fraction='true';if(unitById[set.config?.unitId]?.domain==='measure'){sheet.dataset.measure='true';if(unitById[set.config?.unitId]?.long)sheet.dataset.long='true';}
+ const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='geometry')sheet.dataset.geometry='true';if(unitById[set.config?.unitId]?.domain==='angle')sheet.dataset.angle='true';if(unitById[set.config?.unitId]?.domain==='relation')sheet.dataset.relation='true';if(unitById[set.config?.unitId]?.domain==='data')sheet.dataset.data='true';if(unitById[set.config?.unitId]?.domain==='word'){sheet.dataset.word='true';sheet.dataset.grade=String(unitById[set.config.unitId].grade);}if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';if(unitById[set.config?.unitId]?.domain==='fraction')sheet.dataset.fraction='true';if(unitById[set.config?.unitId]?.domain==='measure'){sheet.dataset.measure='true';if(unitById[set.config?.unitId]?.long)sheet.dataset.long='true';}
  sheet.style.setProperty('--sheet-cols',String(layout.cols));sheet.style.setProperty('--sheet-rows',String(layout.rows));
  sheet.setAttribute('aria-label',`${index+1}枚目 ${answer?'解答':'問題'} ${n}問`);
  const head=el('div','sheet-head'),title=printMixed(el('h3','sheet-title'),set.title+'　'+n+'問');
@@ -2281,6 +2485,9 @@ function makeSheet(set,index,answer=false){
  const d=set.date?set.date.split('-'):null;
  meta.append(printMixed(el('span'),d?`${+d[1]}月 ${+d[2]}日`:'　　月　　日'),el('span','','時間：　　分　　秒'));
  head.append(meta);const instruction=unitById[set.config?.unitId]?.instruction;if(instruction)head.append(el('div','fraction-instruction',instruction));sheet.append(head);
+ if(sheet.dataset.word==='true'){
+   const g=el('div','wp-grid');g.style.setProperty('--wp-rows',n);page.forEach((q,i)=>g.append(wordItem(q,i,answer)));sheet.append(g);return sheet;
+ }
  if(sheet.dataset.data==='true'){
    const g=el('div','geo-grid dt-grid');const cols=n===5?1:2,rows=Math.ceil(n/cols);g.style.setProperty('--geo-cols',cols);g.style.setProperty('--geo-rows',rows);
    page.forEach((q,i)=>g.append(dataItem(q,i,answer)));sheet.append(g);return sheet;
@@ -2324,7 +2531,7 @@ $('subjects').addEventListener('click',e=>{
  const b=e.target.closest('[data-subject]');if(!b)return;
  const want=b.dataset.subject;
  if(want===currentDomain())return;
- rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:want==='geometry'?lastGeometry:want==='angle'?lastAngle:want==='relation'?lastRelation:want==='data'?lastData:lastMath);
+ rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:want==='geometry'?lastGeometry:want==='angle'?lastAngle:want==='relation'?lastRelation:want==='data'?lastData:want==='word'?lastWord:lastMath);
  renderSettings();markDirty();
 });
 $('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';renderPreview();};$('answerMode').onclick=()=>{mode='answer';renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<current.pages.length){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
