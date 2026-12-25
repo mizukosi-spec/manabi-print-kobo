@@ -118,7 +118,7 @@
 
 /* Japanese worksheet: the paper itself is landscape, all text flows vertically.
    Math uses its existing portrait sheet and original typography. */
-.subject-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.subject-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.subject-choices button{white-space:nowrap;padding-inline:2px}.sheet[data-decimal="true"] .blank-box{min-width:13mm;width:auto;padding:0 .7mm}.sheet[data-decimal="true"][data-questions="5"] .blank-box,.sheet[data-decimal="true"][data-questions="10"] .blank-box{min-width:20mm}.sheet[data-decimal="true"][data-questions="20"] .blank-box{min-width:15mm}
 .question-choices.japanese{grid-template-columns:repeat(3,minmax(0,1fr))}
 @page mathPrint{size:A4 portrait;margin:0}
 @page kanjiPrint{size:A4 landscape;margin:0}
@@ -202,10 +202,10 @@
 }
 
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.3.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.4.0</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
-<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true">算数</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
+<div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true">算数・整数</button><button data-subject="decimal" aria-pressed="false">算数・小数</button><button data-subject="kanji" aria-pressed="false">国語</button></div></div>
 <div class="control-row person-row"><label for="person">利用者</label><div class="control-content"><div class="person-controls"><select id="person" class="select"></select><button id="peopleBtn">名前を管理</button></div><label class="subfield"><input type="checkbox" id="printName" checked>名前を印刷する</label></div></div>
 <div class="control-row" id="mathOpRow"><span class="legend">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button></div></div>
 <div class="control-row"><label id="unitLabel" for="unit">単元</label><select id="unit" class="select"></select></div>
@@ -379,6 +379,133 @@ for(const [kind,title] of [['sum','3つの数のたし算'],['diff','3つの数�
 }
 addUnit('mix-chain-order','mix','計算の順序（混合）',()=>['addmul','paren','adddiv'].map(chainPool),{wide:true,section:'3つの数・計算の順序'});
 units.push(...extension);
+// Decimal domain: integer coefficients and powers of ten; no binary-floating
+// decimal arithmetic. Persist literals as ordinary JSON strings for exact replay.
+const P10=n=>10**n;
+function decimalParts(s){
+ const [whole,fraction='']=String(s).split('.');
+ return {n:Number(whole+fraction),p:fraction.length};
+}
+function decimalText(n,p,keep=false){
+ if(!Number.isSafeInteger(n)||n<0||!Number.isInteger(p)||p<0)throw Error('小数の出題条件を確認してください。');
+ let digits=String(n).padStart(p+1,'0');
+ let text=p?digits.slice(0,-p)+'.'+digits.slice(-p):digits;
+ return p&&!keep?text.replace(/0+$/,'').replace(/\.$/,''):text;
+}
+function decimalQuestion(a,b,op,rule='exact',places=0){
+ const A=decimalParts(a),B=decimalParts(b),p=Math.max(A.p,B.p);
+ const x=A.n*P10(p-A.p),y=B.n*P10(p-B.p);
+ let value,remainder='0';
+ if(op==='add')value=decimalText(x+y,p);
+ else if(op==='sub'){if(x<y)return null;value=decimalText(x-y,p);}
+ else if(op==='mul')value=decimalText(A.n*B.n,A.p+B.p);
+ else {
+  if(!B.n)return null;
+  const num=A.n*P10(B.p),den=B.n*P10(A.p);
+  if(rule==='exact'){
+   let k=0;while(k<=6&&(num*P10(k))%den!==0)k++;
+   if(k>6)return null;
+   value=decimalText(num*P10(k)/den,k);
+  }else{
+   const scaled=num*P10(places),quot=Math.floor(scaled/den),mod=scaled%den;
+   if(!mod)return null; // rounding / remainder practice requires a nonzero discarded part
+   if(rule==='round')value=decimalText(quot+(2*mod>=den?1:0),places,true);
+   else if(rule==='remainder'){
+    value=decimalText(quot,places,true);
+    const rp=Math.max(A.p,B.p+places);
+    remainder=decimalText(A.n*P10(rp-A.p)-B.n*quot*P10(rp-B.p-places),rp);
+   }else return null;
+  }
+ }
+ return {id:['dec',op,a,b,rule,places].join(':'),type:'decimal',a,b,op,value,remainder,rule,places};
+}
+function decimalOperand(p,wholeMax=9,wholeMin=0){
+ if(!p)return String(randint(Math.max(1,wholeMin),wholeMax));
+ let n=randint(Math.max(1,wholeMin*P10(p)),(wholeMax+1)*P10(p)-1);
+ if(n%10===0)n++;
+ return decimalText(n,p,true);
+}
+function decimalSkill(op,ap,bp,kind='all',options={}){
+ const {aMax=9,bMax=9,aMin=0,bMin=0,rule='exact',places=0}=options;
+ return randomPool(()=>{
+  const a=decimalOperand(ap,aMax,aMin),b=decimalOperand(bp,bMax,bMin);
+  const A=decimalParts(a),B=decimalParts(b),p=Math.max(ap,bp),x=A.n*P10(p-ap),y=B.n*P10(p-bp);
+  if(kind!=='all'){
+   const flag=op==='add'?anyCarry(x,y):anyBorrow(x,y);
+   if(flag!==(kind==='yes'))return null;
+  }
+  return decimalQuestion(a,b,op,rule,places);
+ },200);
+}
+function exactDecimalDiv(ap,bp,qps,options={}){
+ const {aMax=99,bMax=9,bMin=0,qMax=9}=options;
+ return randomPool(()=>{
+  const b=decimalOperand(bp,bMax,bMin),q=decimalOperand(qps[randint(0,qps.length-1)],qMax);
+  const B=decimalParts(b),Q=decimalParts(q),product=B.n*Q.n,scale=B.p+Q.p;
+  let n;if(scale<=ap)n=product*P10(ap-scale);
+  else {const factor=P10(scale-ap);if(product%factor!==0)return null;n=product/factor;}
+  if(!n||n>=(aMax+1)*P10(ap)||(ap&&n%10===0))return null;
+  const a=decimalText(n,ap,true);
+  return decimalQuestion(a,b,'div');
+ },200);
+}
+const decimals=[];
+const decUnit=(id,op,title,get,section,extra={})=>decimals.push({id:'dec-'+id,op,title,get,section,domain:'decimal',wide:true,...extra});
+const digitLabel=p=>p===1?'小数第一位':p===2?'小数第二位':'小数第三位';
+for(const [op,label,sym,skill] of [['add','たし算','＋','くり上がり'],['sub','ひき算','－','くり下がり']]){
+ for(const p of [1,2,3]){
+  decUnit(op+'-'+p+p,op,digitLabel(p)+'どうしの'+label,()=>[decimalSkill(op,p,p,'all',{aMax:19,bMax:19})],'小数点以下の桁数');
+  if(p<3)for(const kind of ['no','yes','mix']){
+   decUnit(op+'-'+p+p+'-'+kind,op,digitLabel(p)+'（'+skill+(kind==='yes'?'あり':kind==='no'?'なし':'混合')+'）',()=> (kind==='mix'?['no','yes']:[kind]).map(k=>decimalSkill(op,p,p,k,{aMax:19,bMax:19})) ,skill+'別練習');
+  }
+ }
+ decUnit(op+'-fraction',op,'1より小さい小数の'+label,()=>[decimalSkill(op,1,1,'all',{aMax:0,bMax:0})],'基本の計算');
+ decUnit(op+'-12',op,'小数第一位'+sym+'小数第二位',()=>[decimalSkill(op,1,2,'all',{aMax:19,bMax:19})],'異なる桁数');
+ decUnit(op+'-21',op,'小数第二位'+sym+'小数第一位',()=>[decimalSkill(op,2,1,'all',{aMax:19,bMax:19})],'異なる桁数');
+ decUnit(op+'-23',op,'小数第二位'+sym+'小数第三位',()=>[decimalSkill(op,2,3,'all',{aMax:19,bMax:19})],'異なる桁数');
+ decUnit(op+'-01',op,'整数'+sym+'小数',()=>[decimalSkill(op,0,1,'all',{aMax:49,bMax:19}),decimalSkill(op,0,2,'all',{aMax:49,bMax:19})],'整数と小数');
+ decUnit(op+'-10',op,'小数'+sym+'整数',()=>[decimalSkill(op,1,0,'all',{aMax:49,bMax:19}),decimalSkill(op,2,0,'all',{aMax:49,bMax:19})],'整数と小数');
+}
+for(const [id,ap,bp,title,opt] of [
+ ['10',1,0,'小数第一位×1けたの整数',{}],['20',2,0,'小数第二位×1けたの整数',{}],['30',3,0,'小数第三位×1けたの整数',{}],
+ ['1big',1,0,'小数×2けたの整数',{bMin:10,bMax:99}],['01',0,1,'整数×小数第一位',{aMax:49}],
+ ['11',1,1,'小数第一位×小数第一位',{}],['12',1,2,'小数第一位×小数第二位',{}],['21',2,1,'小数第二位×小数第一位',{}],['22',2,2,'小数第二位×小数第二位',{}],
+ ['fraction',2,2,'1より小さい小数どうしのかけ算',{aMax:0,bMax:0}]
+])decUnit('mul-'+id,'mul',title,()=>[decimalSkill('mul',ap,bp,'all',opt)],bp===0||ap===0?'整数と小数':'小数どうし');
+for(const k of [10,100,1000]){
+ decUnit('mul-shift-'+k,'mul','小数×'+k,()=>[randomPool(()=>decimalQuestion(decimalOperand(randint(1,3),19),String(k),'mul'),200)],'小数点の移動');
+ decUnit('div-shift-'+k,'div','小数÷'+k,()=>[randomPool(()=>decimalQuestion(decimalOperand(randint(1,3),19),String(k),'div'),200)],'小数点の移動');
+}
+for(const [id,ap,bp,qps,title] of [
+ ['00',0,0,[1,2],'整数÷整数（商が小数）'],['10',1,0,[0,1,2],'小数第一位÷整数'],['20',2,0,[0,1,2,3],'小数第二位÷整数'],['30',3,0,[1,2,3,4],'小数第三位÷整数'],
+ ['01',0,1,[0,1,2],'整数÷小数第一位'],['02',0,2,[0,1,2],'整数÷小数第二位'],
+ ['11',1,1,[0,1,2],'小数第一位÷小数第一位'],['21',2,1,[0,1,2],'小数第二位÷小数第一位'],['22',2,2,[0,1,2],'小数第二位÷小数第二位']
+])decUnit('div-'+id,'div',title+'（わり切れる）',()=>[exactDecimalDiv(ap,bp,qps)],'わり切れるわり算');
+for(const places of [0,1,2]){
+ const label=places===0?'整数':digitLabel(places);
+ decUnit('div-rem-i'+places,'div','小数÷整数（商は'+label+'まで・あまり）',()=>[decimalSkill('div',2,0,'all',{aMax:49,bMax:9,rule:'remainder',places})],'商とあまり',{remainder:true});
+ decUnit('div-rem-d'+places,'div','小数÷小数（商は'+label+'まで・あまり）',()=>[decimalSkill('div',2,1,'all',{aMax:49,bMax:9,rule:'remainder',places})],'商とあまり',{remainder:true});
+}
+for(const places of [1,2]){
+ decUnit('div-round-'+places,'div','わり算（四捨五入して'+digitLabel(places)+'まで）',()=>[decimalSkill('div',2,0,'all',{aMax:29,rule:'round',places}),decimalSkill('div',2,1,'all',{aMax:29,rule:'round',places})],'商の四捨五入');
+}
+const decBasicGroups=()=>[decimalSkill('add',1,1),decimalSkill('sub',1,1),decimalSkill('mul',1,0),exactDecimalDiv(1,0,[0,1,2])];
+decUnit('mix-basic','mix','小数の四則混合（基本）',decBasicGroups,'四則混合');
+decUnit('mix-addsub','mix','小数のたし算・ひき算',()=>[decimalSkill('add',1,2),decimalSkill('sub',2,1),decimalSkill('add',2,2),decimalSkill('sub',2,2)],'四則混合');
+decUnit('mix-muldiv','mix','小数のかけ算・わり算',()=>[decimalSkill('mul',1,1),decimalSkill('mul',2,1),exactDecimalDiv(2,1,[0,1,2]),exactDecimalDiv(2,2,[0,1,2])],'四則混合');
+decUnit('mix-all','mix','小数の四則混合（発展）',()=>[decimalSkill('add',2,3),decimalSkill('sub',2,3),decimalSkill('mul',2,2),exactDecimalDiv(2,2,[0,1,2])],'四則混合');
+function decimalHoleGroups(pool){
+ return ['left','right'].map(h=>pool.map(q=>({...q,id:q.id+':blank:'+h,type:'decimal-blank',hole:h,answer:h==='left'?q.a:q.b})));
+}
+for(const [op,label,pool] of [
+ ['add','たし算',()=>decimalSkill('add',1,1)],['sub','ひき算',()=>decimalSkill('sub',1,1)],['mul','かけ算',()=>decimalSkill('mul',1,1)],['div','わり算',()=>exactDecimalDiv(1,1,[0,1,2])]
+]){
+ decUnit('blank-'+op,'blank','小数の'+label+'の穴埋め',()=>decimalHoleGroups(pool()),'小数の穴埋め');
+}
+decUnit('blank-all','blank','小数の四則穴埋め（混合）',()=>decBasicGroups().map(g=>decimalHoleGroups(g).flat()),'小数の穴埋め');
+units.push(...decimals);
+const domainOf=u=>u.op==='kanji'?'kanji':u.domain==='decimal'?'decimal':'math';
+
 function unitSection(u){
  if(u.section)return u.section;
  if(u.op==='add'||u.op==='sub')return u.wide?'3〜4けたの計算':'基本の計算';
@@ -387,9 +514,9 @@ function unitSection(u){
  if(u.op==='mix')return '四則混合（1問1演算）';
  return '基本の穴埋め';
 }
-function renderUnitOptions(select,operation){
+function renderUnitOptions(select,operation,domain){
  const groups=new Map();
- for(const u of units.filter(x=>x.op===operation)){
+ for(const u of units.filter(x=>x.op===operation&&domainOf(x)===domain)){
   if(operation==='kanji'){select.add(new Option('小学'+u.grade+'年（50問）',u.id));continue;}
   const label=unitSection(u);
   if(!groups.has(label)){const g=document.createElement('optgroup');g.label=label;groups.set(label,g);select.append(g);}
@@ -448,11 +575,12 @@ function readState(){try{let v=JSON.parse(localStorage.getItem(STORE)||'null');i
 let data=readState();function persist(){try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){storageWarning=true;}}
 const $=id=>document.getElementById(id);const el=(tag,cls,text)=>{let node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 let op='div',unitId='div-yes',selectedStages=[2,3],count=1,questionsPerPage=100,mode='problem',current=null,pageIndex=0,dirty=false;
-let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
+let lastMath={op:'div',unitId:'div-yes',questionsPerPage:100},lastDecimal={op:'add',unitId:'dec-add-11',questionsPerPage:100},lastKanji={op:'kanji',unitId:'kanji-g1',questionsPerPage:20};
+const currentDomain=()=>domainOf(unitById[unitId]);
 const isKanjiSet=set=>unitById[set?.config?.unitId]?.op==='kanji'||set?.pages?.[0]?.[0]?.type==='kanji';
 function rememberSubject(){
  const cfg={op,unitId,questionsPerPage};
- if(op==='kanji')lastKanji=cfg;else lastMath=cfg;
+ if(op==='kanji')lastKanji=cfg;else if(currentDomain()==='decimal')lastDecimal=cfg;else lastMath=cfg;
 }
 function id(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);}
 function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
@@ -465,11 +593,11 @@ function renderSettings(){
  $('unitLabel').textContent=japanese?'学年':'単元';
  $('questionCounts').classList.toggle('japanese',japanese);
  if(japanese&&!KANJI_COUNTS.includes(questionsPerPage))questionsPerPage=20;
- document.querySelectorAll('#subjects button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.subject===(japanese?'kanji':'math'))));
+ document.querySelectorAll('#subjects button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.subject===currentDomain())));
  document.querySelectorAll('#questionCounts button').forEach(b=>{
   const hidden=japanese&&!KANJI_COUNTS.includes(+b.dataset.questions);b.classList.toggle('hidden',hidden);b.disabled=hidden;
  });
- document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.op===op)));document.querySelectorAll('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===count)));document.querySelectorAll('button[data-questions]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.questions===questionsPerPage)));const u=$('unit');u.replaceChildren();renderUnitOptions(u,op);u.value=unitId;const unit=unitById[unitId];$('stageHint').textContent=unit.stages==='one'?'1つの段を選択':'2つ以上の段を選択';$('stageField').classList.toggle('hidden',!unit.stages);if(unit.stages==='one'&&selectedStages.length!==1)selectedStages=[selectedStages[0]||2];if(unit.stages==='multi'&&selectedStages.length<2)selectedStages=[selectedStages[0]||2,(selectedStages[0]===9?8:9)];$('stages').replaceChildren();D1.forEach(n=>{const b=el('button','',String(n));b.setAttribute('aria-label',n+'の段');b.setAttribute('aria-pressed',String(selectedStages.includes(n)));b.onclick=()=>{if(unit.stages==='one')selectedStages=[n];else if(selectedStages.includes(n)){if(selectedStages.length<=2){setStatus('複数の段は2つ以上選んでください。');return;}selectedStages=selectedStages.filter(x=>x!==n);}else selectedStages.push(n);renderSettings();markDirty();};$('stages').append(b);});$('date').classList.toggle('hidden',$('dateMode').value!=='fixed');}
+ document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.op===op)));document.querySelectorAll('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===count)));document.querySelectorAll('button[data-questions]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.questions===questionsPerPage)));const u=$('unit');u.replaceChildren();renderUnitOptions(u,op,currentDomain());u.value=unitId;const unit=unitById[unitId];$('stageHint').textContent=unit.stages==='one'?'1つの段を選択':'2つ以上の段を選択';$('stageField').classList.toggle('hidden',!unit.stages);if(unit.stages==='one'&&selectedStages.length!==1)selectedStages=[selectedStages[0]||2];if(unit.stages==='multi'&&selectedStages.length<2)selectedStages=[selectedStages[0]||2,(selectedStages[0]===9?8:9)];$('stages').replaceChildren();D1.forEach(n=>{const b=el('button','',String(n));b.setAttribute('aria-label',n+'の段');b.setAttribute('aria-pressed',String(selectedStages.includes(n)));b.onclick=()=>{if(unit.stages==='one')selectedStages=[n];else if(selectedStages.includes(n)){if(selectedStages.length<=2){setStatus('複数の段は2つ以上選んでください。');return;}selectedStages=selectedStages.filter(x=>x!==n);}else selectedStages.push(n);renderSettings();markDirty();};$('stages').append(b);});$('date').classList.toggle('hidden',$('dateMode').value!=='fixed');}
 function setStatus(s){$('status').textContent=s+(storageWarning?' 端末保存を利用できない場合があります。':'');}
 function markDirty(){dirty=true;setStatus('設定を変更しました。「プリントを作成」で反映します。');}
 function sheetTitle(unit,stages){return unit.title+(unit.stages?'（'+stages.slice().sort((a,b)=>a-b).join('・')+'の段）':'');}
@@ -479,9 +607,9 @@ const symbol={add:'+',sub:'−',mul:'×',div:'÷'};
 // Apply the rounded numerical font to numeric runs while retaining Klee One
 // for Japanese unit names, meta labels and the remainder label.
 function printMixed(node,text){
- const parts=String(text).split(/([0-9+＋−×÷=]+)/g);
+ const parts=String(text).split(/([0-9.+＋−×÷=]+)/g);
  for(const part of parts){if(!part)continue;
-   if(/^[0-9+＋−×÷=]+$/.test(part))node.append(el('span','numeric',part.replace(/＋/g,'+')));
+   if(/^[0-9.+＋−×÷=]+$/.test(part))node.append(el('span','numeric',part.replace(/＋/g,'+')));
    else node.append(document.createTextNode(part));
  }
  return node;
@@ -497,7 +625,7 @@ async function loadPrintFonts(){
  fontsReady=false;fontLoadError=false;document.body.classList.remove('fonts-ready');updateFontUI();
  try{
    const faces=await Promise.all([
-     document.fonts.load('400 11pt "Manabi Nunito"','0123456789+−×÷='),
+     document.fonts.load('400 11pt "Manabi Nunito"','0123456789.+−×÷='),
      document.fonts.load('400 11pt "Manabi Klee"','あまりのあるわり算　名前 日付 時間 分 秒 解答')
    ]);
    if(faces.some(group=>!group.length||group.some(face=>face.status!=='loaded')))throw Error('印刷用書体を読み込めませんでした');
@@ -551,7 +679,7 @@ function makeKanjiSheet(set,index,answer=false){
 function makeSheet(set,index,answer=false){
  if(isKanjiSet(set))return makeKanjiSheet(set,index,answer);
  const page=set.pages[index],n=page.length,layout=layoutFor(set,n);
- const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);
+ const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';
  sheet.style.setProperty('--sheet-cols',String(layout.cols));sheet.style.setProperty('--sheet-rows',String(layout.rows));
  sheet.setAttribute('aria-label',`${index+1}枚目 ${answer?'解答':'問題'} ${n}問`);
  const head=el('div','sheet-head'),title=printMixed(el('h3','sheet-title'),set.title+'　'+n+'問');
@@ -564,7 +692,7 @@ function makeSheet(set,index,answer=false){
  const grid=el('div','qgrid');
  page.forEach((q,i)=>{
    const row=el('div','q');row.append(el('span','qno',`${i+1}.`));
-   if(q.type==='blank'){row.append(makeHoleExpression(q,answer));}
+   if(q.type==='blank'||q.type==='decimal-blank'){row.append(makeHoleExpression(q,answer));}
    else{
      row.append(el('span','expr',q.type==='chain'?chainFormula(q):`${q.a} ${symbol[q.op]} ${q.b} =`));
      if(answer)row.append(printMixed(el('span','answer-value'),String(q.value)+(set.remainder?' あまり '+q.remainder:'')));
@@ -584,12 +712,12 @@ function renderHistory(){let list=$('historyList');list.replaceChildren();if(!da
 // UI bindings.
 $('subjects').addEventListener('click',e=>{
  const b=e.target.closest('[data-subject]');if(!b)return;
- const wantJapanese=b.dataset.subject==='kanji';
- if(wantJapanese===(op==='kanji'))return;
- rememberSubject();({op,unitId,questionsPerPage}=wantJapanese?lastKanji:lastMath);
+ const want=b.dataset.subject;
+ if(want===currentDomain())return;
+ rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:lastMath);
  renderSettings();markDirty();
 });
-$('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;op=b.dataset.op;unitId=units.find(u=>u.op===op).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';renderPreview();};$('answerMode').onclick=()=>{mode='answer';renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<current.pages.length){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
+$('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';renderPreview();};$('answerMode').onclick=()=>{mode='answer';renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<current.pages.length){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;preparePrint();window.print();};window.addEventListener('beforeprint',preparePrint);window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
 loadPrintFonts();
 // Installable app shell; native Chrome install prompt when offered.
 let deferredInstall=null;
