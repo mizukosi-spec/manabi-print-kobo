@@ -1166,8 +1166,99 @@ body[data-print-ui] #masterShortcut{width:100%;margin-top:8px}
  #c19Mix>fieldset .c19-pair{grid-template-columns:repeat(2,minmax(0,1fr))}#c19Mix>fieldset .c19-pair button{font-size:12px}
  .c19-settings select{min-height:36px}.c19-settings .c19-check{min-height:32px}
 }
+</style><style id="family191-style">
+/* Screen-only profile controls; the monochrome print document is unchanged. */
+@media screen{
+body[data-print-ui] #familyPanel{display:flex;gap:8px;align-items:center;min-width:0;flex:1 1 auto;background:color-mix(in srgb,var(--fam-bg,#e6eaff) 32%,white);padding:4px 7px;border:1px solid var(--line);border-radius:14px}
+#familyPanel .family-who{display:flex;align-items:center;gap:5px;min-width:0;flex:1 1 auto}
+#familyPanel .family-label{font-weight:800;font-size:12px;color:var(--fam-ink,#334155);white-space:nowrap}
+#familyPanel .family-people{display:flex;align-items:center;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin;position:relative}
+#familyPanel .family-chip{flex:0 0 auto;border:1px solid transparent;border-radius:10px;padding:4px 9px;min-height:42px;max-width:115px;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--fam-bg);color:var(--fam-ink);font-weight:750;font-size:13px;line-height:1.2}
+#familyPanel .family-chip[aria-pressed=true]{border:2px solid var(--fam-ink);padding:3px 8px;box-shadow:inset 0 0 0 1px white}
+#familyPanel .family-chip[aria-pressed=true]::before{content:"✓";font-size:12px}
+#familyPanel .family-chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#familyPanel .family-chip small{flex:none;font-size:10px;font-weight:700}
+#familyPanel .family-manage{flex:0 0 auto;min-height:42px;font-size:12px;white-space:nowrap;padding:4px 8px;border-radius:10px}
+#familyPanel .family-dates{display:flex;flex:0 1 auto;min-width:0;gap:6px;align-items:center}
+body[data-print-ui] #familyPanel .control-row{display:flex;flex-direction:row;align-items:center;gap:5px}
+#familyPanel .control-row>label{white-space:nowrap;font-size:12px}
+#familyPanel .date-controls{display:flex;gap:4px;align-items:center}
+body[data-print-ui] #familyPanel #dateMode,body[data-print-ui] #familyPanel #date{max-width:148px;min-width:0;min-height:38px;height:38px;font-size:14px;padding:3px 6px}
+#familyPanel .subfield{font-size:12px;white-space:nowrap;min-height:38px;display:flex;align-items:center;gap:4px}
+#familyPanel #printName{width:17px;height:17px;flex:none}
+#familyPanel [hidden]{display:none!important}
+#peopleDialog .name-list{display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:0}
+body[data-print-ui] #peopleDialog[open]{width:min(600px,calc(100% - 20px));max-height:calc(100dvh - 20px);display:flex;flex-direction:column;overflow:auto}
+.family-edit-row{border:1px solid var(--line);border-left:5px solid var(--fam-accent);border-radius:10px;background:var(--fam-bg);padding:8px;display:grid;gap:7px}
+.family-edit-fields,.family-add-row{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+.family-edit-fields input,.family-edit-fields select,.family-add-row input,.family-add-row select{width:100%;min-width:0;min-height:42px;font-size:16px}
+.family-edit-actions{display:flex;gap:6px;justify-content:flex-end}
+.family-edit-actions button,#peopleDialog #addPerson{min-height:42px;font-size:13px}
+#peopleDialog #addPerson{grid-column:1/-1}
+.family-filter-row{display:flex;align-items:center;gap:8px;flex:none;margin-bottom:7px;font-size:13px}
+.family-filter-row select{flex:1;min-width:0;min-height:42px;font-size:16px}
+#familyPanel .family-chip:focus-visible{outline:2px solid #24314b;outline-offset:-3px}
+@media(min-width:1150px){
+ body[data-print-ui]>header{height:auto;min-height:60px}
+ body[data-print-ui] .brand{flex:none}
+ body[data-print-ui] #familyPanel{margin-left:auto;max-width:1020px}
+}
+@media(max-width:1149px){
+ body[data-print-ui]>header{height:auto;min-height:55px;flex-wrap:wrap;padding-block:5px;row-gap:4px}
+ body[data-print-ui] .brand{flex:1}
+ body[data-print-ui] #compareMenu{order:1;flex:none}
+ body[data-print-ui] #familyPanel{order:2;flex:0 0 100%;padding:5px;gap:5px}
+ #familyPanel .family-label{display:none}
+}
+@media(max-width:899px){
+ body[data-print-ui] #familyPanel{flex-direction:column;align-items:stretch}
+ #familyPanel .family-who{flex:1 1 auto}
+ #familyPanel .family-dates{justify-content:space-between;flex-wrap:wrap}
+ body[data-print-ui] #familyPanel #dateMode,body[data-print-ui] #familyPanel #date{font-size:16px}
+ #familyPanel .family-chip{min-height:42px}
+ body[data-view=preview] #familyPanel{display:none!important}
+ body[data-print-ui] .header-actions{top:48px}
+}
+@media(max-width:360px){
+ #familyPanel .family-chip{padding:4px 7px;max-width:94px}
+ #familyPanel .family-chip[aria-pressed=true]{padding:3px 6px}
+ #familyPanel .family-manage{padding:4px 5px;font-size:11px}
+ #familyPanel .family-dates{gap:4px}
+ #familyPanel .subfield{font-size:11px}
+}
+@media(min-width:900px) and (max-height:650px){
+ body[data-print-ui]>header{padding-block:3px;min-height:50px}
+ body[data-print-ui] #familyPanel .family-chip,body[data-print-ui] #familyPanel .family-manage{min-height:38px}
+ body[data-print-ui] #mainSubjects{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ body[data-print-ui] #mainSubjects button{flex-direction:column;justify-content:center;gap:3px;padding:4px 2px;min-height:55px;font-size:12px}
+ body[data-print-ui] #mainSubjects .subject-icon{width:25px;height:25px}
+ body[data-print-ui] .setup-scroll{gap:5px;padding-block:5px}
+ body[data-print-ui] .setup-group{gap:5px;padding:8px}
+}
+}
+@media print{#familyPanel,.family-filter-row{display:none!important}}
+@media screen{
+ #familyPanel .family-blank{min-height:38px;font-size:11px;white-space:nowrap;padding:3px 6px}
+ #familyPanel .family-blank[aria-pressed=true]{padding:2px 5px}
+ #familyPanel .family-chip[aria-pressed=true]::before{display:none}
+ #familyPanel .family-people[data-many=false] .family-chip{flex:1 1 0;min-width:0;max-width:125px}
+ body[data-print-ui] #generate,body[data-print-ui] #bNext{background:var(--fam-ink,#3e579d);border-color:var(--fam-ink,#3e579d);color:white}
+ @media(max-width:899px){
+  #familyPanel .family-people[data-many=false] .family-chip{flex-direction:column;gap:1px;padding:3px 4px;max-width:none;min-height:42px}
+  #familyPanel .family-chip-name{max-width:100%}
+  #familyPanel .family-people[data-many=false] .family-chip[aria-pressed=true]{padding:2px 3px}
+  #familyPanel .family-manage{padding:4px 6px}
+  #familyPanel .family-dates{justify-content:flex-start}
+  #familyPanel .family-dates .subfield{min-height:28px}
+  #familyPanel .family-dates .family-blank{min-height:28px}
+  #familyPanel .family-dates .date-controls{flex-wrap:nowrap}
+  body[data-print-ui] #familyPanel #dateMode{width:105px}
+  body[data-print-ui] #familyPanel #date{width:134px}
+ }
+}
+
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.19</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.19.1</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -5015,7 +5106,8 @@ function renderPickerStages(){const u=unitById[$('pickUnit').value];$('pickStage
 function normalizeEntry(e){const u=unitById[e?.unitId];if(!u)throw Error('単元を選び直してください。');const q=Number(e.questionsPerPage),n=Number(e.count),stages=[...new Set((e.stages||[]).filter(x=>D1.includes(x)))].sort((a,b)=>a-b);if(!setCounts(u).includes(q)||!setSheetCounts(u).includes(n))throw Error('問題数・枚数を選び直してください。');if(u.stages==='one'&&stages.length!==1||u.stages==='multi'&&stages.length<2)throw Error('九九の段を選び直してください。');const day=String(e.day??'all');if(day!=='all'&&!['0','1','2','3','4','5','6'].includes(day))throw Error('曜日を選び直してください。');return {unitId:u.id,questionsPerPage:q,count:n,stages:u.stages?stages:[],day};}
 function pickerEntry(){return normalizeEntry({unitId:$('pickUnit').value,questionsPerPage:+$('pickQuestion').value,count:+$('pickCount').value,stages:pickStages,day:'all'});}
 const favoriteKey=e=>[e.unitId,e.questionsPerPage,e.count,e.stages.join(',')].join('|');
-function renderFavoriteBtn(){let entry;try{entry=pickerEntry();}catch(e){return;}$('favoriteUnit').textContent=setData.favorites.some(f=>favoriteKey(f)===favoriteKey(entry))?'★ 登録済み':'☆ 保存';$('favoriteUnit').disabled=setData.favorites.some(f=>favoriteKey(f)===favoriteKey(entry));}
+const setFavoriteVisible=e=>e.personId===undefined||e.personId===$('setPerson').value;
+function renderFavoriteBtn(){let entry;try{entry=pickerEntry();}catch(e){return;}$('favoriteUnit').textContent=setData.favorites.some(f=>setFavoriteVisible(f)&&favoriteKey(f)===favoriteKey(entry))?'★ 登録済み':'☆ 保存';$('favoriteUnit').disabled=setData.favorites.some(f=>setFavoriteVisible(f)&&favoriteKey(f)===favoriteKey(entry));}
 function newSetDraft(){return {id:id(),title:'毎日の家庭学習',personId:$('person').value,printName:$('printName').checked,printDate:true,days:7,entries:[]};}
 function setPersonOpts(want){fillOpts($('setPerson'),[['','名前なし（空欄）'],...data.people.map(p=>[p.id,p.name])],want);}
 function updateSetInputs(){setPersonOpts(setDraft.personId);$('setName').value=setDraft.title;$('setPrintName').checked=setDraft.printName;$('setPrintDate').checked=setDraft.printDate;$('setDays').value=String(setDraft.days||7);if(!$('setStart').value)$('setStart').value=today();}
@@ -5038,9 +5130,9 @@ function confirmSetDraft(){return !setDirty||confirm('未保存のセット編�
 function showSetTab(tab){setTab=tab;$('setEdit').classList.toggle('hidden',tab!=='edit');$('setListPanel').classList.toggle('hidden',tab==='edit');$('setEditActions').classList.toggle('hidden',tab!=='edit');document.querySelectorAll('[data-set-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setTab===tab)));updateSetBadges();if(tab==='edit'){renderSetRows();renderFavoriteBtn();}else renderSetList();}
 function setListRow(title,sub,actions){const row=el('div','set-list-row'),copy=el('div');copy.append(el('strong','',title),el('small','',sub));row.append(copy,...actions);return row;}
 function deleteSetItem(key,index,label){if(!confirm(label+'を一覧から削除しますか？ 他の履歴・利用者情報は変更しません。'))return;const next=cloneSet(setData);if(key==='history'&&next.active===next.history[index].id)next.active=null;next[key].splice(index,1);if(!writeSetData(next)){setNotice('端末に保存できませんでした。');return;}showSetTab(setTab);setNotice('削除しました。');}
-function renderSetList(){const key=setTab==='saved'?'templates':setTab==='fav'?'favorites':'history',all=setData[key],per=setListPerPage(),last=Math.max(0,Math.ceil(all.length/per)-1);setListIndex=Math.min(last,Math.max(0,setListIndex));const list=$('setList');list.replaceChildren();
+function renderSetList(){const key=setTab==='saved'?'templates':setTab==='fav'?'favorites':'history',source=setData[key],all=key==='favorites'?source.filter(setFavoriteVisible):source,per=setListPerPage(),last=Math.max(0,Math.ceil(all.length/per)-1);setListIndex=Math.min(last,Math.max(0,setListIndex));const list=$('setList');list.replaceChildren();
  if(!all.length)list.append(el('div','set-row-empty',key==='templates'?'保存したセットはありません。セット作成から登録できます。':key==='favorites'?'お気に入りはありません。単元選択の「☆ 保存」で登録できます。':'セットの作成履歴はまだありません。'));
- all.slice(setListIndex*per,(setListIndex+1)*per).forEach((item,j)=>{const i=setListIndex*per+j;let title,sub,main,del=setRowAction('削除','この項目を削除',()=>deleteSetItem(key,i,title));if(key==='templates'){title=item.title;sub=(data.people.find(p=>p.id===item.personId)?.name||'名前なし')+` · ${item.entries.length}単元 · ${item.days}日分`;main=setRowAction('開く','セットを編集',()=>{if(!confirmSetDraft())return;setDraft=cloneSet(item);setDirty=false;setRowIndex=0;updateSetInputs();showSetTab('edit');setNotice('保存済みセットを開きました。');});}else if(key==='favorites'){title=setRowTitle(item);sub=setRowDetail(item);main=setRowAction('追加','セットに追加',()=>addSetEntry(item));}else{title=item.title;sub=`${item.name||'名前なし'} · ${item.pages.length}枚 · ${item.start}から${item.days}日分`;main=setRowAction('再印刷','作成済みの問題を開く',()=>openBundle(item,true));}list.append(setListRow(title,sub,[main,del]));});
+ all.slice(setListIndex*per,(setListIndex+1)*per).forEach((item,j)=>{const i=source.indexOf(item);let title,sub,main,del=setRowAction('削除','この項目を削除',()=>deleteSetItem(key,i,title));if(key==='templates'){title=item.title;sub=(data.people.find(p=>p.id===item.personId)?.name||'名前なし')+` · ${item.entries.length}単元 · ${item.days}日分`;main=setRowAction('開く','セットを編集',()=>{if(!confirmSetDraft())return;setDraft=cloneSet(item);setDirty=false;setRowIndex=0;updateSetInputs();showSetTab('edit');setNotice('保存済みセットを開きました。');});}else if(key==='favorites'){title=setRowTitle(item);sub=setRowDetail(item)+(item.personId===undefined?' · 共通':' · '+(data.people.find(p=>p.id===item.personId)?.name||'名前なし'));main=setRowAction('追加','セットに追加',()=>addSetEntry(item));}else{title=item.title;sub=`${item.name||'名前なし'} · ${item.pages.length}枚 · ${item.start}から${item.days}日分`;main=setRowAction('再印刷','作成済みの問題を開く',()=>openBundle(item,true));}list.append(setListRow(title,sub,[main,del]));});
  $('setListPrev').disabled=setListIndex===0;$('setListNext').disabled=setListIndex>=last;$('setListPage').textContent=`${setListIndex+1} / ${last+1} · ${all.length}件`;}
 function openSetDialog(){if(!setDraft){setDraft=newSetDraft();updateSetInputs();}else{syncSetInputs();setPersonOpts(setDraft.personId);}const u=unitById[unitId];fillOpts($('pickSubject'),Object.entries(SET_DOMAINS),currentDomain());setPickerDomain(setOpKey(u),u.id,questionsPerPage,count,selectedStages);setRowIndex=Math.min(setRowIndex,Math.max(0,Math.ceil(setDraft.entries.length/setRowsPerPage())-1));showSetTab('edit');setNotice('');$('setDialog').showModal();}
 function saveSetTemplate(){try{syncSetInputs();if(!setDraft.title)throw Error('セット名を入力してください。');if(!setDraft.entries.length)throw Error('単元を1つ以上追加してください。');const item={...cloneSet(setDraft),entries:setDraft.entries.map(normalizeEntry)};const next=cloneSet(setData);const i=next.templates.findIndex(t=>t.id===item.id);if(i<0&&next.templates.length>=50)throw Error('セットは50件まで保存できます。');if(i<0)next.templates.unshift(item);else next.templates[i]=item;if(!writeSetData(next))throw Error('端末の保存容量を確認してください。保存済みのセットは変更していません。');setDirty=false;updateSetBadges();setNotice('この端末にセットを保存しました。');}catch(e){setNotice(e.message);}}
@@ -5066,7 +5158,7 @@ function setSummary(){const i=actualPage(pageIndex),ref=current.pages[i],part=cu
 function bundleBindings(){
  $('setBtn').onclick=openSetDialog;document.querySelectorAll('[data-set-tab]').forEach(b=>b.onclick=()=>{setListIndex=0;setNotice('');showSetTab(b.dataset.setTab);});$('pickSubject').onchange=()=>setPickerDomain();$('pickOp').onchange=()=>setPickerOp();$('pickUnit').onchange=()=>setPickerUnit();$('pickQuestion').onchange=$('pickCount').onchange=renderFavoriteBtn;
  $('addUnit').onclick=()=>{try{addSetEntry(pickerEntry());}catch(e){setNotice(e.message);}};
- $('favoriteUnit').onclick=()=>{try{const e=pickerEntry(),next=cloneSet(setData);if(next.favorites.length>=100)throw Error('お気に入りは100件までです。');if(next.favorites.some(f=>favoriteKey(f)===favoriteKey(e)))return;next.favorites.unshift(e);if(!writeSetData(next))throw Error('端末に保存できませんでした。');updateSetBadges();renderFavoriteBtn();setNotice('お気に入りに登録しました。');}catch(e){setNotice(e.message);}};
+ $('favoriteUnit').onclick=()=>{try{const e={...pickerEntry(),personId:$('setPerson').value},next=cloneSet(setData);if(next.favorites.length>=100)throw Error('お気に入りは100件までです。');if(next.favorites.some(f=>setFavoriteVisible(f)&&favoriteKey(f)===favoriteKey(e)))return;next.favorites.unshift(e);if(!writeSetData(next))throw Error('端末に保存できませんでした。');updateSetBadges();renderFavoriteBtn();setNotice('お気に入りに登録しました。');}catch(e){setNotice(e.message);}};
  $('newSet').onclick=()=>{if(!confirmSetDraft())return;setDraft=newSetDraft();setDirty=false;setRowIndex=0;updateSetInputs();renderSetRows();setNotice('新しいセットを作成します。');};
  ['setName','setPerson','setPrintName','setPrintDate','setDays'].forEach(k=>$(k).addEventListener(k==='setName'?'input':'change',()=>{setDirty=true;renderSetTotals();}));$('setStart').onchange=renderSetTotals;
  $('setRowPrev').onclick=()=>{setRowIndex--;renderSetRows();};$('setRowNext').onclick=()=>{setRowIndex++;renderSetRows();};$('setListPrev').onclick=()=>{setListIndex--;renderSetList();};$('setListNext').onclick=()=>{setListIndex++;renderSetList();};$('saveSet').onclick=saveSetTemplate;$('createBundle').onclick=createBundle;
@@ -5669,14 +5761,14 @@ dialog.innerHTML=`<div class="c19-shell">
    <div class="c19-card c19-settings"><label for="c19Count">作成枚数</label><select id="c19Count"></select><label for="c19Person">利用者</label><select id="c19Person"></select><label for="c19DateMode">日付</label><select id="c19DateMode"><option value="blank">空欄（手書き）</option><option value="today">今日の日付</option><option value="fixed">日付を指定</option></select><label id="c19DateLabel" for="c19Date">指定日</label><input id="c19Date" type="date"><label class="c19-check"><input id="c19PrintName" type="checkbox" checked> 名前を印刷する</label></div>
   </section>
   <section id="c19Tray" hidden><div class="c19-card"><div class="c19-row-heading"><strong id="c19TrayTotal"></strong><button id="c19TrayAdd">表示中のプリントを追加</button></div><p class="c19-note">追加時の問題・解答をそのまま保持します。印刷方向の異なる教材は端末に応じて分けて印刷できます。</p><div id="c19TrayRows"></div></div></section>
-  <section id="c19Fav" hidden><div class="c19-card"><div class="c19-row-heading"><strong>保存した設定</strong><button id="c19FavCurrent">現在の通常設定を保存</button></div><p class="c19-note">保存した設定から、次回も新しい問題を作れます。</p><div id="c19FavRows"></div></div></section>
+  <section id="c19Fav" hidden><div class="c19-card"><div class="c19-row-heading"><strong>保存した設定</strong><button id="c19FavCurrent">現在の通常設定を保存</button></div><p class="c19-note">保存した設定から、次回も新しい問題を作れます。</p><label class="family-filter-row">表示する利用者<select id="c19FavScope"><option value="active">現在の利用者</option><option value="all">全員のお気に入り</option></select></label><div id="c19FavRows"></div></div></section>
  </div>
  <div id="c19Notice" class="c19-notice" role="status" aria-live="polite"></div>
  <div class="c19-footer" id="c19MixFooter"><strong id="c19Total"></strong><div class="c19-pair"><button id="c19Save" type="button">☆ 設定を保存</button><button id="c19Generate" class="c19-primary" type="button">プリントを作成</button></div></div>
  <div class="c19-footer" id="c19TrayFooter" hidden><button id="c19TrayPreview" class="c19-primary">まとめてプレビュー</button></div>
 </div>`;
 document.body.append(dialog);
-let tab='mix',kind='math',rows=[],draftInitialized=false;
+let tab='mix',kind='math',rows=[],draftInitialized=false,draftOwner=null;
 const clone=cloneSet, node=(t,c,s)=>el(t,c,s), msg=s=>{by('c19Notice').textContent=s||'';};
 const btn=(label,fn,cls='')=>{const b=node('button',cls,label);b.type='button';b.onclick=fn;return b;};
 const select=(items,value)=>{const s=node('select');fillOpts(s,items,value);return s;};
@@ -5691,7 +5783,9 @@ function personInputs(cfg){
 }
 function dateVis(){const vis=by('c19DateMode').value==='fixed';by('c19DateLabel').hidden=!vis;by('c19Date').hidden=!vis;}
 function draft(){return {kind,rows:clone(rows),count:+by('c19Count').value,title:by('c19Title').value,cfg:{personId:by('c19Person').value,printName:by('c19PrintName').checked,dateMode:by('c19DateMode').value,date:by('c19Date').value}};}
-function loadDraft(v){kind=v.kind;rows=clone(v.rows);by('c19Title').value=v.title;by('c19Count').value=String(v.count);personInputs(v.cfg);renderRows();}
+function loadDraft(v){kind=v.kind;rows=clone(v.rows);by('c19Title').value=v.title;by('c19Count').value=String(v.count);personInputs(v.cfg);draftOwner=v.cfg.personId||'';renderRows();}
+function storeMixDraft(){if(draftInitialized&&draftOwner!==null&&typeof familySetMix==='function'){const v=draft();v.cfg.personId=draftOwner;familySetMix(draftOwner,v);}}
+function loadOwnerDraft(p){const v=familyGetMix(p);if(v&&['math','kanji'].includes(v.kind)&&Array.isArray(v.rows)&&v.rows.every(r=>unitById[r.unitId])&&v.count>=1&&v.count<=10){loadDraft({...v,cfg:{...v.cfg,personId:p}});}else{initDefaults(currentDomain()==='kanji'?'kanji':'math');personInputs({...stateConfig(),personId:p});draftOwner=p;renderRows();}draftInitialized=true;}
 function addLabel(parent,label,control){const w=node('label','c19-field');w.append(node('span','',label),control);parent.append(w);return control;}
 function numberInput(value,min,max,label,fn){const x=node('input');x.type='number';x.inputMode='numeric';x.min=String(min);x.max=String(max);x.value=String(value??'');x.setAttribute('aria-label',label);x.oninput=()=>fn(x.value);return x;}
 function optionGroups(s,r){
@@ -5752,21 +5846,27 @@ function saveFavorite(f){
 }
 function showPreview(){dialog.close();document.querySelector('[data-view-choice="preview"]')?.click();}
 function renderFav(){
- const a=by('c19FavRows');a.replaceChildren();if(!c19Data.favorites.length)a.append(node('p','c19-note','お気に入りはまだありません。'));
- c19Data.favorites.forEach((f,i)=>{
-  const c=f.plan||f.cfg,sub=f.kind==='mix'?c.total+'問 × '+c.count+'枚 · '+c.rows.length+'単元':c.questionsPerPage+'問 × '+c.count+'枚';
+ const a=by('c19FavRows');a.replaceChildren();const who=by('person').value,all=by('c19FavScope').value==='all',favorites=c19Data.favorites.filter(f=>all||((f.plan?.cfg||f.cfg)?.personId||'')===who);if(!favorites.length)a.append(node('p','c19-note','この利用者のお気に入りはまだありません。'));
+ favorites.forEach((f,i)=>{
+  const c=f.plan||f.cfg,owner=(f.plan?.cfg||f.cfg)?.personId||'',sub=(f.kind==='mix'?c.total+'問 × '+c.count+'枚 · '+c.rows.length+'単元':c.questionsPerPage+'問 × '+c.count+'枚')+' · '+(data.people.find(p=>p.id===owner)?.name||(owner?'登録解除した利用者':'名前なし'));
   const actions=[btn('新しく作る',()=>{try{
-   if(f.kind==='mix')c19Publish(c19Generate(f.plan));else{const before=current?.id;applyConfig(f.cfg);createSet();if(current?.id===before)throw Error(by('status').textContent||'作成できませんでした。');}
+   familySwitch(owner,{show:false});if(f.kind==='mix')c19Publish(c19Generate(f.plan));else{const before=current?.id;applyConfig(f.cfg);createSet();if(current?.id===before)throw Error(by('status').textContent||'作成できませんでした。');}
    showPreview();
   }catch(e){msg(e.message);}},'c19-primary')];
-  if(f.kind==='mix')actions.push(btn('編集',()=>{loadDraft(f.plan);showTab('mix');}));else actions.push(btn('設定へ',()=>{applyConfig(f.cfg);markDirty();dialog.close();document.querySelector('[data-view-choice="create"]')?.click();by('bNext').click();}));
+  if(f.kind==='mix')actions.push(btn('編集',()=>{storeMixDraft();familySwitch(owner,{show:false});loadDraft({...f.plan,cfg:{...f.plan.cfg,personId:familyId(owner)}});draftInitialized=true;showTab('mix');}));else actions.push(btn('設定へ',()=>{applyConfig(f.cfg);markDirty();dialog.close();document.querySelector('[data-view-choice="create"]')?.click();by('bNext').click();}));
   actions.push(btn('削除',()=>{try{const next=clone(c19Read());next.favorites=next.favorites.filter(a=>a.id!==f.id);c19AssertSave(next);refresh();msg('お気に入りから削除しました。');}catch(e){msg(e.message);}}));
   a.append(itemRow(f.title,sub,actions));
  });
 }
 function refresh(){renderTray();renderFav();by('c19MenuTray').textContent='印刷トレイ'+(c19TrayCount()?'（'+c19TrayCount()+'枚）':'');by('c19QuickTray').textContent='＋ トレイ'+(c19TrayCount()?' '+c19TrayCount():'');}
 function showTab(t){tab=t;msg('');for(const [key,id] of [['mix','c19Mix'],['tray','c19Tray'],['fav','c19Fav']])by(id).hidden=key!==t;by('c19MixFooter').hidden=t!=='mix';by('c19TrayFooter').hidden=t!=='tray';document.querySelectorAll('[data-c19-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c19Tab===tab)));by('c19Sub').textContent={mix:'単元を組み合わせて1枚のプリントに',tray:'作ったプリントをまとめて印刷',fav:'いつもの設定ですぐに新しい問題を'}[t];by('c19Body').scrollTop=0;refresh();}
-function open(t){c19Data=c19Read();if(!draftInitialized){initDefaults(currentDomain()==='kanji'?'kanji':'math');personInputs(stateConfig());draftInitialized=true;}else{const cfg=draft().cfg;personInputs(cfg);}renderRows();showTab(t);if(!dialog.open)dialog.showModal();}
+function open(t){
+ c19Data=c19Read();const p=$('person').value;
+ if(!draftInitialized||draftOwner!==p){storeMixDraft();loadOwnerDraft(p);}
+ else{personInputs({...draft().cfg,personId:p});renderRows();}
+ if(t==='fav')by('c19FavScope').value='active';
+ showTab(t);if(!dialog.open)dialog.showModal();
+}
 const menu=by('compareMenuPanel');
 const m1=btn('オーダーメイドプリント',()=>open('mix'));m1.id='c19MenuMix';
 const m2=btn('印刷トレイ',()=>open('tray'));m2.id='c19MenuTray';
@@ -5776,13 +5876,19 @@ const quick=btn('組み合わせ',()=>open('mix'),'c19-quick');quick.id='c19Quic
 const add=btn('＋ トレイ',()=>{try{if(dirty)throw Error('設定変更中です。作成済みのプリントを確認してから追加してください。');c19AddTray(current);open('tray');msg('表示中のプリントを追加しました。');}catch(e){open('tray');msg(e.message);}},'c19-quick');add.id='c19QuickTray';document.querySelector('.preview-head .toolbar').prepend(add);
 const favorite=btn('☆ この設定を保存',()=>{try{const cfg=stateConfig();if(cfg.dateMode==='fixed'&&!cfg.date)throw Error('日付を指定してください。');saveFavorite({kind:'single',cfg,title:sheetTitle(unitById[cfg.unitId],cfg.stages)});setStatus('現在の設定をお気に入りに保存しました。');}catch(e){setStatus(e.message);}},'c19-quick');favorite.id='c19QuickFav';by('compareDetail').after(favorite);
 by('c19Close').onclick=()=>dialog.close();
+by('c19FavScope').onchange=renderFav;
+by('c19Person').onchange=()=>{const p=by('c19Person').value;storeMixDraft();familySwitch(p,{show:false});loadOwnerDraft(p);refresh();};
+dialog.addEventListener('close',storeMixDraft);
+dialog.addEventListener('input',e=>{if(e.target.id!=='c19Person')storeMixDraft();});
+dialog.addEventListener('change',e=>{if(e.target.id!=='c19Person'&&e.target.id!=='c19FavScope')storeMixDraft();});
+
 document.querySelectorAll('[data-c19-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.c19Tab));
 document.querySelectorAll('[data-c19-kind]').forEach(b=>b.onclick=()=>{if(kind!==b.dataset.c19Kind){const oldCfg=draft().cfg,oldCount=by('c19Count').value;initDefaults(b.dataset.c19Kind);by('c19Count').value=oldCount;personInputs(oldCfg);renderRows();msg('');}});
 by('c19Preset').onclick=()=>{rows=defaultRows(kind);renderRows();msg('');};
 by('c19Add').onclick=()=>{if(rows.length<12){rows.push(newRow(kind==='kanji'?'kanji-g1':'add-1-mix',kind==='kanji'?5:10));renderRows(rows.length-1);}};
 fillOpts(by('c19Count'),Array.from({length:10},(_,i)=>[i+1,(i+1)+'枚']),1);
 by('c19Count').onchange=totals;by('c19DateMode').onchange=dateVis;
-by('c19Generate').onclick=()=>{try{c19Publish(c19Generate(draft()));showPreview();}catch(e){msg(e.message);}};
+by('c19Generate').onclick=()=>{try{storeMixDraft();familySwitch(by('c19Person').value,{show:false});c19Publish(c19Generate(draft()));showPreview();}catch(e){msg(e.message);}};
 by('c19Save').onclick=()=>{try{const plan=c19Normalize(draft());saveFavorite({kind:'mix',plan,title:plan.title});}catch(e){msg(e.message);}};
 by('c19TrayAdd').onclick=()=>{try{if(dirty)throw Error('設定を変更しています。プリントを作成してから追加してください。');c19AddTray(current);refresh();msg('表示中のプリントを追加しました。');}catch(e){msg(e.message);}};
 by('c19TrayPreview').onclick=()=>{try{c19OpenTrayBundle();showPreview();}catch(e){msg(e.message);}};
@@ -5790,4 +5896,186 @@ by('c19FavCurrent').onclick=()=>{try{const cfg=stateConfig();if(cfg.dateMode==='
 window.addEventListener('storage',e=>{if(e.key===CUSTOM19_STORE){c19Data=c19Read();refresh();}});
 refresh();
 })();
+</script><script id="family191-script">
+/* Ver.1.19.1: local family profiles. The original people IDs and all worksheet records remain intact. */
+const FAMILY191_STORE='manabi-print-kobo-family-v1';
+const FAMILY191_COLORS=[
+ ['rose','ピンク','#fae0eb','#9b365c','#b84f77'],
+ ['blue','ブルー','#dcecff','#285b93','#487bbb'],
+ ['leaf','グリーン','#deefe1','#316942','#478652'],
+ ['sun','イエロー','#fff0cb','#805a0b','#9b711c'],
+ ['violet','パープル','#e9e2fa','#654a9a','#8262ba'],
+ ['aqua','水色','#d9f0f1','#216a70','#32848a']
+];
+function familyRead(){
+ try {const v=JSON.parse(localStorage.getItem(FAMILY191_STORE)||'null');if(v?.schema===1&&v.profiles&&typeof v.profiles==='object'&&!Array.isArray(v.profiles))return v;}catch(e){}
+ return {schema:1,active:null,profiles:{}};
+}
+let familyData=familyRead(),familyActive='',familyBusy=false;
+const familyClone=x=>JSON.parse(JSON.stringify(x));
+const familyValid=p=>p===''||data.people.some(x=>x.id===p);
+const familyId=p=>familyValid(p)?p:'';
+const familyOwn=(p=familyActive)=>Object.prototype.hasOwnProperty.call(familyData.profiles,p)?familyData.profiles[p]:null;
+function familyProfile(p=familyActive){
+ const ix=data.people.findIndex(x=>x.id===p),def=FAMILY191_COLORS[Math.max(0,ix)%FAMILY191_COLORS.length][0];
+ let q=familyOwn(p);
+ if(!q||typeof q!=='object'||Array.isArray(q)){q={grade:0,color:p?def:'blue'};Object.defineProperty(familyData.profiles,p,{value:q,writable:true,enumerable:true,configurable:true});}
+ if(!FAMILY191_COLORS.some(c=>c[0]===q.color))q.color=p?def:'blue';
+ if(![0,1,2,3,4,5,6].includes(q.grade))q.grade=0;
+ return q;
+}
+function familySave(){
+ familyData.active=familyActive;
+ try{localStorage.setItem(FAMILY191_STORE,JSON.stringify(familyData));}catch(e){storageWarning=true;}
+}
+function familyMemories(){return {math:lastMath,decimal:lastDecimal,fraction:lastFraction,measure:lastMeasure,geometry:lastGeometry,angle:lastAngle,relation:lastRelation,data:lastData,word:lastWord,kanji:lastKanji,social:lastSocial,science:lastScience};}
+const familyDefaultDomains=familyClone({math:{op:'div',unitId:'div-yes',questionsPerPage:100},decimal:{op:'add',unitId:'dec-add-11',questionsPerPage:100},fraction:{op:'add',unitId:'frac-add-same',questionsPerPage:100},measure:{op:'length',unitId:'measure-cm-mm-integer',questionsPerPage:100},geometry:{op:'geo-area',unitId:'geo-square-area',questionsPerPage:10},angle:{op:'angle-pro',unitId:'angle-read-right-10',questionsPerPage:5},relation:{op:'rel-rate',unitId:'rel-rate-rate',questionsPerPage:5},data:{op:'data-table',unitId:'data-table-read',questionsPerPage:5},word:{op:'word-g1',unitId:'word-1-join-10',questionsPerPage:5},kanji:{op:'kanji',unitId:'kanji-g1',questionsPerPage:20},social:{op:'soc-g3',unitId:'soc-3-directions',questionsPerPage:5},science:{op:'sci-g3',unitId:'sci-3-plant',questionsPerPage:5}});
+function familyGradeMemories(g){
+ const m=familyClone(familyDefaultDomains);if(!g)return m;
+ for(const d of ['kanji','word','social','science']){
+  const u=units.find(u=>domainOf(u)===d&& (d==='kanji'?u.id==='kanji-g'+g: +u.grade===Math.max(d==='social'||d==='science'?3:1,g) || (d==='word'?u.op==='word-g'+g:u.op===(d==='social'?'soc-g':'sci-g')+Math.max(3,g))));
+  if(u)m[d]={op:u.op,unitId:u.id,questionsPerPage:d==='kanji'?20:5};
+ }
+ const basic=['','add-1-mix','mul-all','div-no','div-yes','div-no','div-no'][g];
+ if(unitById[basic])m.math={op:unitById[basic].op,unitId:basic,questionsPerPage:100};
+ return m;
+}
+function familyRestoreMemories(q){
+ const m=familyGradeMemories(q.grade);
+ for(const d of Object.keys(m)){const v=q.domains?.[d];if(v&&unitById[v.unitId]&&domainOf(unitById[v.unitId])===d)m[d]={op:unitById[v.unitId].op,unitId:v.unitId,questionsPerPage:v.questionsPerPage};}
+ ({math:lastMath,decimal:lastDecimal,fraction:lastFraction,measure:lastMeasure,geometry:lastGeometry,angle:lastAngle,relation:lastRelation,data:lastData,word:lastWord,kanji:lastKanji,social:lastSocial,science:lastScience}=m);
+ return m;
+}
+function familyCapture(){
+ if(familyBusy||$('person').value!==familyActive)return;
+ const q=familyProfile();const cfg=stateConfig();
+ q.config=familyClone(cfg);rememberSubject();q.domains=familyClone(familyMemories());familySave();
+}
+function familyGetMix(p=familyActive){return familyOwn(p)?.mix?familyClone(familyOwn(p).mix):null;}
+function familySetMix(p,plan){if(!familyValid(p)||!plan||!Array.isArray(plan.rows)||plan.rows.length>12)return;familyProfile(p).mix=familyClone({...plan,cfg:{...plan.cfg,personId:p}});familySave();}
+function familyName(p){return data.people.find(x=>x.id===p)?.name||(p?'登録解除した利用者':'名前なし');}
+function familyOwnerSet(s,p){
+ if(s?.config)return (s.config.personId||'')===p;
+ if(s?.parts?.length)return s.parts.some(x=>(x.config?.personId||'')===p);
+ return (s?.personId||'')===p;
+}
+function familyTint(node,p){
+ const q=familyProfile(p),c=FAMILY191_COLORS.find(x=>x[0]===q.color);
+ node.style.setProperty('--fam-bg',c[2]);node.style.setProperty('--fam-ink',c[3]);node.style.setProperty('--fam-accent',c[4]);
+}
+const familyOrigApply=applyConfig,familyOrigPeople=renderPeople,familyOrigDirty=markDirty;
+function familySwitch(want,options={}){
+ const p=familyId(want);
+ if(p===familyActive&&!options.force){familyRender();return;}
+ familyCapture();familyBusy=true;familyActive=p;
+ const q=familyProfile(p),m=familyRestoreMemories(q),cfg=q.config&&unitById[q.config.unitId]?q.config:{...m.math,stages:[2,3],count:1,dateMode:'blank',date:today(),printName:true};
+ try{familyOrigApply({...cfg,personId:p});}finally{familyBusy=false;}
+ familyRender();familyCapture();
+ // Leave the previous worksheet intact and require explicit generation before it can be replaced.
+ familyOrigDirty();setStatus((p?familyName(p)+'さん':'名前なし')+'の設定に切り替えました。「プリントを作成」で反映します。');
+ if(options.show!==false)document.querySelector('[data-view-choice="create"]')?.click();
+}
+applyConfig=function(c){
+ if(!c||!unitById[c.unitId])return;
+ const p=familyId(c.personId);if(!familyBusy&&p!==familyActive){familyCapture();familyActive=p;familyRestoreMemories(familyProfile(p));}
+ const prev=familyBusy;familyBusy=true;try{familyOrigApply({...c,personId:p});}finally{familyBusy=prev;}
+ if(!familyBusy){familyRender();familyCapture();}
+};
+renderPeople=function(preferred){familyOrigPeople(preferred);if(!familyBusy)familyRender();};
+markDirty=function(){familyOrigDirty();familyCapture();};
+const familyPanel=el('section','family-panel');familyPanel.id='familyPanel';familyPanel.setAttribute('aria-label','利用者と日付');
+const familyPeople=el('div','family-people');familyPeople.id='familyPeople';familyPeople.setAttribute('role','group');familyPeople.setAttribute('aria-label','利用者を切り替える');
+const peopleRow=$('person').closest('.control-row'),dateRow=$('dateMode').closest('.control-row'),personSelect=$('person'),manage=$('peopleBtn'),printName=$('printName').closest('label');
+personSelect.hidden=true;manage.textContent='＋ 名前を管理';manage.classList.add('family-manage');
+const familyWho=el('div','family-who'),familyLabel=el('span','family-label','だれのプリント？');familyWho.append(familyLabel,familyPeople,manage,personSelect);
+const familyDates=el('div','family-dates'),familyBlank=el('button','family-chip family-blank','名前なし');familyBlank.type='button';familyBlank.dataset.familyPerson='';familyBlank.onclick=()=>familySwitch('');familyDates.append(dateRow,printName,familyBlank);
+familyPanel.append(familyWho,familyDates);
+document.querySelector('header').insertBefore(familyPanel,$('compareMenu'));
+peopleRow.remove();$('compareDetail').remove();
+const familyHistoryFilter=el('select','family-filter');familyHistoryFilter.id='familyHistoryFilter';familyHistoryFilter.setAttribute('aria-label','作成履歴の利用者');
+const historyFilterRow=el('label','family-filter-row');historyFilterRow.append(el('span','','利用者'),familyHistoryFilter);$('historyList').before(historyFilterRow);
+function familyFilterOptions(s,selected,allLabel='全員の履歴'){
+ fillOpts(s,[['__all__',allLabel],...data.people.map(p=>[p.id,p.name]),['','名前なし'],...Array.from(new Set([...data.history.map(x=>x.config?.personId),...c19Data.favorites.map(x=>(x.plan?.cfg||x.cfg)?.personId)].filter(p=>p&&!familyValid(p)))).map(p=>[p,'登録解除した利用者'])],selected);
+}
+function familyRender(){
+ if(!familyPeople)return;
+ const currentFocus=document.activeElement?.dataset?.familyPerson;
+ familyPeople.replaceChildren();
+ familyPeople.dataset.many=String(data.people.length>3);familyBlank.hidden=!data.people.length;familyBlank.setAttribute('aria-pressed',String(!familyActive));familyTint(familyBlank,'');
+ for(const p of (data.people.length?data.people:[{id:'',name:'名前なし'}])){
+  const q=familyProfile(p.id),b=el('button','family-chip');b.type='button';b.dataset.familyPerson=p.id;b.setAttribute('aria-pressed',String(p.id===familyActive));b.setAttribute('aria-label',p.name+(q.grade?' 小学'+q.grade+'年':''));
+  familyTint(b,p.id);b.append(el('span','family-chip-name',p.name));if(q.grade&&p.id)b.append(el('small','','小'+q.grade));b.onclick=()=>familySwitch(p.id);familyPeople.append(b);
+ }
+ familyTint(familyPanel,familyActive);familyTint(document.body,familyActive);familyPanel.dataset.selected=familyActive?'yes':'no';
+ if(currentFocus!==undefined){[...familyPeople.children,familyBlank].find(x=>x.dataset.familyPerson===currentFocus&&!x.hidden)?.focus({preventScroll:true});}
+ const a=[...familyPeople.children].find(x=>x.dataset.familyPerson===familyActive);
+ if(a&&familyPeople.clientWidth){if(a.offsetLeft<familyPeople.scrollLeft)familyPeople.scrollLeft=a.offsetLeft;else if(a.offsetLeft+a.offsetWidth>familyPeople.scrollLeft+familyPeople.clientWidth)familyPeople.scrollLeft=a.offsetLeft+a.offsetWidth-familyPeople.clientWidth;}
+}
+// Manage names, grade and color in a single place. Names are never included in the public source.
+function familyGradeSelect(g,label){const s=el('select');s.setAttribute('aria-label',label);fillOpts(s,[[0,'学年未設定'],...[1,2,3,4,5,6].map(n=>[n,'小学'+n+'年'])],g);return s;}
+function familyColorSelect(c,label){const s=el('select');s.setAttribute('aria-label',label);fillOpts(s,FAMILY191_COLORS.map(x=>[x[0],x[1]]),c);return s;}
+const addRow=$('newName').parentElement;addRow.classList.add('family-add-row');
+const newGrade=familyGradeSelect(0,'新しい利用者の学年');newGrade.id='familyNewGrade';
+const newColor=familyColorSelect(FAMILY191_COLORS[data.people.length%6][0],'新しい利用者の色');newColor.id='familyNewColor';
+addRow.insertBefore(newGrade,$('addPerson'));addRow.insertBefore(newColor,$('addPerson'));
+$('newName').placeholder='名前を入力';
+renderPeopleDialog=function(){
+ const list=$('peopleList');list.replaceChildren();$('nameNotice').textContent='';
+ if(!data.people.length)list.append(el('p','dialog-note','名前と学年を登録すると、プリント設定を切り替えられます。'));
+ for(const p of data.people){
+  const q=familyProfile(p.id),row=el('div','family-edit-row'),inputs=el('div','family-edit-fields');
+  familyTint(row,p.id);const input=el('input');input.type='text';input.maxLength=12;input.value=p.name;input.setAttribute('aria-label',p.name+'の名前を変更');
+  const g=familyGradeSelect(q.grade,p.name+'の学年'),c=familyColorSelect(q.color,p.name+'の色');
+  inputs.append(input,g,c);const actions=el('div','family-edit-actions'),save=el('button','','変更を保存'),del=el('button','danger','削除');
+  save.onclick=()=>{const n=input.value.trim();if(!n||data.people.some(x=>x.id!==p.id&&x.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}
+   p.name=n;const oldGrade=q.grade;q.grade=+g.value;q.color=c.value;
+   if(q.grade!==oldGrade){const defaults=familyGradeMemories(q.grade);q.domains={...q.domains,kanji:defaults.kanji,word:defaults.word,social:defaults.social,science:defaults.science};if(p.id===familyActive)familyRestoreMemories(q);}
+   persist();familySave();familyOrigPeople(familyActive);familyRender();renderPeopleDialog();if(p.id===familyActive)familyOrigDirty();$('nameNotice').textContent='変更を保存しました。';};
+  del.onclick=()=>{if(!confirm(p.name+'を利用者一覧から削除しますか？ 作成履歴と学習記録は残ります。'))return;
+   familyCapture();data.people=data.people.filter(x=>x.id!==p.id);persist();
+   if(familyActive===p.id)familySwitch('',{force:true,show:false});else{familyOrigPeople(familyActive);familyRender();}familySave();renderPeopleDialog();};
+  actions.append(save,del);row.append(inputs,actions);list.append(row);
+ }
+};
+$('addPerson').onclick=()=>{
+ const n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}
+ familyCapture();const p={id:id(),name:n};data.people.push(p);const q=familyProfile(p.id);q.grade=+newGrade.value;q.color=newColor.value;persist();familySwitch(p.id,{show:false});
+ $('newName').value='';newGrade.value='0';newColor.value=FAMILY191_COLORS[data.people.length%6][0];renderPeopleDialog();$('nameNotice').textContent='登録しました。';
+};
+$('newName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('addPerson').click();}});
+const familyOldHistory=renderHistory;
+renderHistory=function(){
+ const selected=familyHistoryFilter.value;familyFilterOptions(familyHistoryFilter,selected);
+ const list=$('historyList');list.replaceChildren();
+ // Keep the original 20 ordinary snapshots; include the already retained bundle history without altering either store.
+ const all=[...data.history,...setData.history].sort((a,b)=>String(b.created).localeCompare(String(a.created)));
+ const f=familyHistoryFilter.value,visible=all.filter(s=>f==='__all__'||familyOwnerSet(s,f));
+ if(!visible.length)list.append(el('p','dialog-note','この利用者の作成履歴はまだありません。'));
+ for(const s of visible){const row=el('div','history-row'),copy=el('div','history-copy'),open=el('button','','開く');
+  const label=isBundle(s)?s.customTray19?'印刷トレイ（複数利用者）':familyName(s.personId||''):familyName(s.config?.personId||'');
+  copy.append(el('strong','',s.title),el('small','',label+' · '+s.pages.length+'枚 · '+new Date(s.created).toLocaleString('ja-JP')));
+  open.onclick=()=>{if(isBundle(s)){current=s;pageIndex=0;mode='problem';dirty=false;renderPreview();}else{clearActiveBundle();current=s;applyConfig(s.config);pageIndex=0;mode='problem';dirty=false;renderPreview();}$('historyDialog').close();document.querySelector('[data-view-choice="preview"]')?.click();setStatus('作成履歴から復元しました。');};row.append(copy,open);list.append(row);
+ }
+};
+familyHistoryFilter.onchange=renderHistory;
+$('historyBtn').onclick=()=>{familyFilterOptions(familyHistoryFilter,familyActive);renderHistory();$('historyDialog').showModal();};
+document.querySelector('#historyDialog .dialog-note').textContent='最近の通常プリント20セットと学習セットの履歴を表示します。元の問題を再印刷できます。';
+$('recordBtn').onclick=()=>{$('recPerson').value=familyActive;recOpen('calendar');};
+const oldOpenSetDialog=openSetDialog;
+openSetDialog=function(){if(setDraft&&setDraft.personId!==familyActive){if(setDirty&&!confirm('編集中の学習セットを閉じ、選択中の利用者のセットを開きますか？'))return;setDraft=null;setDirty=false;setRowIndex=0;}oldOpenSetDialog();};
+// Existing profiles migrate lazily without changing their IDs. Use prior history per owner as an initial configuration.
+const startConfig=stateConfig();
+for(const p of [...data.people,{id:''}]){
+ const had=familyOwn(p.id),q=familyProfile(p.id);
+ if(!had?.config){const saved=data.history.find(s=>s.config?.personId===p.id&&!s.custom19)?.config|| (startConfig.personId===p.id?startConfig:null);if(saved&&unitById[saved.unitId])q.config=familyClone(saved);}
+}
+familyActive=familyValid(startConfig.personId)?startConfig.personId:'';
+const remembered=typeof familyData.active==='string'&&familyValid(familyData.active)?familyData.active:familyActive;
+const initial=familyProfile(remembered);
+familyBusy=true;familyActive=remembered;const initialMem=familyRestoreMemories(initial);
+if(initial.config&&unitById[initial.config.unitId])familyOrigApply({...initial.config,personId:remembered});
+else familyOrigApply({...initialMem.math,stages:[2,3],count:1,dateMode:'blank',date:today(),printName:true,personId:remembered});
+familyBusy=false;familyRender();familyCapture();
+if(current?.config&&((current.config.personId||'')!==familyActive||JSON.stringify(current.config)!==JSON.stringify(stateConfig())))familyOrigDirty();
+
 </script></body></html>
