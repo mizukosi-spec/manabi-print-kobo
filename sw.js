@@ -1,7 +1,7 @@
 'use strict';
 // Cache names are scoped to this app only, preserving other GitHub Pages apps.
 const CACHE_PREFIX='manabi-print-kobo-shell-';
-const CACHE=CACHE_PREFIX+'1.18';
+const CACHE=CACHE_PREFIX+'1.19';
 const ROOT=new URL(self.registration.scope);
 const INDEX=new URL('index.html',ROOT).href;
 const MASTER_ASSETS=['kanji-master/master.css','kanji-master/master.js',...Array.from({length:6},(_,i)=>['','b-','c-'].flatMap(v=>['a3','a4','write','key'].flatMap(k=>['pdf','webp'].map(e=>'kanji-master/g'+(i+1)+'/'+v+k+'.'+e)))).flat()];
