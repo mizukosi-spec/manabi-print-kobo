@@ -1096,8 +1096,78 @@ body[data-print-ui] #masterShortcut{width:100%;margin-top:8px}
  body[data-print-ui] .app>.preview{padding:8px 12px}
 }
 }
+</style><style id="ui119-style">/* Ver.1.19 additions are confined to screen controls and mixed worksheet metadata. */
+@media screen{
+ body[data-print-ui] .c19-quick{min-height:38px;white-space:nowrap;padding:6px 9px;background:#eef0fc;color:#3e54a6;border:1px solid #ccd3ef;border-radius:10px;font-size:12px;font-weight:700}
+ body[data-print-ui] .preview-head .toolbar{display:flex;align-items:stretch;gap:7px}
+ body[data-print-ui] .preview-head .toolbar #c19QuickTray{width:auto;min-width:0;flex:0 0 auto;font-size:12px;min-height:44px}
+ body[data-print-ui] .preview-head .toolbar #printBtn{flex:1;min-width:0;width:auto}
+ body[data-print-ui] .heading-row h2{min-width:0;flex:1}
+ body[data-print-ui] #c19QuickFav{margin-top:2px;width:100%}
+ body[data-print-ui] .header-actions{max-height:calc(100dvh - 75px);overflow:auto}
+ .c19-dialog{width:min(760px,calc(100% - 24px));max-width:none;height:min(800px,calc(100% - 20px));max-height:calc(100dvh - 20px);border:1px solid #d6daeb;border-radius:18px;margin:auto;padding:0;background:#f7f8ff;color:#24314b;box-shadow:0 14px 48px #23345438;overflow:hidden}
+ .c19-dialog::backdrop{background:#1f294b65}
+ .c19-shell{display:flex;flex-direction:column;height:100%;min-height:0;gap:0}
+ .c19-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 10px;background:white;flex:none}
+ .c19-head h2{font-size:21px;margin:0;line-height:1.2}.c19-head .sub{font-size:12px;margin-top:4px;color:#66728a}
+ .c19-dialog button{min-height:44px;border-radius:10px;padding:7px 10px;line-height:1.2;border:1px solid #cdd3e7;color:#3c4b70;background:white;font-weight:700;font-size:13px;cursor:pointer}
+ .c19-dialog button:disabled{opacity:.4;cursor:default}.c19-dialog button[aria-pressed=true],.c19-dialog .c19-primary{background:#536bce;color:white;border-color:#536bce}
+ .c19-dialog button:focus-visible,.c19-dialog input:focus-visible,.c19-dialog select:focus-visible{outline:3px solid #91a3fa;outline-offset:1px}
+ .c19-tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 12px 10px;background:white;border-bottom:1px solid #dde1ed}
+ .c19-tabs button{padding:6px 3px;font-size:13px;white-space:nowrap}
+ .c19-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px;scrollbar-width:thin}
+ .c19-body section{display:grid;gap:10px}.c19-dialog [hidden]{display:none!important}
+ .c19-card{min-width:0;background:white;border:1px solid #dfe3ed;border-radius:13px;padding:10px 12px;display:grid;gap:8px;margin:0}
+ .c19-card legend{font-size:14px;font-weight:700;padding:0 5px;color:#4c608f}
+ .c19-card>label,.c19-field>span{font-size:13px;font-weight:700}
+ .c19-dialog select,.c19-dialog input:not([type=checkbox]){width:100%;min-width:0;min-height:40px;border:1px solid #cdd3e7;border-radius:9px;background:white;color:#23314b;padding:6px 9px;font-size:16px;box-sizing:border-box;font-family:inherit}
+ .c19-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .c19-row-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .c19-row-heading strong{font-size:15px;min-width:0}.c19-note{font-size:12px;color:#5a657d;line-height:1.5;margin:0;overflow-wrap:anywhere}
+ #c19Rows{display:grid;gap:8px}.c19-unit{background:#f5f6fb;border:1px solid #e0e4f1;border-radius:10px;padding:8px;min-width:0}
+ .c19-unit-top{display:grid;grid-template-columns:minmax(0,1fr) 64px auto 36px;gap:4px;align-items:center}
+ .c19-unit-top select{font-size:14px}.c19-unit-top input{padding:4px;text-align:center;appearance:textfield}
+ .c19-unit-top input::-webkit-inner-spin-button{appearance:none}
+ .c19-unit-top button{min-width:0;padding:4px;min-height:40px;color:#934657}.c19-qmark{font-size:12px}
+ .c19-detail{margin-top:7px}.c19-detail summary{font-weight:700;color:#4d62aa;font-size:13px;cursor:pointer;padding:6px 2px;min-height:30px}
+ .c19-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:white;padding:8px;border-radius:9px}
+ .c19-field{min-width:0;display:grid;gap:4px}.c19-wide,.c19-levels,.c19-fields>p{grid-column:1/-1}
+ .c19-levels{display:grid;gap:6px}.c19-levels strong{font-size:13px}.c19-triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .c19-settings{grid-template-columns:minmax(76px,auto) minmax(0,1fr);align-items:center}.c19-check{grid-column:1/-1;display:flex;gap:10px;align-items:center;min-height:38px}.c19-check input{width:19px;height:19px;accent-color:#536bce}
+ .c19-footer{flex:none;padding:8px 12px 12px;background:white;border-top:1px solid #dfe3ed;display:grid;gap:6px}.c19-footer strong{font-size:14px;color:#34498f;text-align:center}
+ .c19-notice{flex:none;color:#943c30;background:#fff4ec;padding:6px 12px;font-size:12px;line-height:1.4;max-height:72px;overflow:auto;overflow-wrap:anywhere}.c19-notice:empty{display:none}
+ .c19-list-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e1e5ef;padding:8px 0;min-width:0}.c19-copy{flex:1;min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}.c19-copy strong{font-size:14px}.c19-copy small{color:#65738d;font-size:12px}.c19-list-actions{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}.c19-list-actions button{min-height:40px;padding:5px 8px;font-size:12px}
+ @media(max-width:450px){
+  .c19-dialog{width:calc(100% - 12px);height:calc(100% - 12px);max-height:calc(100dvh - 12px);border-radius:14px}.c19-head{padding:10px}.c19-head h2{font-size:18px}.c19-tabs{padding-inline:7px}.c19-tabs button{font-size:12px}.c19-body{padding:8px}.c19-card{padding:8px}.c19-unit{padding:6px}.c19-unit-top{grid-template-columns:minmax(0,1fr) 51px auto 32px}.c19-list-row{align-items:flex-start;flex-direction:column}.c19-list-actions{width:100%}.c19-fields{gap:6px}.c19-pair button{font-size:12px;padding:6px 4px}
+ }
+ @media(max-height:475px){.c19-head{padding-block:5px}.c19-head .sub{display:none}.c19-tabs{padding-bottom:5px}.c19-footer{padding-block:5px}.c19-dialog{height:calc(100% - 10px)}}
+}
+@media print{.c19-dialog,.c19-quick{display:none!important}}
+@media screen and (min-width:700px){
+ .c19-dialog{width:min(890px,calc(100% - 24px))}
+ #c19Mix{grid-template-columns:minmax(0, .78fr) minmax(0,1.22fr);grid-template-rows:auto 1fr;align-items:start}
+ #c19Mix>fieldset{grid-column:1;grid-row:1}
+ #c19Mix>.c19-card:nth-child(2){grid-column:2;grid-row:1 / span 2}
+ #c19Mix>.c19-settings{grid-column:1;grid-row:2;align-self:start}
+ #c19Mix>fieldset .c19-pair{grid-template-columns:1fr}
+}
+@media screen and (min-width:700px){
+ .c19-unit{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;padding:6px}
+ .c19-detail{margin:0}.c19-detail summary{min-height:38px;display:flex;align-items:center;padding:4px 6px;font-size:12px;background:#e6eaf8;border-radius:7px}
+ .c19-detail summary::before{content:"▸ ";margin-right:3px}.c19-detail[open] summary::before{content:"▾ "}
+ .c19-detail[open]{grid-column:1/-1}.c19-detail[open] .c19-fields{margin-top:6px}
+ .c19-unit:has(.c19-detail[open]) .c19-unit-top{grid-column:1/-1}
+ #c19Mix>fieldset .c19-note{font-size:11px}#c19Mix>fieldset .c19-pair button{min-height:40px}
+}
+@media screen and (min-width:700px) and (max-height:650px){
+ .c19-head{padding-block:7px}.c19-tabs{padding-bottom:5px}.c19-body{padding-block:6px}
+ .c19-card{padding:7px 9px;gap:5px}.c19-unit-top select,.c19-unit-top input,.c19-unit-top button{min-height:38px}
+ .c19-unit{padding:5px}.c19-dialog #c19Rows{gap:5px}
+ #c19Mix>fieldset .c19-pair{grid-template-columns:repeat(2,minmax(0,1fr))}#c19Mix>fieldset .c19-pair button{font-size:12px}
+ .c19-settings select{min-height:36px}.c19-settings .c19-check{min-height:32px}
+}
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.18</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.19</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -3697,9 +3767,8 @@ function setStatus(s){$('status').textContent=s+(storageWarning?' 端末保存�
 function markDirty(){dirty=true;setStatus('設定を変更しました。「プリントを作成」で反映します。');}
 function sheetTitle(unit,stages){return unit.title+(unit.stages?'（'+stages.slice().sort((a,b)=>a-b).join('・')+'の段）':'');}
 function bank174Recent(c){
- const writing=kanji179Writing(c.unitId);
- const prev=data.history.find(s=>s.config?.unitId===c.unitId&&s.config?.personId===c.personId&&(writing||JSON.stringify(s.config.stages||[])===JSON.stringify(c.stages||[])));
- return new Set((prev?.pages||[]).flat().map(q=>writing?kanji179Key(q):q.id));
+ const writing=kanji179Writing(c.unitId),u=unitById[c.unitId];
+ return new Set([...c19Recent(c.personId||'',u)].filter(k=>k.startsWith(writing?'k:':'q:')).map(k=>k.slice(2)));
 }
 function createSet(save=true){try{const c=stateConfig(),unit=unitById[c.unitId];if(c.dateMode==='fixed'&&!c.date)throw Error('日付を指定してください。');let name=c.printName?(data.people.find(p=>p.id===c.personId)?.name||''):'';let date=c.dateMode==='today'?today():c.dateMode==='fixed'?c.date:'';current={id:id(),schema:1,created:new Date().toISOString(),config:c,title:sheetTitle(unit,c.stages),name,date,remainder:!!unit.remainder,questionsPerPage:c.questionsPerPage,pages:makePages(unit,c.stages,c.count,c.questionsPerPage,bank174Recent(c))};clearActiveBundle();mode='problem';pageIndex=0;dirty=false;if(save){data.history.unshift(current);data.history=data.history.slice(0,20);data.settings=c;persist();}renderPreview();const total=current.pages.reduce((sum,page)=>sum+page.length,0),writing=kanji179Writing(c.unitId),unique=new Set(current.pages.flat().map(q=>writing?kanji179Key(q):q.id)).size;setStatus(`${current.pages.length}枚・${total}問を作成しました。`+(writing?(unique===total?' 解答語の重複なし。':` 解答語${unique}種類（不足分はくり返し）。`):unique<total?' 同じ問題もくり返します。':''));}catch(e){setStatus(e.message);}}
 // Layout layer: screen and print use the same A4 document factory.
@@ -3734,8 +3803,8 @@ async function loadPrintFonts(){
  updateFontUI();if(fontsReady)scalePreview();
 }
 function layoutFor(set,n){
- const wide=!!unitById[set.config?.unitId]?.wide;
- const long=!!unitById[set.config?.unitId]?.long;const cols=long&&n===20?1:long&&n===100?2:n<=10?1:n<=50?2:wide?3:4;
+ const wide=set.custom19?!!set.custom19.hasWide:!!unitById[set.config?.unitId]?.wide;
+ const long=!set.custom19&&!!unitById[set.config?.unitId]?.long;const cols=long&&n===20?1:long&&n===100?2:n<=10?1:n<=50?2:wide?3:4;
  return {wide,cols,rows:Math.ceil(n/cols)};
 }
 function makeHoleExpression(q,answer){
@@ -4872,7 +4941,7 @@ function makeSheetBase(set,index,answer=false){
  if(unitById[set.config?.unitId]?.domain==='social')return makeSocialSheet(set,index,answer);
  if(unitById[set.config?.unitId]?.readingType)return makeReadingSheet(set,index,answer);
  if(unitById[set.config?.unitId]?.jpKind)return makeJapaneseSheet(set,index,answer);
- if(isKanjiSet(set))return makeKanjiSheet(set,index,answer);
+ if(isKanjiSet(set)){const sheet=makeKanjiSheet(set,index,answer);if(set.custom19?.grades?.length){const sub=sheet.querySelector('.k-subtitle');const grades=set.custom19.grades,gradeParts=grades.length<=2?grades.flatMap((g,i)=>[...(i?[document.createTextNode('・')]:[]),el('span','k-tcy',String(g))]):[document.createTextNode('複数')];sheet.querySelector('.kanji-title').replaceChildren(document.createTextNode(set.title),sub);sub.replaceChildren(document.createTextNode('　小学'),...gradeParts,document.createTextNode('年　'),el('span','k-tcy',String(set.pages[index].length)),document.createTextNode('問'+(answer?'　解答':'')));}return sheet;}
  const page=set.pages[index],n=page.length,layout=layoutFor(set,n);
  const sheet=el('article','sheet');sheet.dataset.questions=String(n);sheet.dataset.wide=String(layout.wide);if(unitById[set.config?.unitId]?.domain==='geometry')sheet.dataset.geometry='true';if(unitById[set.config?.unitId]?.domain==='angle')sheet.dataset.angle='true';if(unitById[set.config?.unitId]?.domain==='relation')sheet.dataset.relation='true';if(unitById[set.config?.unitId]?.domain==='data')sheet.dataset.data='true';if(unitById[set.config?.unitId]?.domain==='word'){sheet.dataset.word='true';sheet.dataset.grade=String(unitById[set.config.unitId].grade);}if(unitById[set.config?.unitId]?.domain==='decimal')sheet.dataset.decimal='true';if(unitById[set.config?.unitId]?.domain==='fraction')sheet.dataset.fraction='true';if(unitById[set.config?.unitId]?.domain==='measure'){sheet.dataset.measure='true';if(unitById[set.config?.unitId]?.long)sheet.dataset.long='true';}
  sheet.style.setProperty('--sheet-cols',String(layout.cols));sheet.style.setProperty('--sheet-rows',String(layout.rows));
@@ -4883,7 +4952,7 @@ function makeSheetBase(set,index,answer=false){
  name.append(el('span','','名前：'),el('span','name-val',set.name||'　'));meta.append(name);
  const d=set.date?set.date.split('-'):null;
  meta.append(printMixed(el('span'),d?`${+d[1]}月 ${+d[2]}日`:'　　月　　日'),el('span','','時間：　　分　　秒'));
- head.append(meta);const instruction=unitById[set.config?.unitId]?.instruction;if(instruction)head.append(el('div','fraction-instruction',instruction));sheet.append(head);
+ head.append(meta);const instruction=set.custom19?(set.custom19.hasFraction?'分数の答えは約分し、必要なら帯分数にしましょう。':''):unitById[set.config?.unitId]?.instruction;if(instruction)head.append(el('div','fraction-instruction',instruction));sheet.append(head);
  if(sheet.dataset.word==='true'){
    const g=el('div','wp-grid');g.style.setProperty('--wp-rows',n);page.forEach((q,i)=>g.append(wordItem(q,i,answer)));sheet.append(g);return sheet;
  }
@@ -4911,8 +4980,8 @@ function makeSheetBase(set,index,answer=false){
    else if(q.type==='blank'||q.type==='decimal-blank'){row.append(makeHoleExpression(q,answer));}
    else{
      row.append(el('span','expr',q.type==='chain'?chainFormula(q):`${q.a} ${symbol[q.op]} ${q.b} =`));
-     if(answer)row.append(printMixed(el('span','answer-value'),String(q.value)+(set.remainder?' あまり '+q.remainder:'')));
-     else if(set.remainder){const rem=el('span','remainder');rem.append(el('span','reply'),el('span','rem-label','あまり'),el('span','reply'));row.append(rem);}
+     if(answer)row.append(printMixed(el('span','answer-value'),String(q.value)+((set.custom19?q.customRemainder19:set.remainder)?' あまり '+q.remainder:'')));
+     else if(set.custom19?q.customRemainder19:set.remainder){const rem=el('span','remainder');rem.append(el('span','reply'),el('span','rem-label','あまり'),el('span','reply'));row.append(rem);}
      else row.append(el('span','reply'));
    }
    grid.append(row);
@@ -4981,7 +5050,7 @@ function generateBundle(draft,start){const schedule=setSchedule(draft,start);if(
  // Generate one bank for matching conditions across dates. Recycle only when the original bank requires it.
  const key=j=>[j.unitId,j.questionsPerPage,j.stages.join(',')].join('|');
  for(const j of schedule.jobs){const k=key(j);if(!groups.has(k))groups.set(k,{job:j,count:0,pages:[],offset:0});groups.get(k).count+=j.count;}
- for(const g of groups.values()){const u=unitById[g.job.unitId];let remaining=g.count;while(remaining){const n=u.readingType?Math.min(remaining,u.maxSheets||10):remaining;const pg=makePages(u,g.job.stages,n,g.job.questionsPerPage);if(pg.length!==n||pg.some(p=>p.length!==g.job.questionsPerPage))throw Error('単元の問題数を確認してください：'+u.title);g.pages.push(...pg);remaining-=n;}}
+ for(const g of groups.values()){const u=unitById[g.job.unitId];let remaining=g.count;while(remaining){const n=u.readingType?Math.min(remaining,u.maxSheets||10):remaining;const recent=bank174Recent({unitId:u.id,personId:draft.personId,stages:g.job.stages});for(const q of g.pages.flat())recent.add(kanji179Writing(u.id)?kanji179Key(q):q.id);const pg=makePages(u,g.job.stages,n,g.job.questionsPerPage,recent);if(pg.length!==n||pg.some(p=>p.length!==g.job.questionsPerPage))throw Error('単元の問題数を確認してください：'+u.title);g.pages.push(...pg);remaining-=n;}}
  const parts=schedule.jobs.map(j=>{const g=groups.get(key(j)),pg=g.pages.slice(g.offset,g.offset+j.count);g.offset+=j.count;return bundlePart(j,pg,name,draft.personId,draft.printName,draft.printDate);});
  const pages=parts.flatMap((p,i)=>p.pages.map((q,j)=>({part:i,index:j,length:q.length})));
  return {kind:'bundle',schema:1,id:id(),title:draft.title,name,personId:draft.personId,created:new Date().toISOString(),start,days:draft.days,parts,pages,questions:schedule.questions};
@@ -5021,7 +5090,7 @@ function recTotals(records){return records.reduce((a,r)=>{a.correct+=r.score;a.t
 function recPersonName(pid){return data.people.find(p=>p.id===pid)?.name||recRecords.find(r=>r.personId===pid)?.personName||(pid?'登録解除した利用者':'名前なし');}
 function recPersonOptions(want){const old=[...new Set(recRecords.map(x=>x.personId).filter(x=>x&&!data.people.some(p=>p.id===x)))];fillOpts($('recPerson'),[['','名前なし'],...data.people.map(p=>[p.id,p.name]),...old.map(pid=>[pid,recPersonName(pid)+'（登録解除）'])],want);}
 const recMine=()=>recRecords.filter(r=>r.personId===$('recPerson').value).sort((a,b)=>b.date.localeCompare(a.date)||b.updated.localeCompare(a.updated));
-function recPageInfo(root,i){if(!root||!root.id||root.reviewFocus)return null;const ref=isBundle(root)?root.pages[i]:null,part=ref?root.parts[ref.part]:root,pi=ref?ref.index:i,questions=part?.pages?.[pi];if(!Array.isArray(questions)||!questions.length||!unitById[part.config?.unitId])return null;return {sourceId:root.id,pageIndex:i,sourceLabel:root.title,title:part.title,personId:part.config.personId||'',unitId:part.config.unitId,total:questions.length,snapshot:{...cloneSet(part),id:root.id,pages:[cloneSet(questions)],config:{...cloneSet(part.config),count:1,questionsPerPage:questions.length},questionsPerPage:questions.length}};}
+function recPageInfo(root,i){if(!root||!root.id||root.reviewFocus)return null;const ref=isBundle(root)?root.pages[i]:null,part=ref?root.parts[ref.part]:root,pi=ref?ref.index:i,questions=part?.pages?.[pi];if(!Array.isArray(questions)||!questions.length||!unitById[part.config?.unitId])return null;return {sourceId:root.id,pageIndex:i,sourceLabel:root.title,title:part.title,personId:part.config.personId||'',unitId:part.custom19?C19_RECORD_IDS[part.custom19.kind]:part.config.unitId,total:questions.length,snapshot:{...cloneSet(part),id:root.id,pages:[cloneSet(questions)],config:{...cloneSet(part.config),count:1,questionsPerPage:questions.length},questionsPerPage:questions.length}};}
 function recSourceInfo(source,index){if(source?.saved)return source.saved;return recPageInfo(source?.root,index);}
 function recBuildSources(want,page){const roots=[current,...data.history,...setData.history].filter(x=>x?.id&&!x.reviewFocus&&x.pages?.length),seen=new Set();recSources=[];for(const root of roots){if(seen.has(root.id))continue;seen.add(root.id);recSources.push({id:root.id,root});}if(recEditSource)recSources.unshift({id:'saved:'+recEditSource.key,saved:recEditSource});fillOpts($('recSource'),recSources.map(s=>[s.id,s.saved?'記録済み：'+s.saved.title:(s.root===current?'表示中：':'')+s.root.title+'（'+s.root.pages.length+'枚）']),want);recFillPages(page);}
 function recFillPages(want){const s=recSources.find(r=>r.id===$('recSource').value);const entries=s?.saved?[[String(s.saved.pageIndex),(s.saved.pageIndex+1)+'枚目']]:s?.root.pages.map((_,i)=>{const part=isBundle(s.root)?s.root.parts[s.root.pages[i].part]:null;return [String(i),(i+1)+'枚目'+(part?' · '+part.title:'')];})||[];fillOpts($('recPage'),entries,String(want??0));recDraft=recSourceInfo(s,+$('recPage').value);$('recSourceTitle').textContent=recDraft?recDraft.title+' · '+recDraft.total+'問':'プリントを作成してから採点できます。';recResetGrade();}
@@ -5046,7 +5115,7 @@ async function recRemoveRecord(r){if(recBusy||!confirm('この日の採点記録
 function recDateBack(days){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-days);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function recRenderGrowth(){const records=recMine(),all=recTotals(records),days=new Set(records.map(r=>r.date)).size,stats=$('recGrowthStats');stats.replaceChildren(...[['取り組んだ日数',days+'日'],['累計問題数',all.total+'問'],['累計正答率',all.total?recRate(all.correct,all.total)+'%':'—']].map(([k,v])=>{const d=el('div');d.append(el('span','',k),el('strong','',v));return d;}));const metric=$('recMetric').value,series=Array.from({length:14},(_,i)=>{const date=recDateBack(13-i),r=records.filter(x=>x.date===date),a=recTotals(r);return {date,value:metric==='rate'?(a.total?recRate(a.correct,a.total):null):metric==='questions'?(a.total||null):a.timed?Math.round(a.time/6)/10:null};});const max=metric==='rate'?100:Math.max(1,...series.map(s=>s.value||0));const chart=$('recChart');chart.replaceChildren();for(const s of series){const col=el('div','rec-chart-col');col.setAttribute('aria-label',s.date+' '+(s.value===null?'記録なし':s.value));col.append(el('span','',s.value===null?'—':String(s.value)));const bar=el('i');bar.style.height=s.value===null?'0':Math.max(1,s.value/max*100)+'%';if(s.value===null)bar.style.visibility='hidden';col.append(bar,el('small','',s.date.slice(5).replace('-','/')));chart.append(col);}$('recChartNote').textContent=metric==='rate'?'日ごとの正答数 ÷ 問題数（問題数で重み付け）。— は記録なし。':metric==='time'?'時間を入力したプリントの合計（分）。— は時間未記録。':'日ごとに採点した問題の合計。— は記録なし。';}
 function recUnitStats(){const selected=$('recUnitSubject').value,map=new Map();for(const r of recMine()){const u=unitById[r.unitId];if(!u||selected!=='all'&&domainOf(u)!==selected)continue;if(!map.has(r.unitId))map.set(r.unitId,{unitId:r.unitId,latest:r,records:[]});map.get(r.unitId).records.push(r);}return [...map.values()].map(x=>({...x,...recTotals(x.records)})).sort((a,b)=>$('recUnitSort').value==='recent'?b.latest.date.localeCompare(a.latest.date)||b.latest.updated.localeCompare(a.latest.updated):a.correct/a.total-b.correct/b.total||b.total-a.total);}
-function recPracticeUnit(x){const r=x.latest,u=unitById[r.unitId];if(!u)return;const cfg={...r.snapshot.config,personId:$('recPerson').value,questionsPerPage:r.total,count:1,dateMode:'blank',date:today()};$('recordDialog').close();applyConfig(cfg);createSet();setStatus('単元別の復習プリントを新しく作成しました。');}
+function recPracticeUnit(x){const r=x.latest,u=unitById[r.unitId];if(!u)return;if(r.snapshot.custom19){try{const plan=cloneSet(r.snapshot.custom19);plan.count=1;plan.cfg={...plan.cfg,personId:$('recPerson').value,dateMode:'blank',date:today()};c19Publish(c19Generate(plan));$('recordDialog').close();document.querySelector('[data-view-choice="preview"]')?.click();}catch(e){recNotice(e.message);}return;}const cfg={...r.snapshot.config,personId:$('recPerson').value,questionsPerPage:r.total,count:1,dateMode:'blank',date:today()};$('recordDialog').close();applyConfig(cfg);createSet();setStatus('単元別の復習プリントを新しく作成しました。');}
 function recRenderUnits(){const all=recUnitStats();recUnitPage=recRenderList(all,recUnitPage,'recUnitList','recUnitRange','recUnitPrev','recUnitNext',x=>recListRow(unitById[x.unitId].title,SET_DOMAINS[domainOf(unitById[x.unitId])]+' · '+x.records.length+'枚 · '+x.correct+'/'+x.total+'問 · 正答率 '+recRate(x.correct,x.total)+'%',[recButton('新しい復習問題',()=>recPracticeUnit(x),'primary')]),'採点記録がたまると単元別の正答率を表示します。');}
 function recReviewSet(r){const copy=cloneSet(r.snapshot);copy.id=r.sourceId;copy.date='';copy.name=copy.config.printName===false?'':recPersonName(r.personId)==='名前なし'?'':recPersonName(r.personId);copy.reviewFocus={misses:r.misses.slice(),sourcePage:r.pageIndex,key:r.key};return copy;}
 function recOpenReview(r){if(!r.misses?.length||!r.snapshot?.pages?.[0])return;current=recReviewSet(r);mode='problem';pageIndex=0;dirty=false;$('recordDialog').close();renderPreview();setStatus('復習プリント：元の番号で間違えた'+r.misses.length+'問を表示しています。解答一覧も印刷できます。');}
@@ -5075,22 +5144,22 @@ function sizePhonePages(){
 function renderPhonePrint(){
  if(!phonePrintOpen||!current)return;
  clearSafePrint();$('phonePdfStatus').textContent='';
- const selected=$('phonePrintMode').value,landscape=$('phoneOrientation').value==='landscape';
- const indexes=phonePageMeta.filter(p=>p.landscape===landscape).map(p=>p.index);
+ const selected=$('phonePrintMode').value,mixed=$('phoneOrientation').value==='mixed',landscape=$('phoneOrientation').value==='landscape';
+ const indexes=phonePageMeta.filter(p=>mixed||p.landscape===landscape).map(p=>p.index);
  const area=$('printArea'),frag=document.createDocumentFragment();
  const answers=selected==='both'?[false,true]:[selected==='answer'];
  for(const answer of answers)for(const index of indexes){
   const sheet=makeSheet(current,index,answer),host=el('div','phone-print-page');
-  host.dataset.landscape=String(landscape);host.append(sheet);frag.append(host);
+  host.dataset.landscape=String(sheet.classList.contains('kanji-sheet'));host.append(sheet);frag.append(host);
  }
  area.replaceChildren(frag);
  const total=indexes.length*answers.length,other=phonePageMeta.length-indexes.length;
- $('phonePrintSummary').textContent='A4'+(landscape?'横':'縦')+' · '+total+'枚（印刷時は余白を確保）'+(other?'（別の向きの'+other*answers.length+'枚は用紙を切り替えて印刷）':'');
- $('phonePaperRule').textContent='@page { size: A4 '+(landscape?'landscape':'portrait')+'; margin: 7mm; }';
- const fixed=appleTouchPrint()&&canFixedPdf();
+ $('phonePrintSummary').textContent='A4'+(mixed?'縦・横混在':landscape?'横':'縦')+' · '+total+'枚（印刷時は余白を確保）'+(other?'（別の向きの'+other*answers.length+'枚は用紙を切り替えて印刷）':'');
+ $('phonePaperRule').textContent=mixed?'':'@page { size: A4 '+(landscape?'landscape':'portrait')+'; margin: 7mm; }';
+ const fixed=(mixed||appleTouchPrint())&&canFixedPdf();
  if(fixed)$('phonePrintSummary').textContent+='　白紙防止のため、PDFを作成してから印刷してください。';
  $('phonePrintNow').textContent=fixed?'A4 PDFを作成（白紙対策）':'印刷・PDF保存';
- $('phoneBrowserPrint').classList.toggle('hidden',!fixed);
+ $('phoneBrowserPrint').classList.toggle('hidden',!fixed||mixed);
  $('phonePrintNow').disabled=!fontsReady||!total;
  sizePhonePages();
 }
@@ -5102,7 +5171,9 @@ function openPhonePrint(){
  const preferred=phonePageMeta[Math.min(actualPage(pageIndex),phonePageMeta.length-1)]?.landscape||false;
  const select=$('phoneOrientation');select.replaceChildren();
  for(const value of [false,true])if(phonePageMeta.some(p=>p.landscape===value))select.add(new Option(value?'A4 横':'A4 縦',value?'landscape':'portrait'));
- select.value=preferred?'landscape':'portrait';
+ const mixedAllowed=!!current.customTray19&&phonePageMeta.some(p=>p.landscape)&&phonePageMeta.some(p=>!p.landscape)&&phonePageMeta.every(p=>fixedSheetType(makeSheet(current,p.index,false))!==null);
+ if(mixedAllowed)select.add(new Option('A4 縦・横まとめてPDF','mixed'));
+ select.value=mixedAllowed?'mixed':preferred?'landscape':'portrait';
  $('phonePrintMode').value=mode==='both'?'both':mode==='answer'?'answer':'problem';
  phonePrintOpen=true;document.documentElement.classList.add('phone-print-view');document.body.classList.add('phone-print-view');
  renderPhonePrint();window.scrollTo(0,0);$('phonePrintBack').focus({preventScroll:true});
@@ -5115,7 +5186,7 @@ function closePhonePrint(){
 }
 $('phonePrintBack').onclick=closePhonePrint;
 $('phonePrintMode').onchange=$('phoneOrientation').onchange=renderPhonePrint;
-$('phonePrintNow').onclick=()=>{if(!fontsReady||!phonePrintOpen)return;if(appleTouchPrint()&&canFixedPdf())createFixedPrintPdf();else window.print();};
+$('phonePrintNow').onclick=()=>{if(!fontsReady||!phonePrintOpen)return;if((appleTouchPrint()||$('phoneOrientation').value==='mixed')&&canFixedPdf())createFixedPrintPdf();else window.print();};
 $('phoneBrowserPrint').onclick=()=>{if(fontsReady&&phonePrintOpen)window.print();};
 window.addEventListener('resize',sizePhonePages);
 if(window.visualViewport)visualViewport.addEventListener('resize',sizePhonePages);
@@ -5297,8 +5368,8 @@ function createFixedPrintPdf(){
    const link=$('phonePdfOpen');link.href=safePrintUrl;link.classList.remove('hidden');
    const download=$('phonePdfDownload');download.href=safePrintUrl;download.download=safePrintFile.name;download.classList.remove('hidden');
    if(navigator.canShare?.({files:[safePrintFile]}))$('phonePdfShare').classList.remove('hidden');
-   $('phonePdfStatus').textContent='A4 '+(images[0].landscape?'横':'縦')+'・'+images.length+'ページのPDFを作成しました。「PDFを開く」または「PDFを共有・印刷」を選んでください。';
-  }catch(e){console.error(e);$('phonePdfStatus').textContent='PDFを作成できませんでした。下の「ブラウザ印刷」をお試しください。';}
+   $('phonePdfStatus').textContent='A4 '+(images.some(x=>x.landscape)&&images.some(x=>!x.landscape)?'縦・横混在':images[0].landscape?'横':'縦')+'・'+images.length+'ページのPDFを作成しました。「PDFを開く」または「PDFを共有・印刷」を選んでください。';
+  }catch(e){console.error(e);$('phonePdfStatus').textContent=$('phoneOrientation').value==='mixed'?'PDFを作成できませんでした。用紙方向を切り替えて印刷してください。':'PDFを作成できませんでした。下の「ブラウザ印刷」をお試しください。';}
   finally{if(job===safePrintSeq)button.disabled=false;}
  },0);
 }
@@ -5307,6 +5378,181 @@ $('phonePdfShare').onclick=async()=>{if(!safePrintFile)return;try{await navigato
 // Fixed-format master unit is independent of the random-question and record stores.
 function openKanjiMaster(){if(window.kanjiMaster){window.kanjiMaster.open(unitById[unitId].grade);}else setStatus('漢字マスターの教材を読み込めません。再読み込みしてください。');}
 $('masterShortcut').onclick=openKanjiMaster;
+// Ver.1.19: mixed worksheets, explicit constraints, local print tray and favorites.
+// The original catalog and question IDs remain unchanged.
+const CUSTOM19_STORE='manabi-print-kobo-custom-v1', C19_LIMIT=60;
+const C19_LEVELS=['basic','standard','advanced'];
+const C19_LEVEL_NAMES=['基礎','標準','応用'];
+const C19_DOMAINS=['math','decimal','fraction','kanji'];
+const C19_MATH_IDS=new Set(units.filter(u=>['math','decimal','fraction'].includes(domainOf(u))&&['add','sub','mul','div'].includes(u.op)&&!/^dec-div-(rem|round)-/.test(u.id)).map(u=>u.id));
+const C19_KANJI_IDS=new Set(units.filter(u=>kanji179Writing(u.id)).map(u=>u.id));
+const C19_RECORD_IDS={math:'custom19-math',kanji:'custom19-kanji'};
+// Record categories are deliberately not selectable curriculum units.
+unitById[C19_RECORD_IDS.math]={id:C19_RECORD_IDS.math,op:'mix',domain:'math',title:'組み合わせ計算'};
+unitById[C19_RECORD_IDS.kanji]={id:C19_RECORD_IDS.kanji,op:'kanji',domain:'kanji',title:'学年混合の漢字書き取り'};
+function c19Read(){
+ try{const x=JSON.parse(localStorage.getItem(CUSTOM19_STORE)||'null');if(x?.schema===1&&Array.isArray(x.tray)&&Array.isArray(x.favorites))return x;}catch(e){}
+ return {schema:1,tray:[],favorites:[],trayId:null};
+}
+let c19Data=c19Read();
+function c19Write(next){try{localStorage.setItem(CUSTOM19_STORE,JSON.stringify(next));c19Data=next;return true;}catch(e){return false;}}
+function c19AssertSave(next){if(!c19Write(next))throw Error('端末の保存容量が不足しています。既存の記録は変更していません。');}
+function c19PersonConfig(cfg){return {personId:data.people.some(p=>p.id===cfg?.personId)?cfg.personId:'',printName:cfg?.printName!==false,dateMode:['today','fixed','blank'].includes(cfg?.dateMode)?cfg.dateMode:'blank',date:String(cfg?.date||today())};}
+function c19Key(q){return q?.type==='kanji'?'k:'+kanji179Key(q):'q:'+String(q?.id);}
+function c19Walk(root,visit){if(!root)return;if(isBundle(root)){for(const part of root.parts)c19Walk(part,visit);return;}if(Array.isArray(root.pages))visit(root);}
+function c19Recent(personId,unit=null){
+ const recent=new Set(),roots=[...data.history,...setData.history,...c19Data.tray.map(x=>x.root)],seen=new Set();
+ for(const root of roots){if(!root?.id||seen.has(root.id))continue;seen.add(root.id);c19Walk(root,part=>{
+  if((part.config?.personId||'')!==personId)return;
+  for(const q of (part.pages||[]).flat()){
+   if(!q?.id)continue;
+   if(unit&&kanji179Writing(unit.id)&&q.type!=='kanji')continue;
+   if(unit&&!kanji179Writing(unit.id)&&part.config?.unitId!==unit.id&&q.customUnit19!==unit.id)continue;
+   recent.add(c19Key(q));
+  }
+ });}
+ return recent;
+}
+function c19Difficulty(q,u){
+ if(C19_LEVELS.includes(q.difficulty))return q.difficulty;
+ if(C19_LEVELS.includes(u.difficulty))return u.difficulty;
+ if(q.type==='kanji')return null; // only explicitly tagged kanji are used with a requested ratio
+ if(q.type==='fraction'){
+  if(q.kind!=='arithmetic')return null;
+  const a=q.a,b=q.b;if(!a||!b)return null;
+  const d=x=>Array.isArray(x)?x[1]:x.d??x.denominator;
+  const da=d(a),db=d(b);if(!Number.isFinite(da)||!Number.isFinite(db))return null;
+  return q.op==='mul'||q.op==='div'||Math.max(da,db)>12?'advanced':da===db?'basic':'standard';
+ }
+ const a=Number(q.a),b=Number(q.b);if(!Number.isFinite(a)||!Number.isFinite(b))return null;
+ if(domainOf(u)==='decimal'){
+  const places=x=>(String(x).split('.')[1]||'').length;const p=Math.max(places(q.a),places(q.b));return q.op==='div'||p>=3||Math.max(a,b)>=100?'advanced':p<=1&&Math.max(a,b)<10&&(q.op==='add'||q.op==='sub')?'basic':'standard';
+ }
+ if(Math.max(a,b)>=100||q.op==='div'&&b>=10||q.op==='mul'&&a>=10&&b>=10)return 'advanced';
+ if(Math.max(a,b)<10&&(!(q.op==='add')||!anyCarry(a,b))&&(!(q.op==='sub')||!anyBorrow(a,b))||q.op==='div'&&b<10&&a%b===0&&a/b<=9)return 'basic';
+ return 'standard';
+}
+function c19Int(v,min,max,msg){const n=Number(v);if(!Number.isInteger(n)||n<min||n>max)throw Error(msg);return n;}
+function c19Bound(v){if(v===''||v==null)return null;return c19Int(v,0,9999,'数値の範囲は0〜9999で指定してください。');}
+function c19Normalize(plan){
+ const kind=plan?.kind==='kanji'?'kanji':'math',allowed=kind==='kanji'?C19_KANJI_IDS:C19_MATH_IDS;
+ const rows=plan?.rows;if(!Array.isArray(rows)||!rows.length||rows.length>12)throw Error('単元を1〜12項目追加してください。');
+ const rules=rows.map(r=>{
+  const u=unitById[r.unitId];if(!u||!allowed.has(r.unitId))throw Error('組み合わせる単元を選び直してください。');
+  const n=c19Int(r.n,1,kind==='kanji'?20:100,'各単元の問題数を確認してください。');
+  const stages=u.stages==='one'?[c19Int(r.stage||2,1,9,'九九の段を確認してください。')]:u.stages==='multi'?Array.from({length:9},(_,i)=>i+1):[];
+  const isInteger=domainOf(u)==='math',min=isInteger?c19Bound(r.min):null,max=isInteger?c19Bound(r.max):null;
+  if(min!==null&&max!==null&&min>max)throw Error('数値の最小値と最大値を確認してください。');
+  const digitsA=isInteger?c19Int(r.digitsA||0,0,4,'桁数を確認してください。'):0,digitsB=isInteger?c19Int(r.digitsB||0,0,4,'桁数を確認してください。'):0;
+  const carryMode=isInteger&&['add','sub'].includes(u.op)&&['yes','no'].includes(r.carry)?r.carry:'any';
+  const target=kind==='kanji'?String(r.target||'').trim().normalize('NFKC').slice(0,40):'';
+  const targets=target.split(/[\s、,・]+/u).filter(Boolean);
+  if(targets.some(t=>!/[\p{Script=Han}]/u.test(t)))throw Error('漢字・熟語を入力してください。');
+  const ratio=Array.isArray(r.ratio)&&r.ratio.length===3?r.ratio.map(x=>c19Int(x,0,100,'難易度の割合を確認してください。')):[0,0,0];
+  if(![0,100].includes(ratio.reduce((a,b)=>a+b,0)))throw Error('難易度の割合は合計100％（指定なしはすべて0）にしてください。');
+  return {unitId:u.id,n,stages,stage:stages[0]||2,min,max,digitsA,digitsB,carry:carryMode,target,targets,ratio};
+ });
+ const total=rules.reduce((n,r)=>n+r.n,0);
+ const valid=kind==='kanji'?[5,10,20]:[5,10,20,50,100];
+ if(!valid.includes(total))throw Error('合計問題数は'+valid.join('・')+'問から選んでください（現在'+total+'問）。');
+ const count=c19Int(plan.count,1,10,'枚数は1〜10枚です。');
+ const cfg=c19PersonConfig(plan.cfg);
+ if(cfg.dateMode==='fixed'&&!/^\d{4}-\d{2}-\d{2}$/.test(cfg.date))throw Error('日付を指定してください。');
+ const title=String(plan.title||'').trim().slice(0,24)||(kind==='kanji'?'漢字の書き取り（組み合わせ）':'組み合わせ計算');
+ return {kind,rows:rules,total,count,cfg,title};
+}
+function c19Filter(q,r,u){
+ if(r.targets.length&&!r.targets.some(t=>String(q.answer).normalize('NFKC').includes(t)))return false;
+ if(domainOf(u)!=='math')return true;
+ const a=Number(q.a),b=Number(q.b);if(!Number.isInteger(a)||!Number.isInteger(b))return false;
+ if(r.min!==null&&(a<r.min||b<r.min)||r.max!==null&&(a>r.max||b>r.max))return false;
+ if(r.digitsA&&String(a).length!==r.digitsA||r.digitsB&&String(b).length!==r.digitsB)return false;
+ if(r.carry!=='any'){const has=u.op==='add'?anyCarry(a,b):anyBorrow(a,b);if(has!==(r.carry==='yes'))return false;}
+ return true;
+}
+function c19Quotas(n,ratio){
+ if(!ratio.some(Boolean))return [{level:null,n}];
+ const raw=ratio.map(v=>n*v/100),q=raw.map(Math.floor);
+ const ix=[0,1,2].sort((a,b)=>(raw[b]-q[b])-(raw[a]-q[a])||a-b);
+ let remain=n-q.reduce((a,b)=>a+b,0);for(let i=0;i<remain;i++)q[ix[i]]++;
+ return q.map((amount,i)=>({level:C19_LEVELS[i],n:amount})).filter(x=>x.n);
+}
+function c19Pool(r){
+ const u=unitById[r.unitId],domain=domainOf(u),found=new Map();
+ // Bounded resampling for random multi-digit units; never broaden the selected curriculum.
+ const tries=domain==='math'&&(r.min!==null||r.max!==null||r.digitsA||r.digitsB||r.carry!=='any')&&u.wide?6:1;
+ for(let i=0;i<tries;i++){
+  for(const q of u.get(r.stages).flat()){
+   if(domain==='fraction'&&(q.kind!=='arithmetic'||q.hole))continue;
+   if(!c19Filter(q,r,u))continue;
+   const key=c19Key(q);if(!found.has(key))found.set(key,{...q,customUnit19:u.id,customRemainder19:!!u.remainder,difficulty19:c19Difficulty(q,u)});
+  }
+ }
+ if(!found.size)throw Error((u.label||u.title)+'：出題条件に合う問題がありません。条件を広げてください。');
+ return [...found.values()];
+}
+function c19Generate(draft){
+ const plan=c19Normalize(draft),pools=plan.rows.map(c19Pool),history=c19Recent(plan.cfg.personId),usage=new Map();
+ const jobs=plan.rows.flatMap((r,i)=>c19Quotas(r.n,r.ratio).map(q=>({i,n:q.n,pool:q.level?pools[i].filter(x=>x.difficulty19===q.level):pools[i],level:q.level})));
+ for(const j of jobs)if(!j.pool.length)throw Error((unitById[plan.rows[j.i].unitId].label||unitById[plan.rows[j.i].unitId].title)+'：指定の難易度の問題がありません。割合を変更してください。');
+ // Most restricted quotas first; prefer unique on the current sheet, then
+ // least-used across the batch, then never seen in the available local history.
+ const ordered=jobs.slice().sort((a,b)=>a.pool.length/a.n-b.pool.length/b.n);
+ const pages=[];
+ for(let i=0;i<plan.count;i++){
+  const page=[],onPage=new Set();
+  for(const j of ordered){
+   const pool=shuffle(j.pool);for(let n=0;n<j.n;n++){
+    let best=null,bestScore=Infinity;
+    for(const q of pool){const k=c19Key(q),score=(onPage.has(k)?1e9:0)+(usage.get(k)||0)*1e6+(history.has(k)?1:0);if(score<bestScore){best=q;bestScore=score;}}
+    const k=c19Key(best);
+    if(plan.kind==='kanji'&&onPage.has(k))throw Error('同じ解答語を除くと、1枚の問題数が足りません。指定漢字・割合・問題数を調整してください。');
+    onPage.add(k);usage.set(k,(usage.get(k)||0)+1);page.push(best);
+   }
+  }
+  pages.push(shuffle(page));
+ }
+ const chosen=plan.rows.map(r=>unitById[r.unitId]),hasFraction=chosen.some(u=>domainOf(u)==='fraction'),hasWide=hasFraction||chosen.some(u=>u.wide),rep=plan.kind==='kanji'?chosen[0]:chosen.find(u=>domainOf(u)==='fraction')||chosen.find(u=>u.wide)||chosen[0];
+ const grades=[...new Set(chosen.map(u=>u.grade).filter(Boolean))].sort((a,b)=>a-b);
+ const custom19={...plan,hasFraction,hasWide,grades};
+ const cfg={...plan.cfg,unitId:rep.id,op:rep.op,stages:plan.rows.find(r=>r.unitId===rep.id).stages,count:plan.count,questionsPerPage:plan.total};
+ const date=cfg.dateMode==='today'?today():cfg.dateMode==='fixed'?cfg.date:'';
+ const name=cfg.printName?(data.people.find(p=>p.id===cfg.personId)?.name||''):'';
+ return {id:id(),schema:1,created:new Date().toISOString(),config:cfg,custom19,title:plan.title,name,date,remainder:false,questionsPerPage:plan.total,pages};
+}
+function c19Describe(set){
+ const qs=set.pages.flat(),unique=new Set(qs.map(c19Key)).size;
+ return set.pages.length+'枚・'+qs.length+'問を作成しました。'+(unique===qs.length?' 重複なし。':' '+unique+'種類（条件内の不足分は繰り返し）。');
+}
+function c19Publish(set){clearActiveBundle();current=set;mode='problem';pageIndex=0;dirty=false;data.history.unshift(set);data.history=data.history.slice(0,20);persist();renderPreview();setStatus(c19Describe(set));return set;}
+function c19TrayCount(tray=c19Data.tray){return tray.reduce((n,x)=>n+(x.root?.pages?.length||0),0);}
+function c19AddTray(root){
+ c19Data=c19Read();
+ if(!root?.id||!root.pages?.length||root.reviewFocus||root.customTray19)throw Error('通常の問題プリントを作成してから追加してください（トレイ自体は追加できません）。');
+ if(c19Data.tray.some(x=>x.root.id===root.id))throw Error('このプリントはすでにトレイにあります。');
+ if(c19Data.tray.length>=24||c19TrayCount()+root.pages.length>C19_LIMIT)throw Error('印刷トレイは最大24項目・問題60枚です。');
+ const next=cloneSet(c19Data);next.tray.push({id:id(),root:cloneSet(root)});next.trayId=id();c19AssertSave(next);
+}
+function c19TrayBundle(){
+ if(!c19Data.tray.length)throw Error('印刷トレイにプリントを追加してください。');
+ const parts=[],pages=[];
+ for(const {root} of c19Data.tray){
+  const refs=isBundle(root)?root.pages.map(r=>({part:root.parts[r.part],index:r.index})):root.pages.map((_,index)=>({part:root,index}));
+  for(const r of refs){
+   const p=r.part,questions=p.pages[r.index];
+   const part={...cloneSet(p),scheduledDate:p.scheduledDate||p.date||today(),config:{...p.config,count:1,questionsPerPage:questions.length},pages:[cloneSet(questions)]};
+   pages.push({part:parts.length,index:0,length:questions.length});parts.push(part);
+  }
+ }
+ return {kind:'bundle',schema:1,customTray19:true,id:c19Data.trayId||id(),title:'印刷トレイ',name:'',personId:'',created:new Date().toISOString(),start:today(),days:1,parts,pages,questions:pages.reduce((n,p)=>n+p.length,0)};
+}
+function c19OpenTrayBundle(){
+ c19Data=c19Read();setData=readSetData();
+ const bundle=c19TrayBundle(),next=cloneSet(setData);next.history=[bundle,...next.history.filter(x=>x.id!==bundle.id)].slice(0,10);next.active=bundle.id;
+ if(!writeSetData(next))throw Error('印刷トレイを履歴に保存できませんでした。端末容量を確認してください。');
+ current=bundle;mode='problem';pageIndex=0;dirty=false;renderPreview();setStatus('印刷トレイ：'+bundle.pages.length+'枚をまとめました。');
+}
+
 // UI bindings.
 bundleBindings();
 recBindings();
@@ -5317,7 +5563,7 @@ $('subjects').addEventListener('click',e=>{
  rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:want==='geometry'?lastGeometry:want==='angle'?lastAngle:want==='relation'?lastRelation:want==='data'?lastData:want==='word'?lastWord:want==='social'?lastSocial:want==='science'?lastScience:lastMath);
  renderSettings();markDirty();
 });
-$('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();if(domain==='kanji'&&b.dataset.jpOp){const g=Number(b.dataset.op.slice(-1));const kind=unitById[unitId].jpKind;unitId=(kind&&unitById['jp-'+g+'-'+kind])?'jp-'+g+'-'+kind:'kanji-g'+g;op='kanji';renderSettings();markDirty();return;}op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b&&!b.disabled){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{if($('unit').value==='__kanji_master__'){$('unit').value=unitId;openKanjiMaster();return;}unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('answerMode').onclick=()=>{mode='answer';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<previewCount()){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;if(phonePrintDevice()){openPhonePrint();return;}preparePrint();window.print();};window.addEventListener('beforeprint',()=>{if(!phonePrintOpen)preparePrint();});window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);const activeBundle=setData.history.find(b=>b.id===setData.active&&isBundle(b));if(activeBundle){current=activeBundle;renderPreview();setStatus('前回の学習セットを表示しています。');}else if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
+$('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();if(domain==='kanji'&&b.dataset.jpOp){const g=Number(b.dataset.op.slice(-1));const kind=unitById[unitId].jpKind;unitId=(kind&&unitById['jp-'+g+'-'+kind])?'jp-'+g+'-'+kind:'kanji-g'+g;op='kanji';renderSettings();markDirty();return;}op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b&&!b.disabled){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{if($('unit').value==='__kanji_master__'){$('unit').value=unitId;openKanjiMaster();return;}unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('answerMode').onclick=()=>{mode='answer';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<previewCount()){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;if(phonePrintDevice()||current.customTray19&&current.pages.some((_,i)=>makeSheet(current,i,false).classList.contains('kanji-sheet'))&&current.pages.some((_,i)=>!makeSheet(current,i,false).classList.contains('kanji-sheet'))&&current.pages.every((_,i)=>fixedSheetType(makeSheet(current,i,false))!==null)){openPhonePrint();return;}preparePrint();window.print();};window.addEventListener('beforeprint',()=>{if(!phonePrintOpen)preparePrint();});window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);const activeBundle=setData.history.find(b=>b.id===setData.active&&isBundle(b));if(activeBundle){current=activeBundle;renderPreview();setStatus('前回の学習セットを表示しています。');}else if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
 loadPrintFonts();
 // Installable app shell; native Chrome install prompt when offered.
 let deferredInstall=null;
@@ -5409,5 +5655,139 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  document.fonts?.ready.then(()=>requestAnimationFrame(fit));
  new ResizeObserver(()=>requestAnimationFrame(fit)).observe($q('.stage'));
  sync();setStep(1);requestAnimationFrame(fit);
+})();
+</script><script id="ui119-script">/* Ver.1.19 UI: a separate workspace keeps the two-step B home compact. */
+(()=>{
+const by=$, dialog=el('dialog','c19-dialog');dialog.id='custom19Dialog';dialog.setAttribute('aria-labelledby','c19Heading');
+dialog.innerHTML=`<div class="c19-shell">
+ <div class="c19-head"><div><h2 id="c19Heading">オーダーメイドプリント</h2><div id="c19Sub" class="sub">単元を組み合わせて1枚のプリントに</div></div><button type="button" id="c19Close" aria-label="閉じる">✕</button></div>
+ <nav class="c19-tabs" aria-label="オーダーメイド機能"><button data-c19-tab="mix">組み合わせ</button><button data-c19-tab="tray">印刷トレイ <span id="c19TabCount"></span></button><button data-c19-tab="fav">お気に入り</button></nav>
+ <div class="c19-body" id="c19Body">
+  <section id="c19Mix">
+   <fieldset class="c19-card"><legend>プリント形式</legend><div class="c19-pair"><button type="button" data-c19-kind="math">＋− 計算（整数・小数・分数）</button><button type="button" data-c19-kind="kanji">あ 漢字書き取り（学年混合）</button></div><p class="c19-note">用紙形式や解答指示が異なる単元は印刷トレイをご利用ください。</p><label for="c19Title">プリント名</label><input id="c19Title" maxlength="24" placeholder="組み合わせ計算"></fieldset>
+   <div class="c19-card"><div class="c19-row-heading"><strong>1枚の出題内容</strong><button id="c19Preset" type="button">四則25問ずつ</button></div><div id="c19Rows"></div><button id="c19Add" type="button">＋ 単元を追加</button></div>
+   <div class="c19-card c19-settings"><label for="c19Count">作成枚数</label><select id="c19Count"></select><label for="c19Person">利用者</label><select id="c19Person"></select><label for="c19DateMode">日付</label><select id="c19DateMode"><option value="blank">空欄（手書き）</option><option value="today">今日の日付</option><option value="fixed">日付を指定</option></select><label id="c19DateLabel" for="c19Date">指定日</label><input id="c19Date" type="date"><label class="c19-check"><input id="c19PrintName" type="checkbox" checked> 名前を印刷する</label></div>
+  </section>
+  <section id="c19Tray" hidden><div class="c19-card"><div class="c19-row-heading"><strong id="c19TrayTotal"></strong><button id="c19TrayAdd">表示中のプリントを追加</button></div><p class="c19-note">追加時の問題・解答をそのまま保持します。印刷方向の異なる教材は端末に応じて分けて印刷できます。</p><div id="c19TrayRows"></div></div></section>
+  <section id="c19Fav" hidden><div class="c19-card"><div class="c19-row-heading"><strong>保存した設定</strong><button id="c19FavCurrent">現在の通常設定を保存</button></div><p class="c19-note">保存した設定から、次回も新しい問題を作れます。</p><div id="c19FavRows"></div></div></section>
+ </div>
+ <div id="c19Notice" class="c19-notice" role="status" aria-live="polite"></div>
+ <div class="c19-footer" id="c19MixFooter"><strong id="c19Total"></strong><div class="c19-pair"><button id="c19Save" type="button">☆ 設定を保存</button><button id="c19Generate" class="c19-primary" type="button">プリントを作成</button></div></div>
+ <div class="c19-footer" id="c19TrayFooter" hidden><button id="c19TrayPreview" class="c19-primary">まとめてプレビュー</button></div>
+</div>`;
+document.body.append(dialog);
+let tab='mix',kind='math',rows=[],draftInitialized=false;
+const clone=cloneSet, node=(t,c,s)=>el(t,c,s), msg=s=>{by('c19Notice').textContent=s||'';};
+const btn=(label,fn,cls='')=>{const b=node('button',cls,label);b.type='button';b.onclick=fn;return b;};
+const select=(items,value)=>{const s=node('select');fillOpts(s,items,value);return s;};
+function newRow(uid,n){return {unitId:uid,n,stage:2,min:'',max:'',digitsA:0,digitsB:0,carry:'any',target:'',ratio:[0,0,0]};}
+function defaultRows(k){return k==='kanji'?[newRow('kanji-g3',10),newRow('kanji-g4',10)]:[newRow('add-1-mix',25),newRow('sub-11',25),newRow('mul-all',25),newRow('div-no',25)];}
+function initDefaults(k){
+ kind=k;rows=defaultRows(k);by('c19Title').value=k==='kanji'?'漢字の書き取り（組み合わせ）':'組み合わせ計算';by('c19Count').value='1';
+}
+function personInputs(cfg){
+ fillOpts(by('c19Person'),[['','選ばない（名前を空欄に）'],...data.people.map(p=>[p.id,p.name])],cfg.personId);
+ by('c19PrintName').checked=cfg.printName!==false;by('c19DateMode').value=cfg.dateMode||'blank';by('c19Date').value=cfg.date||today();dateVis();
+}
+function dateVis(){const vis=by('c19DateMode').value==='fixed';by('c19DateLabel').hidden=!vis;by('c19Date').hidden=!vis;}
+function draft(){return {kind,rows:clone(rows),count:+by('c19Count').value,title:by('c19Title').value,cfg:{personId:by('c19Person').value,printName:by('c19PrintName').checked,dateMode:by('c19DateMode').value,date:by('c19Date').value}};}
+function loadDraft(v){kind=v.kind;rows=clone(v.rows);by('c19Title').value=v.title;by('c19Count').value=String(v.count);personInputs(v.cfg);renderRows();}
+function addLabel(parent,label,control){const w=node('label','c19-field');w.append(node('span','',label),control);parent.append(w);return control;}
+function numberInput(value,min,max,label,fn){const x=node('input');x.type='number';x.inputMode='numeric';x.min=String(min);x.max=String(max);x.value=String(value??'');x.setAttribute('aria-label',label);x.oninput=()=>fn(x.value);return x;}
+function optionGroups(s,r){
+ const list=units.filter(u=>kind==='kanji'?C19_KANJI_IDS.has(u.id):C19_MATH_IDS.has(u.id));const groups=new Map();
+ for(const u of list){const name=kind==='kanji'?'学年別':SET_DOMAINS[domainOf(u)];if(!groups.has(name)){const g=node('optgroup');g.label=name;groups.set(name,g);s.append(g);}groups.get(name).append(new Option(u.label||u.title,u.id));}
+ s.value=r.unitId;
+}
+function totals(){
+ const n=rows.reduce((a,r)=>a+Number(r.n||0),0),paper=kind==='kanji'?'A4横':'A4縦',valid=(kind==='kanji'?[5,10,20]:[5,10,20,50,100]).includes(n);
+ by('c19Total').textContent=paper+' · '+n+'問 × '+by('c19Count').value+'枚'+(valid?'':'（問題数を調整）');
+ by('c19Generate').disabled=!valid||!rows.length;by('c19Save').disabled=!valid||!rows.length;
+}
+function renderRows(openIndex=-1){
+ document.querySelectorAll('[data-c19-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c19Kind===kind)));
+ by('c19Preset').textContent=kind==='kanji'?'3・4年 各10問':'四則25問ずつ';
+ by('c19Add').disabled=rows.length>=12;const all=by('c19Rows');all.replaceChildren();
+ rows.forEach((r,i)=>{
+  const u=unitById[r.unitId],card=node('div','c19-unit'),top=node('div','c19-unit-top'),unitSelect=node('select');
+  unitSelect.setAttribute('aria-label','単元 '+(i+1));optionGroups(unitSelect,r);
+  unitSelect.onchange=()=>{rows[i]=newRow(unitSelect.value,r.n);renderRows(i);};
+  const no=numberInput(r.n,1,kind==='kanji'?20:100,'問題数 '+(i+1),v=>{r.n=Number(v);totals();});
+  top.append(unitSelect,no,node('span','c19-qmark','問'),btn('✕',()=>{rows.splice(i,1);renderRows();},'c19-remove'));top.lastElementChild.setAttribute('aria-label','単元 '+(i+1)+' を削除');
+  card.append(top);
+  const detail=node('details','c19-detail');detail.open=openIndex===i;detail.append(node('summary','','出題条件・難易度'));
+  const fields=node('div','c19-fields');
+  if(u.stages==='one'){const stage=select(Array.from({length:9},(_,j)=>[j+1,(j+1)+'の段']),r.stage);stage.onchange=()=>r.stage=+stage.value;addLabel(fields,'九九の段',stage);}
+  if(u.stages==='multi')fields.append(node('p','c19-note','複数の段は全9段を対象にします。'));
+  if(domainOf(u)==='math'){
+   addLabel(fields,'左右の数の最小値（空欄＝指定なし）',numberInput(r.min,0,9999,'最小値 '+(i+1),v=>r.min=v));
+   addLabel(fields,'左右の数の最大値（空欄＝指定なし）',numberInput(r.max,0,9999,'最大値 '+(i+1),v=>r.max=v));
+   for(const [k,l] of [['digitsA','左の数の桁数'],['digitsB','右の数の桁数']]){const s=select([[0,'指定なし'],...[1,2,3,4].map(n=>[n,n+'けた'])],r[k]);s.onchange=()=>r[k]=+s.value;addLabel(fields,l,s);}
+   if(['add','sub'].includes(u.op)){const s=select([['any','指定なし'],['yes','あり'],['no','なし']],r.carry);s.onchange=()=>r.carry=s.value;addLabel(fields,u.op==='add'?'繰り上がり':'繰り下がり',s);}
+  }
+  if(kind==='kanji'){const x=node('input');x.type='text';x.value=r.target||'';x.placeholder='例：春 学校（空白で区切る）';x.maxLength=40;x.oninput=()=>r.target=x.value;const f=addLabel(fields,'含めたい漢字・熟語（いずれか）',x);f.parentElement.classList.add('c19-wide');}
+  const levels=node('div','c19-levels');levels.append(node('strong','','難易度の割合（％）'));
+  const trip=node('div','c19-triple');
+  C19_LEVEL_NAMES.forEach((l,j)=>addLabel(trip,l,numberInput(r.ratio?.[j]||0,0,100,l+'の割合 '+(i+1),v=>{r.ratio[j]=Number(v);})));
+  levels.append(trip,node('small','c19-note','合計100％で指定。すべて0なら指定なし。'+(kind==='kanji'?'難易度登録済みの問題が対象。':'数の大きさ・計算の種類で分類。')));fields.append(levels);detail.append(fields);card.append(detail);all.append(card);
+ });
+ totals();
+}
+function itemRow(title,sub,actions){const row=node('div','c19-list-row'),copy=node('div','c19-copy');copy.append(node('strong','',title),node('small','',sub));const a=node('div','c19-list-actions');a.append(...actions);row.append(copy,a);return row;}
+function renderTray(){
+ const a=by('c19TrayRows');a.replaceChildren();by('c19TrayTotal').textContent=c19TrayCount()+'枚 / 最大60枚';
+ by('c19TrayPreview').disabled=!c19Data.tray.length;by('c19TabCount').textContent=c19TrayCount()?String(c19TrayCount()):'';
+ if(!c19Data.tray.length)a.append(node('p','c19-note','印刷トレイは空です。プレビューからプリントを追加できます。'));
+ c19Data.tray.forEach((x,i)=>{
+  const root=x.root;const move=d=>()=>{try{const next=clone(c19Read()),idx=next.tray.findIndex(a=>a.id===x.id),j=idx+d;if(idx<0||j<0||j>=next.tray.length)return;[next.tray[idx],next.tray[j]]=[next.tray[j],next.tray[idx]];next.trayId=id();c19AssertSave(next);refresh();}catch(e){msg(e.message);}};
+  const up=btn('↑',move(-1)),down=btn('↓',move(1));up.disabled=i===0;down.disabled=i===c19Data.tray.length-1;up.setAttribute('aria-label','上へ移動');down.setAttribute('aria-label','下へ移動');
+  a.append(itemRow(root.title,root.pages.length+'枚'+(root.name?' · '+root.name:''),[up,down,btn('削除',()=>{try{const next=clone(c19Read());next.tray=next.tray.filter(a=>a.id!==x.id);next.trayId=id();c19AssertSave(next);refresh();msg('トレイから削除しました。元の作成履歴は残ります。');}catch(e){msg(e.message);}})]));
+ });
+}
+function saveFavorite(f){
+ c19Data=c19Read();const next=clone(c19Data),key=JSON.stringify(f.plan||f.cfg);
+ if(next.favorites.some(x=>x.kind===f.kind&&JSON.stringify(x.plan||x.cfg)===key))throw Error('この設定はすでに保存されています。');
+ if(next.favorites.length>=100)throw Error('お気に入りは100件までです。');
+ next.favorites.unshift({...f,id:id()});c19AssertSave(next);refresh();msg('お気に入りに保存しました。');
+}
+function showPreview(){dialog.close();document.querySelector('[data-view-choice="preview"]')?.click();}
+function renderFav(){
+ const a=by('c19FavRows');a.replaceChildren();if(!c19Data.favorites.length)a.append(node('p','c19-note','お気に入りはまだありません。'));
+ c19Data.favorites.forEach((f,i)=>{
+  const c=f.plan||f.cfg,sub=f.kind==='mix'?c.total+'問 × '+c.count+'枚 · '+c.rows.length+'単元':c.questionsPerPage+'問 × '+c.count+'枚';
+  const actions=[btn('新しく作る',()=>{try{
+   if(f.kind==='mix')c19Publish(c19Generate(f.plan));else{const before=current?.id;applyConfig(f.cfg);createSet();if(current?.id===before)throw Error(by('status').textContent||'作成できませんでした。');}
+   showPreview();
+  }catch(e){msg(e.message);}},'c19-primary')];
+  if(f.kind==='mix')actions.push(btn('編集',()=>{loadDraft(f.plan);showTab('mix');}));else actions.push(btn('設定へ',()=>{applyConfig(f.cfg);markDirty();dialog.close();document.querySelector('[data-view-choice="create"]')?.click();by('bNext').click();}));
+  actions.push(btn('削除',()=>{try{const next=clone(c19Read());next.favorites=next.favorites.filter(a=>a.id!==f.id);c19AssertSave(next);refresh();msg('お気に入りから削除しました。');}catch(e){msg(e.message);}}));
+  a.append(itemRow(f.title,sub,actions));
+ });
+}
+function refresh(){renderTray();renderFav();by('c19MenuTray').textContent='印刷トレイ'+(c19TrayCount()?'（'+c19TrayCount()+'枚）':'');by('c19QuickTray').textContent='＋ トレイ'+(c19TrayCount()?' '+c19TrayCount():'');}
+function showTab(t){tab=t;msg('');for(const [key,id] of [['mix','c19Mix'],['tray','c19Tray'],['fav','c19Fav']])by(id).hidden=key!==t;by('c19MixFooter').hidden=t!=='mix';by('c19TrayFooter').hidden=t!=='tray';document.querySelectorAll('[data-c19-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c19Tab===tab)));by('c19Sub').textContent={mix:'単元を組み合わせて1枚のプリントに',tray:'作ったプリントをまとめて印刷',fav:'いつもの設定ですぐに新しい問題を'}[t];by('c19Body').scrollTop=0;refresh();}
+function open(t){c19Data=c19Read();if(!draftInitialized){initDefaults(currentDomain()==='kanji'?'kanji':'math');personInputs(stateConfig());draftInitialized=true;}else{const cfg=draft().cfg;personInputs(cfg);}renderRows();showTab(t);if(!dialog.open)dialog.showModal();}
+const menu=by('compareMenuPanel');
+const m1=btn('オーダーメイドプリント',()=>open('mix'));m1.id='c19MenuMix';
+const m2=btn('印刷トレイ',()=>open('tray'));m2.id='c19MenuTray';
+const m3=btn('お気に入り設定',()=>open('fav'));m3.id='c19MenuFav';
+menu.prepend(m1,m2,m3);
+const quick=btn('組み合わせ',()=>open('mix'),'c19-quick');quick.id='c19QuickMix';document.querySelector('.heading-row').append(quick);
+const add=btn('＋ トレイ',()=>{try{if(dirty)throw Error('設定変更中です。作成済みのプリントを確認してから追加してください。');c19AddTray(current);open('tray');msg('表示中のプリントを追加しました。');}catch(e){open('tray');msg(e.message);}},'c19-quick');add.id='c19QuickTray';document.querySelector('.preview-head .toolbar').prepend(add);
+const favorite=btn('☆ この設定を保存',()=>{try{const cfg=stateConfig();if(cfg.dateMode==='fixed'&&!cfg.date)throw Error('日付を指定してください。');saveFavorite({kind:'single',cfg,title:sheetTitle(unitById[cfg.unitId],cfg.stages)});setStatus('現在の設定をお気に入りに保存しました。');}catch(e){setStatus(e.message);}},'c19-quick');favorite.id='c19QuickFav';by('compareDetail').after(favorite);
+by('c19Close').onclick=()=>dialog.close();
+document.querySelectorAll('[data-c19-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.c19Tab));
+document.querySelectorAll('[data-c19-kind]').forEach(b=>b.onclick=()=>{if(kind!==b.dataset.c19Kind){const oldCfg=draft().cfg,oldCount=by('c19Count').value;initDefaults(b.dataset.c19Kind);by('c19Count').value=oldCount;personInputs(oldCfg);renderRows();msg('');}});
+by('c19Preset').onclick=()=>{rows=defaultRows(kind);renderRows();msg('');};
+by('c19Add').onclick=()=>{if(rows.length<12){rows.push(newRow(kind==='kanji'?'kanji-g1':'add-1-mix',kind==='kanji'?5:10));renderRows(rows.length-1);}};
+fillOpts(by('c19Count'),Array.from({length:10},(_,i)=>[i+1,(i+1)+'枚']),1);
+by('c19Count').onchange=totals;by('c19DateMode').onchange=dateVis;
+by('c19Generate').onclick=()=>{try{c19Publish(c19Generate(draft()));showPreview();}catch(e){msg(e.message);}};
+by('c19Save').onclick=()=>{try{const plan=c19Normalize(draft());saveFavorite({kind:'mix',plan,title:plan.title});}catch(e){msg(e.message);}};
+by('c19TrayAdd').onclick=()=>{try{if(dirty)throw Error('設定を変更しています。プリントを作成してから追加してください。');c19AddTray(current);refresh();msg('表示中のプリントを追加しました。');}catch(e){msg(e.message);}};
+by('c19TrayPreview').onclick=()=>{try{c19OpenTrayBundle();showPreview();}catch(e){msg(e.message);}};
+by('c19FavCurrent').onclick=()=>{try{const cfg=stateConfig();if(cfg.dateMode==='fixed'&&!cfg.date)throw Error('日付を指定してください。');saveFavorite({kind:'single',cfg,title:sheetTitle(unitById[cfg.unitId],cfg.stages)});}catch(e){msg(e.message);}};
+window.addEventListener('storage',e=>{if(e.key===CUSTOM19_STORE){c19Data=c19Read();refresh();}});
+refresh();
 })();
 </script></body></html>
