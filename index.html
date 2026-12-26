@@ -778,47 +778,36 @@
  .settings select,.settings input[type=date],#setDialog select,#recordDialog select{font-size:16px}
  .preview .toolbar button{min-height:46px}
 }
-@media print {
+/* Print pagination: the outer box must be shorter than the printable area
+   independently of WebKit's zoom handling. The inner full-size sheet is
+   positioned out of flow and scaled; the only page break is between wrappers. */
+#phonePdfOpen,#phonePdfDownload{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:9px;color:var(--green);font-weight:700;text-decoration:none;background:#fff}
+#phonePdfStatus{margin:4px 0;font-size:12px;color:var(--muted);min-height:0}
+#phoneBrowserPrint{font-size:12px;min-height:36px}
+@media print{
  #phonePrintPanel{display:none!important}
- html.phone-print-view,body.phone-print-view{height:auto!important;width:auto!important;overflow:visible!important}
- body.phone-print-view #printArea{display:block!important;padding:0!important;margin:0!important;overflow:visible!important}
- /* AirPrint/WebKit may reserve its own header/footer margins even when @page
-    has zero margins. Do not fill the physical A4 height or combine a full-size
-    box with an unconditional trailing break: that can generate blank sheets.
-    Use a flow-layout zoom (not a transform on an absolute full-size sheet)
-    so pagination sees the actual, reduced content height. */
- body.phone-print-view #printArea .phone-print-page,
- html.apple-print-safe body:not(.phone-print-view) #printArea .set-print-page{
-   position:relative!important;display:block!important;width:auto!important;height:auto!important;
-   overflow:visible!important;margin:0!important;padding:0!important;box-sizing:border-box;
-   box-shadow:none!important;break-inside:avoid;page-break-inside:avoid;
-   break-before:auto;page-break-before:auto;break-after:auto;page-break-after:auto;
+ html.phone-print-view,body.phone-print-view,html.apple-print-safe,html.apple-print-safe body{height:auto!important;width:auto!important;overflow:visible!important;margin:0!important;padding:0!important}
+ body.phone-print-view #printArea,html.apple-print-safe #printArea{display:block!important;padding:0!important;margin:0!important;overflow:visible!important}
+ body.phone-print-view #printArea .phone-print-page,html.apple-print-safe #printArea .set-print-page{
+  display:block!important;position:relative!important;box-sizing:border-box!important;
+  width:168mm!important;height:238mm!important;margin:0 auto!important;padding:0!important;
+  overflow:hidden!important;box-shadow:none!important;page:auto!important;
+  break-before:auto!important;page-break-before:auto!important;
+  break-after:auto!important;page-break-after:auto!important;
+  break-inside:auto!important;page-break-inside:auto!important;
  }
- body.phone-print-view #printArea .phone-print-page{page:auto!important}
- body.phone-print-view #printArea .phone-print-page + .phone-print-page,
- html.apple-print-safe body:not(.phone-print-view) #printArea .set-print-page + .set-print-page{
-   break-before:page;page-break-before:always;
+ body.phone-print-view #printArea .phone-print-page[data-landscape="true"],html.apple-print-safe #printArea .set-print-page[data-landscape="true"]{width:238mm!important;height:168mm!important}
+ body.phone-print-view #printArea .phone-print-page + .phone-print-page,html.apple-print-safe #printArea .set-print-page + .set-print-page{break-before:page!important;page-break-before:always!important}
+ body.phone-print-view #printArea .phone-print-page>.sheet,html.apple-print-safe #printArea .set-print-page>.sheet{
+  position:absolute!important;left:0!important;top:0!important;zoom:1!important;
+  width:210mm!important;height:297mm!important;transform:scale(.8)!important;transform-origin:top left!important;
+  page:auto!important;margin:0!important;box-shadow:none!important;
+  break-before:auto!important;page-break-before:auto!important;break-after:auto!important;page-break-after:auto!important;break-inside:auto!important;page-break-inside:auto!important;
  }
- body.phone-print-view #printArea .phone-print-page>.sheet,
- html.apple-print-safe body:not(.phone-print-view) #printArea .set-print-page>.sheet{
-   position:static!important;top:auto!important;left:auto!important;
-   transform:none!important;zoom:.87!important;page:auto!important;
-   margin:0 auto!important;break-before:auto!important;page-break-before:auto!important;
-   break-after:auto!important;page-break-after:auto!important;break-inside:avoid;page-break-inside:avoid;
- }
- /* Safari's share-menu print can start without entering the app's print view.
-    Apply the same safety margin to those sheets, including iPad desktop UA. */
- html.apple-print-safe body:not(.phone-print-view) #printArea>.sheet{
-   position:static!important;transform:none!important;zoom:.87!important;margin:0 auto!important;
-   break-before:auto;page-break-before:auto;break-after:auto!important;page-break-after:auto!important;
-   break-inside:avoid;page-break-inside:avoid;
- }
- html.apple-print-safe body:not(.phone-print-view) #printArea>.sheet + .sheet{
-   break-before:page;page-break-before:always;
- }
+ body.phone-print-view #printArea .phone-print-page>.kanji-sheet,html.apple-print-safe #printArea .set-print-page>.kanji-sheet{width:297mm!important;height:210mm!important}
 }
 </style><style id="phonePaperRule"></style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.17.6</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.17.6.1</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -840,6 +829,11 @@
     </div>
     <p id="phonePrintSummary" aria-live="polite"></p>
     <button class="primary" id="phonePrintNow">印刷・PDF保存</button>
+    <p id="phonePdfStatus" aria-live="polite"></p>
+    <a id="phonePdfOpen" class="hidden" target="_blank" rel="noopener">PDFを開く</a>
+    <a id="phonePdfDownload" class="hidden" download>PDFを保存</a>
+    <button id="phonePdfShare" class="hidden">PDFを共有・印刷</button>
+    <button id="phoneBrowserPrint" class="hidden">ブラウザ印刷（予備）</button>
     <details id="phonePrintHelp"><summary>印刷画面が開かない場合</summary><p>iPhone／iPad：Safariの共有メニューから「プリント」。Android：Chromeのメニューから「共有」→「印刷」を選びます。アプリ表示で利用できない場合は、SafariまたはChromeで開いてプリントを作成してください。用紙はA4を選びます。</p></details>
   </div>
 </section>
@@ -4158,7 +4152,7 @@ function makeSheetBase(set,index,answer=false){
 }
 function scalePreview(){const node=$('screen').firstElementChild;if(!node)return;const preview=$('screen'),stage=preview.parentElement;const desktop=matchMedia('(min-width:760px) and (min-height:430px)').matches;const landscape=node.classList.contains('kanji-sheet');const pageW=(landscape?297:210)*96/25.4,pageH=(landscape?210:297)*96/25.4;
 if(desktop){preview.style.height='100%';const sc=getComputedStyle(stage),availableH=stage.clientHeight-parseFloat(sc.paddingTop)-parseFloat(sc.paddingBottom);const scale=Math.min(1,preview.clientWidth/pageW,availableH/pageH);node.style.zoom=String(Math.max(.1,scale));}else{const scale=Math.min(1,preview.clientWidth/pageW);node.style.zoom=String(Math.max(.1,scale));preview.style.height=Math.ceil(pageH*scale)+'px';}}
-function preparePrint(){const area=$('printArea');area.replaceChildren();if(!current)return;const frag=document.createDocumentFragment();for(let i=0;i<previewCount();i++){const sheet=makeSheet(current,actualPage(i),previewAnswer(i));if(isBundle(current)||current.reviewFocus){const host=el('div','set-print-page');host.dataset.landscape=String(sheet.classList.contains('kanji-sheet'));host.append(sheet);frag.append(host);}else frag.append(sheet);}area.append(frag);}
+function preparePrint(){const area=$('printArea');area.replaceChildren();if(!current)return;const frag=document.createDocumentFragment();for(let i=0;i<previewCount();i++){const sheet=makeSheet(current,actualPage(i),previewAnswer(i));if(isBundle(current)||current.reviewFocus||appleTouchPrint()){const host=el('div','set-print-page');host.dataset.landscape=String(sheet.classList.contains('kanji-sheet'));host.append(sheet);frag.append(host);}else frag.append(sheet);}area.append(frag);}
 function renderPreview(){if(!current)return; $('gradePageBtn').disabled=!!current.reviewFocus;const total=previewCount();pageIndex=Math.min(pageIndex,total-1);$('screen').replaceChildren(makeSheet(current,actualPage(pageIndex),previewAnswer(pageIndex)));updateFontUI();$('pageNum').textContent=`${pageIndex+1} / ${total}`;$('prev').disabled=pageIndex===0;$('next').disabled=pageIndex===total-1;$('problemMode').setAttribute('aria-pressed',String(mode==='problem'));$('answerMode').setAttribute('aria-pressed',String(mode==='answer'));$('bothMode').classList.toggle('hidden',!isBundle(current));$('bothMode').setAttribute('aria-pressed',String(mode==='both'));scalePreview();if(!isBundle(current))preparePrint();else $('printArea').replaceChildren();}
 function renderPeopleDialog(){const list=$('peopleList');list.replaceChildren();$('nameNotice').textContent='';data.people.forEach(p=>{let row=el('div','name-row');let input=el('input');input.type='text';input.maxLength=12;input.value=p.name;input.setAttribute('aria-label',p.name+'の名前を変更');let save=el('button','','変更'),del=el('button','danger','削除');save.onclick=()=>{const n=input.value.trim();if(!n){$('nameNotice').textContent='名前を入力してください。';return;}if(data.people.some(x=>x.id!==p.id&&x.name===n)){$('nameNotice').textContent='同じ名前が登録されています。';return;}p.name=n;persist();renderPeople();renderPeopleDialog();markDirty();};del.onclick=()=>{if(!confirm(`${p.name}を利用者一覧から削除しますか？ 作成履歴は残ります。`))return;data.people=data.people.filter(x=>x.id!==p.id);persist();renderPeople();renderPeopleDialog();markDirty();};row.append(input,save,del);list.append(row);});}
 function renderHistory(){let list=$('historyList');list.replaceChildren();if(!data.history.length){list.append(el('p','dialog-note','まだ履歴はありません。'));return;}data.history.forEach(set=>{let row=el('div','history-row'),copy=el('div','history-copy');copy.append(el('strong','',set.title),el('small','',`${set.name||'名前なし'} · ${set.pages.length}枚 × ${set.pages[0]?.length||100}問 · ${new Date(set.created).toLocaleString('ja-JP')}`));let open=el('button','','開く');open.onclick=()=>{clearActiveBundle();current=set;applyConfig(set.config);pageIndex=0;mode='problem';dirty=false;renderPreview();$('historyDialog').close();setStatus('作成履歴から復元しました。');};row.append(copy,open);list.append(row);});}
@@ -4311,6 +4305,7 @@ function sizePhonePages(){
 }
 function renderPhonePrint(){
  if(!phonePrintOpen||!current)return;
+ clearSafePrint();$('phonePdfStatus').textContent='';
  const selected=$('phonePrintMode').value,landscape=$('phoneOrientation').value==='landscape';
  const indexes=phonePageMeta.filter(p=>p.landscape===landscape).map(p=>p.index);
  const area=$('printArea'),frag=document.createDocumentFragment();
@@ -4323,6 +4318,9 @@ function renderPhonePrint(){
  const total=indexes.length*answers.length,other=phonePageMeta.length-indexes.length;
  $('phonePrintSummary').textContent='A4'+(landscape?'横':'縦')+' · '+total+'枚（印刷時は余白を確保）'+(other?'（別の向きの'+other*answers.length+'枚は用紙を切り替えて印刷）':'');
  $('phonePaperRule').textContent='@page { size: A4 '+(landscape?'landscape':'portrait')+'; margin: 7mm; }';
+ const fixed=appleTouchPrint()&&canFixedPdf();
+ $('phonePrintNow').textContent=fixed?'A4 PDFを作成（白紙対策）':'印刷・PDF保存';
+ $('phoneBrowserPrint').classList.toggle('hidden',!fixed);
  $('phonePrintNow').disabled=!fontsReady||!total;
  sizePhonePages();
 }
@@ -4341,15 +4339,126 @@ function openPhonePrint(){
 }
 function closePhonePrint(){
  if(!phonePrintOpen)return;
- phonePrintOpen=false;phonePageMeta=[];$('phonePaperRule').textContent='';
+ clearSafePrint();phonePrintOpen=false;phonePageMeta=[];$('phonePaperRule').textContent='';
  document.documentElement.classList.remove('phone-print-view');document.body.classList.remove('phone-print-view');
  $('printArea').replaceChildren();renderPreview();window.scrollTo(0,phonePrintScroll);$('printBtn').focus({preventScroll:true});
 }
 $('phonePrintBack').onclick=closePhonePrint;
 $('phonePrintMode').onchange=$('phoneOrientation').onchange=renderPhonePrint;
-$('phonePrintNow').onclick=()=>{if(!fontsReady||!phonePrintOpen)return;window.print();};
+$('phonePrintNow').onclick=()=>{if(!fontsReady||!phonePrintOpen)return;if(appleTouchPrint()&&canFixedPdf())createFixedPrintPdf();else window.print();};
+$('phoneBrowserPrint').onclick=()=>{if(fontsReady&&phonePrintOpen)window.print();};
 window.addEventListener('resize',sizePhonePages);
 if(window.visualViewport)visualViewport.addEventListener('resize',sizePhonePages);
+
+// Fixed-page PDF for horizontal calculation sheets. Rasterize the actual worksheet
+// layout at 240 dpi with the locally loaded teaching fonts. No network upload.
+let safePrintFile=null,safePrintUrl='';
+function clearSafePrint(){
+ if(safePrintUrl)URL.revokeObjectURL(safePrintUrl);
+ safePrintUrl='';safePrintFile=null;
+ $('phonePdfOpen').classList.add('hidden');$('phonePdfDownload').classList.add('hidden');$('phonePdfShare').classList.add('hidden');
+}
+function canFixedPdf(){
+ const hosts=[...$('printArea').children];
+ return hosts.length>0&&hosts.every(h=>h.firstElementChild?.querySelector('.qgrid')&&!h.firstElementChild.querySelector('svg,canvas,img'));
+}
+function bytesFromDataUrl(url){const s=atob(url.split(',')[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
+function rasterCalculationSheet(sheet){
+ const stage=document.createElement('div');
+ stage.style.cssText='position:fixed;left:-10000px;top:0;pointer-events:none;z-index:-1000;width:210mm;background:#fff';
+ const copy=sheet.cloneNode(true);copy.style.setProperty('zoom','1','important');
+ copy.style.setProperty('transform','none','important');copy.style.boxShadow='none';
+ stage.append(copy);document.body.append(stage);
+ const canvas=document.createElement('canvas');
+ try{
+  const base=copy.getBoundingClientRect(),scale=2.5;
+  canvas.width=Math.round(base.width*scale);canvas.height=Math.round(base.height*scale);
+  const c=canvas.getContext('2d',{alpha:false});if(!c)throw Error('PDF用の描画領域を作成できません。');
+  c.setTransform(canvas.width/base.width,0,0,canvas.height/base.height,0,0);
+  c.fillStyle='#fff';c.fillRect(0,0,base.width,base.height);
+  let paintedText=0;const range=document.createRange(),visibleColor=color=>color&&color!=='transparent'&&color!=='rgba(0, 0, 0, 0)';
+  function paint(node){
+   if(node.nodeType===3){
+    if(!node.nodeValue.trim())return;
+    const st=getComputedStyle(node.parentElement);
+    if(st.visibility!=='visible')return;
+    range.selectNodeContents(node);const r=range.getBoundingClientRect();
+    if(r.width<=0||r.height<=0)return;
+    c.save();c.font=st.fontStyle+' '+st.fontWeight+' '+st.fontSize+' '+st.fontFamily;
+    if('letterSpacing' in c)c.letterSpacing=st.letterSpacing==='normal'?'0px':st.letterSpacing;
+    c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=st.color;
+    const t=node.nodeValue.replace(/[\t\n\r]+/g,' '),m=c.measureText(t),size=parseFloat(st.fontSize);
+    const asc=m.fontBoundingBoxAscent??size*.82,desc=m.fontBoundingBoxDescent??size*.18;
+    // Range rectangles describe the line's glyph box. Align the canvas baseline
+    // with this physical box rather than assuming equal font ascenders.
+    const y=r.top-base.top+(r.height-asc-desc)/2+asc;
+    c.fillText(t,r.left-base.left,y,r.width+.15);paintedText++;c.restore();return;
+   }
+   if(node.nodeType!==1)return;
+   const st=getComputedStyle(node),r=node.getBoundingClientRect();
+   if(st.display==='none'||st.visibility==='hidden'||st.opacity==='0'||!r.width||!r.height)return;
+   const x=r.left-base.left,y=r.top-base.top,w=r.width,h=r.height;
+   c.save();
+   if(visibleColor(st.backgroundColor)){c.fillStyle=st.backgroundColor;c.fillRect(x,y,w,h);}
+   for(const [side,bx,by,bw,bh] of [['Top',x,y,w,0],['Right',x+w,y,0,h],['Bottom',x,y+h,w,0],['Left',x,y,0,h]]){
+    const b=parseFloat(st['border'+side+'Width']);
+    if(b>0&&st['border'+side+'Style']!=='none'&&visibleColor(st['border'+side+'Color'])){
+     c.fillStyle=st['border'+side+'Color'];
+     c.fillRect(bx-(side==='Right'?b:0),by-(side==='Bottom'?b:0),bw||b,bh||b);
+    }
+   }
+   if(['hidden','clip'].includes(st.overflowX)||['hidden','clip'].includes(st.overflowY)){c.beginPath();c.rect(x,y,w,h);c.clip();}
+   for(const child of node.childNodes)paint(child);
+   c.restore();
+  }
+  paint(copy);
+  const visibleQuestions=copy.querySelectorAll('.qgrid > .q:not(.rec-hidden-question)').length;
+  if(!visibleQuestions||paintedText<visibleQuestions*2)throw Error('問題の文字を描画できませんでした。');
+  const jpeg=bytesFromDataUrl(canvas.toDataURL('image/jpeg',.96));
+  if(jpeg.length<1000)throw Error('PDFの画像を作成できませんでした。');
+  return {jpeg,w:canvas.width,h:canvas.height};
+ }finally{stage.remove();canvas.width=1;canvas.height=1;}
+}
+function buildFixedPdf(images){
+ // The PDF page tree has exactly one page object per worksheet.
+ const enc=new TextEncoder(),chunks=[],offsets=[0];let pos=0;
+ function put(v){const a=typeof v==='string'?enc.encode(v):v;chunks.push(a);pos+=a.length;}
+ function object(n,body){offsets[n]=pos;put(n+' 0 obj\n');for(const v of body)put(v);put('\nendobj\n');}
+ put('%PDF-1.4\n');
+ object(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+ object(2,['<< /Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] >>']);
+ const pw=595.2756,ph=841.8898;
+ images.forEach(({jpeg,w,h},i)=>{
+  const n=3+i*3,content='q\n'+pw+' 0 0 '+ph+' 0 0 cm\n/Im0 Do\nQ\n';
+  object(n,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Im0 '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>']);
+  object(n+1,['<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n',jpeg,'\nendstream']);
+  object(n+2,['<< /Length '+enc.encode(content).length+' >>\nstream\n'+content+'endstream']);
+ });
+ const xref=pos;put('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+ for(let i=1;i<offsets.length;i++)put(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+ put('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+ return new Blob(chunks,{type:'application/pdf'});
+}
+function createFixedPrintPdf(){
+ if(!phonePrintOpen||!fontsReady||!canFixedPdf())return;
+ clearSafePrint();
+ const button=$('phonePrintNow');button.disabled=true;$('phonePdfStatus').textContent='PDFを作成中…';
+ // Yield once so the status can be painted on mobile devices.
+ setTimeout(()=>{
+  if(!phonePrintOpen||!canFixedPdf()){button.disabled=false;return;}
+  try{
+   const images=[...$('printArea').children].map(h=>rasterCalculationSheet(h.firstElementChild));
+   const pdf=buildFixedPdf(images);safePrintFile=new File([pdf],'manabi-print-'+images.length+'pages.pdf',{type:'application/pdf'});
+   safePrintUrl=URL.createObjectURL(safePrintFile);
+   const link=$('phonePdfOpen');link.href=safePrintUrl;link.classList.remove('hidden');
+   const download=$('phonePdfDownload');download.href=safePrintUrl;download.download=safePrintFile.name;download.classList.remove('hidden');
+   if(navigator.canShare?.({files:[safePrintFile]}))$('phonePdfShare').classList.remove('hidden');
+   $('phonePdfStatus').textContent=images.length+'ページのPDFを作成しました。「PDFを開く」または「PDFを共有・印刷」を選んでください。';
+  }catch(e){console.error(e);$('phonePdfStatus').textContent='PDFを作成できませんでした。下の「ブラウザ印刷」をお試しください。';}
+  finally{button.disabled=false;}
+ },0);
+}
+$('phonePdfShare').onclick=async()=>{if(!safePrintFile)return;try{await navigator.share({files:[safePrintFile]});}catch(e){if(e.name!=='AbortError')$('phonePdfStatus').textContent='共有できませんでした。「PDFを開く」をお試しください。';}};
 
 // UI bindings.
 bundleBindings();
