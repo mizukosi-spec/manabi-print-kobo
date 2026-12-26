@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>まなびプリント工房</title><meta name="theme-color" content="#22634d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="まなびプリント工房"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>まなびプリント工房</title><meta name="theme-color" content="#536bce"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="まなびプリント工房"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{--ink:#18352e;--muted:#64746e;--green:#22634d;--green-dark:#174936;--line:#dce6df;--paper:#fff;--bg:#eef3ef;--soft:#e5efe8;--shadow:0 9px 25px #153e2715;font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font-weight:700;padding:8px 13px}button:hover{border-color:var(--green);background:#f4f8f4}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #76aa89;outline-offset:2px}button[aria-pressed=true]{background:var(--soft);border-color:var(--green);color:var(--green-dark)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--green);border-color:var(--green);color:#fff}.primary:hover{background:var(--green-dark);color:white}header{height:72px;border-bottom:1px solid var(--line);padding:0 30px;display:flex;align-items:center;justify-content:space-between;background:#fcfdfc;gap:15px}.brand{display:flex;align-items:center;gap:11px}.brand-icon{border-radius:12px;background:#224f3e;color:white;width:43px;height:43px;display:grid;place-items:center;font-size:25px;font-weight:bold;transform:rotate(-3deg)}h1{font-size:20px;letter-spacing:.015em;margin:0}header small{font-size:11px;color:var(--muted);display:block;margin-top:3px}.header-actions{display:flex;gap:7px}.app{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:calc(100dvh - 72px);max-width:1500px;margin:auto}.settings{background:#fff;border-right:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:18px}.settings h2,.preview h2{margin:0;font-size:17px}.field{display:grid;gap:8px}.field>label,.legend{font-weight:700;font-size:12px;color:#385348}.labelrow{display:flex;justify-content:space-between;align-items:center;gap:6px}.labelrow button{min-height:32px;font-size:12px;padding:4px 9px}.select, input[type=text],input[type=date]{width:100%;height:44px;border:1px solid #ccd9d0;background:#fff;color:var(--ink);border-radius:8px;padding:8px 11px;min-width:0}.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.choices button{padding:8px 2px;font-size:13px}.operation button{font-size:20px;line-height:1.05}.operation small{display:block;font-size:10px;margin-top:5px}.subfield{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.subfield select{flex:1}.subfield input{width:16px;height:16px;accent-color:var(--green)}.rule{height:1px;background:var(--line)}.make{width:100%;font-size:16px;min-height:50px}.status{font-size:12px;color:var(--muted);min-height:20px;margin:0}.preview{min-width:0;display:flex;flex-direction:column;padding:23px 28px;gap:15px}.preview-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.sub{color:var(--muted);font-size:12px;margin-top:5px}.toolbar,.mode,.pager{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.mode button{font-size:12px;padding:8px 12px;white-space:nowrap}.toolbar button{font-size:12px}.pager{justify-content:center;color:var(--muted);font-size:13px}.pager button{width:44px;padding:5px}.stage{background:#e1e9e3;border:1px solid #d6e2d9;border-radius:13px;display:flex;justify-content:center;align-items:flex-start;min-width:0;padding:18px;overflow:hidden;flex:1}.screen-paper{width:100%;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}.sheet{font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:#151515;background:white;width:210mm;height:297mm;padding:10mm 9mm 9mm;display:flex;flex-direction:column;flex-shrink:0;box-shadow:var(--shadow);margin:0;box-sizing:border-box;font-variant-numeric:tabular-nums}.sheet-head{border-bottom:.35mm solid #444;padding:0 0 3mm;margin-bottom:2.5mm}.sheet-title{margin:0 0 3mm;font-size:15pt;font-weight:700;line-height:1.25}.sheet-meta{display:flex;gap:4mm;align-items:center;justify-content:space-between;font-size:10pt;white-space:nowrap;height:7mm}.meta-name{display:flex;align-items:baseline;min-width:0;flex:1}.name-val{border-bottom:.25mm solid #888;display:inline-block;min-width:37mm;max-width:45mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 1mm}.meta-title{font-weight:500}.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(25,minmax(0,1fr));grid-auto-flow:column;column-gap:2mm;flex:1;min-height:0}.q{display:flex;align-items:center;gap:1mm;min-width:0;font-size:11pt;line-height:1.15;white-space:nowrap}.qno{font-size:8pt;flex:none;width:6mm;text-align:right;color:#333}.expr{flex:none;font-weight:500;white-space:nowrap;letter-spacing:-.05mm}.reply{flex:1;min-width:0;height:6mm;border-bottom:.22mm solid #777;display:flex;align-items:flex-end;justify-content:center}.remainder{display:flex;align-items:center;gap:.5mm;flex:1;min-width:0}.remainder .reply{min-width:3mm}.rem-label{font-size:7pt;font-weight:400}.answer-value{font-weight:700;font-size:10.5pt;white-space:nowrap}.answer-tag{font-size:11pt;font-weight:600;margin-left:3mm}.print-area{display:none}dialog{border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--ink);width:min(92vw,510px);max-height:86vh;box-shadow:var(--shadow)}dialog::backdrop{background:#17332966}dialog h2{margin:0;font-size:18px}.dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.dialog-head button{min-height:36px}.name-list,.history-list{display:grid;gap:8px;max-height:55vh;overflow:auto}.name-row,.history-row{display:flex;align-items:center;gap:8px;padding:8px;background:#f6f8f6;border-radius:8px}.name-row input{flex:1}.history-copy{flex:1;min-width:0;font-size:13px}.history-copy small{display:block;color:var(--muted);margin-top:4px}.add-row{display:flex;gap:8px;margin-top:12px}.dialog-note{font-size:12px;color:var(--muted);line-height:1.6}.danger{color:#9c3b39}.notice{font-size:12px;color:#9c3b39;min-height:1em}.hidden{display:none!important}
 @media(max-width:850px){header{padding:0 14px;height:66px}.app{grid-template-columns:290px minmax(0,1fr)}.settings{padding:17px;gap:15px}.preview{padding:16px;gap:10px}.stage{padding:10px}.brand-icon{width:38px;height:38px}.preview-head{align-items:flex-start}.toolbar{width:100%}}
@@ -888,8 +888,216 @@
  #masterDialog .master-document-description{font-size:11px;line-height:1.3}
  #masterDialog .master-print-help{font-size:10px;line-height:1.3}
 }
+</style><style id="ui118-styles">@media screen{
+html{height:100%;overflow:hidden;background:#e5e9e6}
+body[data-print-ui]{--ink:#243b32;--muted:#6b796f;--green:#397b60;--green-dark:#286045;--line:#dbe5da;--bg:#f4f5ef;--soft:#e2efe5;--card:#fff;--radius:18px;--accent:#cce4d2;--subject:#d7e8db;--header:#f4f5ef;--shadow:0 5px 18px #263b2511;display:flex;flex-direction:column;height:100dvh;max-width:480px;width:100%;margin:0 auto;font-family:"Nunito","Noto Sans JP","Hiragino Sans",Meiryo,sans-serif;font-size:14px;background:var(--bg);overflow:hidden;color:var(--ink);position:relative;box-shadow:0 0 40px #273c3020}
+body[data-print-ui="b"]{--ink:#27334c;--muted:#66718b;--green:#536bce;--green-dark:#364db0;--line:#e1e5f2;--bg:#f7f8ff;--card:#fff;--soft:#e6eaff;--radius:20px;--header:#f7f8ff;--accent:#e0e7ff;--shadow:0 6px 16px #354d9a14}
+body[data-print-ui] >header{flex:none;width:100%;height:64px;min-height:64px;padding:8px 15px;background:var(--header);border:0;border-bottom:1px solid var(--line);display:flex;gap:8px;position:relative;z-index:5}
+body[data-print-ui] .brand{gap:9px;min-width:0}
+body[data-print-ui] .brand-icon{width:37px;height:40px;display:grid;place-items:center;transform:none;border-radius:12px;background:var(--green);font-size:0;position:relative;flex:none;box-shadow:none}
+body[data-print-ui] .brand-icon:before{content:"";width:19px;height:24px;position:absolute;background:#fffdfa;border-radius:3px;transform:rotate(-8deg);box-shadow:2px 2px 0 #fff6}
+body[data-print-ui] .brand-icon:after{content:"";width:12px;height:2px;background:var(--green);position:absolute;transform:rotate(-8deg);box-shadow:0 -5px 0 var(--green),0 5px 0 var(--green)}
+body[data-print-ui] .brand h1{font-size:17px;letter-spacing:.02em;white-space:nowrap;color:var(--ink);font-weight:800}
+body[data-print-ui] .brand small{font-size:10px;color:var(--muted);margin:3px 0 0}
+body[data-print-ui] .brand-right{display:flex;align-items:center;gap:4px}
+body[data-print-ui] #compareMenu{width:44px;height:44px;min-height:44px;font-size:20px;border:none;padding:0;background:transparent;border-radius:12px;display:grid;place-items:center}
+#compareMenu .menu-lines{width:19px;height:2px;background:var(--ink);box-shadow:0 -5px 0 var(--ink),0 5px 0 var(--ink);border-radius:1px}
+body[data-print-ui] .header-actions{position:absolute;z-index:20;right:12px;top:57px;width:205px;padding:7px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 25px #24352c25;display:grid;gap:3px}
+body[data-print-ui] .header-actions[hidden]{display:none}
+body[data-print-ui] .header-actions button{min-height:44px;text-align:left;border:0;background:transparent;font-size:13px;padding:10px 11px}
+body[data-print-ui] .header-actions a{display:block;border-top:1px solid var(--line);padding:12px 11px;text-decoration:none;color:var(--green-dark);font-weight:700;font-size:13px}
+body[data-print-ui] .app{flex:1 1 auto;display:flex;flex-direction:column;width:100%;height:auto;min-height:0;overflow:hidden;margin:0;padding:0;max-width:none;background:var(--bg)}
+body[data-print-ui] .app>.settings,body[data-print-ui] .app>.preview{border:none;flex:1 1 auto;min-height:0;width:100%;height:100%;background:transparent;padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+body[data-print-ui][data-view="create"] .app>.preview,body[data-print-ui][data-view="preview"] .app>.settings{display:none!important}
+.setup-scroll{padding:13px 14px 12px;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:10px}
+.setup-scroll h2{font-size:20px!important;line-height:1.25;margin:0 0 3px!important;letter-spacing:.02em;font-weight:800}
+.setup-scroll .heading-row{display:flex;align-items:center;justify-content:space-between;flex:none;gap:7px}
+.setup-group{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.group-label{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.02em;line-height:1.25}
+body[data-print-ui] .control-row{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0}
+body[data-print-ui] .control-row.hidden{display:none!important}
+body[data-print-ui] .control-row>label,body[data-print-ui] .control-row>.legend,body[data-print-ui] .master-unit-label label{font-weight:700;font-size:11px;color:var(--muted)}
+body[data-print-ui] .select,body[data-print-ui] #date{min-height:43px;height:43px;font-size:13px;border-radius:10px;border-color:var(--line);padding:6px 9px;background:#fff;color:var(--ink)}
+body[data-print-ui] .choices{gap:5px;display:grid;grid-template-columns:repeat(var(--visible,4),minmax(0,1fr))}
+body[data-print-ui] .choices button{min-height:40px;font-size:13px;line-height:1.1;padding:5px 2px;border-radius:9px;background:var(--card);border-color:var(--line);color:var(--ink)}
+body[data-print-ui] .choices button[aria-pressed="true"]{color:var(--green-dark);background:var(--soft);border-color:var(--green);box-shadow:inset 0 0 0 .5px var(--green)}
+body[data-print-ui] #ops button{font-size:18px;min-height:48px}
+body[data-print-ui] #ops button small{font-size:10px;line-height:1.1;margin-top:4px;white-space:nowrap}
+#mainSubjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#mainSubjects button{--subject-color:#c9ddeb;--subject-ink:#346389;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border:1px solid transparent;border-radius:12px;background:color-mix(in srgb,var(--subject-color) 45%,white);padding:7px 2px;min-width:0;min-height:63px;color:#334238;line-height:1.1;font-size:12px;position:relative}
+#mainSubjects button[data-major="kanji"]{--subject-color:#f1ced8;--subject-ink:#9d5268}
+#mainSubjects button[data-major="social"]{--subject-color:#cfe5d1;--subject-ink:#487653}
+#mainSubjects button[data-major="science"]{--subject-color:#f3e4b8;--subject-ink:#8b702d}
+#mainSubjects button[aria-pressed="true"]{border:2px solid var(--subject-ink);padding:6px 1px;background:var(--subject-color);color:var(--subject-ink)}
+#mainSubjects .subject-icon{width:29px;height:29px;display:grid;place-items:center;font-size:21px;line-height:1;font-weight:800;color:var(--subject-ink);background:#ffffff99;border-radius:9px;letter-spacing:-.08em;flex:none}
+#mainSubjects .subject-icon.math{font-size:18px;letter-spacing:-.17em;padding-right:2px}
+#mainSubjects .subject-icon.sci{font-size:21px;font-family:serif}
+#mainSubjects .subject-icon.soc{font-size:17px}
+body[data-print-ui] .actual-subjects{display:none!important}
+#compareDomain{width:100%}
+#masterShortcut{min-height:43px;width:100%;padding:7px 11px;white-space:normal;font-size:13px;display:flex;align-items:center;justify-content:space-between;text-align:left;color:var(--green-dark);background:var(--soft);border:1px solid var(--line);border-radius:10px}
+#masterShortcut .master-short-icon{font-size:18px;line-height:1;margin-right:8px}
+#masterShortcut .master-short-title{flex:1;display:flex;flex-direction:column;gap:2px}
+#masterShortcut small{font-weight:500;font-size:10px;line-height:1.2;color:var(--muted)}
+#masterShortcut .go{font-size:20px}
+#compareDetail{border:0;border-top:1px solid var(--line);padding-top:8px;font-size:12px}
+#compareDetail summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:27px;color:var(--ink);gap:8px}
+#compareDetail summary::-webkit-details-marker{display:none}
+#compareDetail summary:after{content:"＋";font-size:15px;color:var(--green)}
+#compareDetail[open] summary:after{content:"−"}
+#compareDetail .detail-body{padding-top:9px;display:flex;flex-direction:column;gap:10px}
+#compareDetail .person-row>label{padding:0}
+#compareDetail .person-controls button{min-height:43px;font-size:11px;padding:6px}
+#compareDetail .subfield{font-size:12px}
+#compareDetail .date-controls input{min-width:115px}
+.setup-actions{padding:7px 14px 9px;flex:none;background:var(--header);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;z-index:2}
+body[data-print-ui] #generate,#bNext{min-height:49px;border-radius:13px;font-size:15px;font-weight:800;letter-spacing:.02em;background:var(--green);color:white;border-color:var(--green);width:100%;margin:0;box-shadow:0 3px 12px color-mix(in srgb,var(--green) 18%,transparent)}
+body[data-print-ui] #status{font-size:10px;line-height:1.25;min-height:0;max-height:30px;overflow:auto;white-space:normal;color:var(--muted);margin:0;text-align:center}
+#compareNav{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:6px 14px max(7px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card);height:auto;min-height:56px}
+#compareNav button{display:flex;gap:6px;align-items:center;justify-content:center;min-height:42px;padding:5px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:12px;font-weight:700}
+#compareNav button[aria-pressed="true"]{background:var(--soft);color:var(--green-dark);border-color:transparent}
+#compareNav .nav-icon{font-size:18px;line-height:1}
+body[data-print-ui] .app>.preview{padding:12px 12px 9px;gap:9px}
+body[data-print-ui] .preview-head{display:grid;grid-template-columns:1fr;gap:7px;flex:none;padding:0;align-items:stretch}
+body[data-print-ui] .preview-head h2{font-size:18px;margin:0;color:var(--ink)}
+body[data-print-ui] .preview-head .sub{font-size:11px}
+body[data-print-ui] .preview-head .mode{display:flex;gap:6px;width:100%}
+body[data-print-ui] .preview-head .mode button{flex:1;min-height:42px;padding:5px 6px;font-size:12px}
+body[data-print-ui] .preview-head .toolbar{width:100%;margin:0;padding:0}
+body[data-print-ui] .preview-head .toolbar button{width:100%;min-height:46px;font-size:14px;border-radius:12px}
+body[data-print-ui] .stage{display:flex;flex:1 1 0;min-height:0;min-width:0;overflow:hidden;align-items:center;justify-content:center;background:color-mix(in srgb,var(--line) 70%,var(--bg));border:1px solid var(--line);border-radius:var(--radius);padding:8px}
+/* Screen-only preview: lay out the worksheet at its real paper dimensions before
+   scaling the complete rendered page. Avoid WebKit CSS zoom/text autosizing mismatch. */
+body[data-print-ui] .screen-paper{position:relative;height:auto!important;align-self:stretch;flex:1 1 auto;width:100%;display:block;min-width:0;min-height:0;overflow:hidden}
+body[data-print-ui] #screen>.sheet{position:absolute!important;left:0;top:0;margin:0!important;zoom:1!important;transform-origin:top left;flex:none;box-shadow:none}
+body[data-print-ui] #screen>.sheet,
+body[data-print-ui] #screen>.sheet *,
+body[data-print-ui].phone-print-view #printArea .sheet,
+body[data-print-ui].phone-print-view #printArea .sheet *{
+ -webkit-text-size-adjust:none!important;text-size-adjust:none!important;
+}
+body[data-print-ui] .pager{height:42px;min-height:42px;flex:none;display:flex;align-items:center;gap:8px;margin:0}
+body[data-print-ui] .pager button{min-height:40px;font-size:14px;padding:3px 9px}
+body[data-print-ui] .pager #gradePageBtn{margin-left:auto;font-size:12px}
+body[data-print-ui] dialog{border-color:var(--line);background:var(--card);color:var(--ink)}
+body[data-print-ui] #masterDialog{width:min(96vw,460px);height:min(90dvh,820px);max-height:92dvh;overflow:hidden;padding:12px}
+body[data-print-ui] #masterDialog .master-layout{display:flex;flex-direction:column;gap:8px;overflow:auto}
+body[data-print-ui] #masterDialog .master-options{gap:6px;flex:none;overflow:visible}
+body[data-print-ui] #masterDialog .master-grades{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+body[data-print-ui] #masterDialog .master-grades button{min-height:40px;font-size:11px;padding:4px 1px}
+body[data-print-ui] #masterDialog .master-docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-print-ui] #masterDialog .master-preview{flex:1 0 280px;min-height:280px}
+#bSteps,#bNext,#bBack,#bSelection{display:none}
+body[data-print-ui="b"] #bSteps{display:flex;gap:4px;flex:none;margin-bottom:1px}
+#bSteps button{flex:1;min-height:39px;font-size:12px;padding:6px 4px;border:0;border-radius:12px;color:var(--muted);background:#e9ecf8}
+#bSteps button[aria-pressed=true]{color:#fff;background:var(--green)}
+body[data-print-ui="b"] #mainSubjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body[data-print-ui="b"] #mainSubjects button{flex-direction:row;justify-content:flex-start;gap:10px;font-size:15px;min-height:65px;padding:9px 12px;border-radius:17px}
+body[data-print-ui="b"] #mainSubjects button[aria-pressed=true]{padding:8px 11px}
+body[data-print-ui="b"] #mainSubjects .subject-icon{width:36px;height:36px;border-radius:12px;font-size:22px;background:#fff9}
+body[data-print-ui="b"] .setup-group{border-radius:20px;padding:14px;gap:12px}
+body[data-print-ui="b"] .setup-scroll{gap:12px;padding-top:13px}
+body[data-print-ui="b"] .group-label{font-size:13px;color:var(--ink)}
+body[data-print-ui="b"] .setup-scroll h2{font-size:21px!important}
+body[data-print-ui="b"] #bSelection{padding:13px 14px;border:1px solid var(--line);background:#fff;border-radius:17px;display:none;gap:3px}
+#bSelection strong{font-size:14px}
+#bSelection small{font-size:11px;color:var(--muted)}
+body[data-print-ui="b"][data-step="1"] #printGroup,body[data-print-ui="b"][data-step="1"] #generate{display:none!important}
+body[data-print-ui="b"][data-step="1"] #bNext{display:block}
+body[data-print-ui="b"][data-step="2"] #subjectGroup{display:none!important}
+body[data-print-ui="b"][data-step="2"] #bSelection{display:grid}
+body[data-print-ui="b"][data-step="2"] #bBack{display:block;font-size:12px;min-height:36px;padding:5px 9px;background:transparent;border:0;color:var(--green-dark)}
+body[data-print-ui="b"] #status{font-size:10px}
+body[data-print-ui] .setup-actions #status:empty{display:none}
+body[data-print-ui].phone-print-view>#compareNav{display:none!important}
+body[data-print-ui].phone-print-view{max-width:100%;display:block;height:auto;overflow:auto}
+body[data-print-ui].phone-print-view #phonePrintPanel{max-width:480px;margin:auto}
+@media(max-width:360px){
+ body[data-print-ui] >header{padding-inline:10px}
+ body[data-print-ui] .brand h1{font-size:15px}
+ .setup-scroll{padding-inline:9px}.setup-group{padding:10px}.setup-actions{padding-inline:9px}
+ body[data-print-ui] #ops button{font-size:15px}body[data-print-ui] #ops button small{font-size:9px}
+}
+@media(max-height:730px){
+ .setup-scroll{padding-block:8px;gap:8px}.setup-scroll h2{font-size:18px!important}
+ .setup-group{padding:9px;gap:8px}#mainSubjects button{min-height:56px}
+ body[data-print-ui] .setup-actions{padding-block:6px}body[data-print-ui] #generate,#bNext{min-height:44px}
+ #compareNav{min-height:49px;padding-block:3px}#compareNav button{min-height:41px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+}
+@media print{#compareNav,#compareMenu{display:none!important}body[data-print-ui]{margin:0!important;max-width:none!important;width:auto!important;display:block!important;height:auto!important;overflow:visible!important;box-shadow:none!important}}
+@media screen {
+html{background:#f7f8ff}
+body[data-print-ui]{height:100vh;height:100dvh}
+body[data-print-ui] .app>.settings,body[data-print-ui] .app>.preview{min-height:0}
+body[data-print-ui] .header-actions button{min-height:44px}
+body[data-print-ui] .brand h1{font-size:17px}
+body[data-print-ui] .brand small{font-size:11px}
+body[data-print-ui] #mainSubjects button{min-height:60px}
+body[data-print-ui] .setup-scroll .select,body[data-print-ui] #date{font-size:16px}
+body[data-print-ui] .setup-scroll .control-row>label,body[data-print-ui] .setup-scroll .legend{font-size:13px}
+body[data-print-ui] #compareNav button{font-size:14px}
+body[data-print-ui] #bSteps button{font-size:13px;min-height:44px}
+body[data-print-ui] .setup-group{flex:none}
+body[data-print-ui] .screen-paper{height:auto!important;align-self:stretch;flex:1 1 auto}
+body[data-print-ui] #compareDetail summary{min-height:40px}
+body[data-print-ui] .header-actions .hidden{display:none!important}
+body[data-print-ui] .master-unit-label{display:block}
+body[data-print-ui] #masterShortcut{width:100%;margin-top:8px}
+@media(max-height:730px){
+ body[data-print-ui]>header{height:55px;min-height:55px}
+ body[data-print-ui] #mainSubjects button{min-height:52px}
+ body[data-print-ui] .setup-group{padding:10px;gap:8px}
+ body[data-print-ui] .setup-scroll{padding-top:8px;gap:8px}
+ body[data-print-ui] #bSteps button{min-height:40px}
+}
+@media(min-width:600px) and (max-width:899px){
+ body[data-print-ui]{max-width:100%}
+ body[data-print-ui] .setup-scroll{padding-left:clamp(16px,5vw,48px);padding-right:clamp(16px,5vw,48px)}
+ body[data-print-ui] #mainSubjects{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body[data-print-ui] #mainSubjects button{flex-direction:column;justify-content:center;min-height:75px}
+ body[data-print-ui] .preview-head{grid-template-columns:1fr auto;grid-template-areas:"title print" "mode mode";gap:9px}
+ body[data-print-ui] .preview-head>div:first-child{grid-area:title}
+ body[data-print-ui] .preview-head .mode{grid-area:mode}
+ body[data-print-ui] .preview-head .toolbar{grid-area:print;width:auto;align-self:center}
+}
+@media(min-width:900px) and (min-height:430px){
+ body[data-print-ui]{max-width:none;width:100%;box-shadow:none}
+ body[data-print-ui]>header{height:60px;min-height:60px;padding-inline:22px}
+ body[data-print-ui] .brand h1{font-size:20px}
+ body[data-print-ui] .app{display:grid;grid-template-columns:minmax(320px,clamp(345px,34vw,430px)) minmax(0,1fr);gap:0;min-height:0}
+ body[data-print-ui][data-view] .app>.settings,body[data-print-ui][data-view] .app>.preview{display:flex!important}
+ body[data-print-ui] .app>.settings{border-right:1px solid var(--line)}
+ body[data-print-ui] .setup-scroll{padding:12px 14px;gap:10px}
+ body[data-print-ui] .setup-group{padding:12px;gap:10px}
+ body[data-print-ui] #mainSubjects button{min-height:56px}
+ body[data-print-ui] #compareNav{display:none!important}
+ body[data-print-ui] .app>.preview{padding:14px 18px 12px;gap:10px}
+ body[data-print-ui] .preview-head{grid-template-columns:1fr auto;grid-template-areas:"title print" "mode mode";gap:9px}
+ body[data-print-ui] .preview-head>div:first-child{grid-area:title}
+ body[data-print-ui] .preview-head .mode{grid-area:mode;max-width:450px}
+ body[data-print-ui] .preview-head .toolbar{grid-area:print;width:auto;align-self:center}
+ body[data-print-ui] .preview-head .toolbar button{min-width:145px}
+ body[data-print-ui] #masterDialog{width:min(96vw,1100px);height:min(92dvh,790px);max-height:92dvh;padding:20px}
+ body[data-print-ui] #masterDialog .master-layout{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:16px;overflow:hidden}
+ body[data-print-ui] #masterDialog .master-options{overflow:auto}
+ body[data-print-ui] #masterDialog .master-grades{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-print-ui] #masterDialog .master-docs{grid-template-columns:1fr}
+ body[data-print-ui] #masterDialog .master-preview{min-height:0}
+}
+@media(min-width:900px) and (max-height:630px){
+ body[data-print-ui] .setup-scroll{padding:7px 10px;gap:7px}
+ body[data-print-ui] .setup-group{padding:8px;gap:7px}
+ body[data-print-ui] #mainSubjects button{min-height:46px;padding:5px 8px}
+ body[data-print-ui] #mainSubjects .subject-icon{width:28px;height:28px;font-size:18px}
+ body[data-print-ui] #ops button{min-height:38px}
+ body[data-print-ui] .setup-scroll h2{font-size:18px!important}
+ body[data-print-ui] .app>.preview{padding:8px 12px}
+}
+}
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.17.14</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.18</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -5121,4 +5329,85 @@ appDisplay.addEventListener?.('change',updateInstall);
 $('installBtn').onclick=async()=>{if(deferredInstall){const event=deferredInstall;deferredInstall=null;try{await event.prompt();const choice=await event.userChoice;if(choice.outcome==='accepted')$('installBtn').classList.add('hidden');}catch(e){$('installDialog').showModal();}}else $('installDialog').showModal();};
 updateInstall();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});}
+</script><script id="ui118-script">/* Ver.1.18: adopted B layout; retain the original worksheet engine, controls, storage and print pipeline. */
+(()=>{
+ const b=document.body;const by=id=>document.getElementById(id);
+ b.dataset.printUi='b';b.dataset.view='create';b.dataset.step='1';
+ const $q=(s,p=document)=>p.querySelector(s);
+ function elem(tag,cls,inner){const x=document.createElement(tag);if(cls)x.className=cls;if(inner!==undefined)x.innerHTML=inner;return x}
+ const head=$q('header'),headActions=$q('.header-actions',head),menu=elem('button','', '<span class="menu-lines" aria-hidden="true"></span>');
+ menu.id='compareMenu';menu.setAttribute('aria-label','メニュー');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-controls','compareMenuPanel');headActions.hidden=true;headActions.id='compareMenuPanel';head.append(menu);
+ // Preserve the existing Install/PWA, learning sets, learning records and history actions.
+ function closeMenu(){headActions.hidden=true;menu.setAttribute('aria-expanded','false')}
+ menu.onclick=()=>{headActions.hidden=!headActions.hidden;menu.setAttribute('aria-expanded',String(!headActions.hidden))};
+ headActions.addEventListener('click',closeMenu);
+ document.addEventListener('click',e=>{if(!head.contains(e.target))closeMenu()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+ const settings=$q('.settings'),title=$q('h2',settings),actual=by('subjects').closest('.control-row'),person=by('person').closest('.control-row'),date=by('dateMode').closest('.control-row'),ops=by('mathOpRow'),unit=by('unit').closest('.control-row'),stage=by('stageField'),question=by('questionCounts').closest('.control-row'),count=by('counts').closest('.control-row'),generate=by('generate'),status=by('status'),master=by('masterShortcut');
+ actual.classList.add('actual-subjects');
+ const scroll=elem('div','setup-scroll'),heading=elem('div','heading-row');title.textContent='どのプリントにする？';heading.append(title);scroll.append(heading);
+ const steps=elem('div','', '<button type="button" data-step-select="1" aria-pressed="true">教材を選ぶ</button><button type="button" data-step-select="2" aria-pressed="false">枚数・設定</button>');steps.id='bSteps';scroll.append(steps);
+ const selection=elem('div','', '<small>選択した教材</small><strong id="bSelectionTitle"></strong>');selection.id='bSelection';scroll.append(selection);
+ const subjects=elem('section','setup-group');subjects.id='subjectGroup';subjects.append(elem('div','group-label','教科'));
+ const majors=elem('div','', '<button data-major="math" type="button"><span class="subject-icon math" aria-hidden="true">＋−</span>算数</button><button data-major="kanji" type="button"><span class="subject-icon" aria-hidden="true">あ</span>国語</button><button data-major="social" type="button"><span class="subject-icon soc" aria-hidden="true">地</span>社会</button><button data-major="science" type="button"><span class="subject-icon sci" aria-hidden="true">⚗</span>理科</button>');majors.id='mainSubjects';majors.setAttribute('role','group');majors.setAttribute('aria-label','教科を選ぶ');subjects.append(majors,actual);
+ const domainRow=elem('div','control-row','<label for="compareDomain">分野</label><select id="compareDomain" class="select"><option value="math">整数の計算</option><option value="decimal">小数の計算</option><option value="fraction">分数の計算</option><option value="measure">単位換算・量と測定</option><option value="geometry">図形の面積・体積</option><option value="angle">角度・図形の性質</option><option value="relation">割合・比・速さ</option><option value="data">データの活用・表とグラフ</option><option value="word">文章題（学年別）</option></select>');domainRow.id='compareDomainRow';
+ subjects.append(domainRow,ops,unit,stage,master);master.innerHTML='<span class="master-short-icon" aria-hidden="true">文</span><span class="master-short-title">漢字マスタープリント<small>物語で新出漢字を総復習</small></span><span class="go" aria-hidden="true">›</span>';master.setAttribute('aria-label','漢字マスタープリント');
+ scroll.append(subjects);
+ const paper=elem('section','setup-group');paper.id='printGroup';paper.append(elem('div','group-label','用紙設定'),question,count);
+ const detail=elem('details','','<summary>名前・日付など</summary><div class="detail-body"></div>');detail.id='compareDetail';$q('.detail-body',detail).append(person,date);paper.append(detail);scroll.append(paper);
+ const actions=elem('div','setup-actions'),bNext=elem('button','','枚数・設定へ ›'),bBack=elem('button','','‹ 教材を選び直す');bNext.id='bNext';bBack.id='bBack';actions.append(bBack,bNext,generate,status);settings.replaceChildren(scroll,actions);
+ const nav=elem('nav','', '<button data-view-choice="create" aria-pressed="true"><span class="nav-icon" aria-hidden="true">✎</span>つくる</button><button data-view-choice="preview" aria-pressed="false"><span class="nav-icon" aria-hidden="true">▤</span>プレビュー</button>');nav.id='compareNav';nav.setAttribute('aria-label','画面を切り替える');$q('main.app').after(nav);
+ let lastMathDomain='math';
+ const mathDomains=['math','decimal','fraction','measure','geometry','angle','relation','data','word'];
+ function clickedDomain(d){const button=actual.querySelector('[data-subject="'+d+'"]');button?.click();sync()}
+ function sync(){
+  const domain=currentDomain(),major=mathDomains.includes(domain)?'math':domain;
+  if(major==='math')lastMathDomain=domain;
+  for(const x of majors.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.major===major));
+  domainRow.classList.toggle('hidden',major!=='math');
+  by('compareDomain').value=lastMathDomain;
+  for(const id of ['ops','questionCounts','counts']){const g=by(id);const visible=[...g.querySelectorAll('button')].filter(x=>!x.classList.contains('hidden')).length;g.style.setProperty('--visible',String(Math.min(id==='ops'?6:5,Math.max(1,visible))))}
+  const dLabel=major==='math'?by('compareDomain').selectedOptions[0]?.textContent:({kanji:'国語',social:'社会',science:'理科'}[major]||'');
+  by('bSelectionTitle').textContent=dLabel+' ／ '+(unitById[unitId]?.label||unitById[unitId]?.title||'');
+
+  mastStyle();
+ }
+ function mastStyle(){master.style.order='9'}
+ const origSettings=renderSettings;renderSettings=function(){origSettings();sync()};
+ majors.addEventListener('click',e=>{const el=e.target.closest('[data-major]');if(el)clickedDomain(el.dataset.major==='math'?lastMathDomain:el.dataset.major)});
+ by('compareDomain').onchange=e=>clickedDomain(e.target.value);
+ function setStep(n){b.dataset.step=String(n);for(const x of steps.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.stepSelect===String(n)));scroll.scrollTop=0}
+ steps.addEventListener('click',e=>{const x=e.target.closest('[data-step-select]');if(x)setStep(x.dataset.stepSelect)});
+ bNext.onclick=()=>setStep(2);bBack.onclick=()=>setStep(1);
+ function fit(){
+  const screen=by('screen'),paper=screen?.firstElementChild;
+  // The legacy mobile fitter may have set an inline height while hidden.
+  screen?.style.removeProperty('height');
+  if(!paper||!screen.clientWidth||!screen.clientHeight)return;
+  // The paper remains full-size, including its text/lines. A single transform
+  // scales everything as a unit (particularly important for iOS Safari/WKWebView).
+  paper.style.removeProperty('zoom');
+  const dimensions=getComputedStyle(paper);
+  const pw=parseFloat(dimensions.width),ph=parseFloat(dimensions.height);
+  const w=screen.clientWidth,h=screen.clientHeight;
+  if(!Number.isFinite(pw)||!Number.isFinite(ph)||pw<=0||ph<=0)return;
+  const scale=Math.min(1,w/pw,h/ph);
+  paper.style.transform='scale('+scale+')';
+  paper.style.left=Math.max(0,(w-pw*scale)/2)+'px';
+  paper.style.top=Math.max(0,(h-ph*scale)/2)+'px';
+ }
+
+ scalePreview=fit;
+ function view(n){b.dataset.view=n;for(const x of nav.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.viewChoice===n));if(n==='preview'){fit();requestAnimationFrame(fit)}else{sync();requestAnimationFrame(fit)}}
+ nav.addEventListener('click',e=>{const x=e.target.closest('[data-view-choice]');if(x)view(x.dataset.viewChoice)});
+ // Existing generate handler updates current and status. Switch only on success.
+ let beforeGenerate;generate.addEventListener('click',()=>{beforeGenerate=current?.id},true);generate.addEventListener('click',()=>{if(!dirty&&current&&current.id!==beforeGenerate)view('preview')});
+ // Existing history/set pathways may generate a new sheet. Show it when dialog closes.
+ for(const dialogId of ['historyDialog','setDialog']){const d=by(dialogId);if(d){let before;d.addEventListener('close',()=>{if(current?.id!==before)view('preview')});new MutationObserver(()=>{if(d.open)before=current?.id}).observe(d,{attributes:true,attributeFilter:['open']})}}
+ window.addEventListener('resize',fit);
+ window.visualViewport?.addEventListener('resize',fit);
+ document.fonts?.ready.then(()=>requestAnimationFrame(fit));
+ new ResizeObserver(()=>requestAnimationFrame(fit)).observe($q('.stage'));
+ sync();setStep(1);requestAnimationFrame(fit);
+})();
 </script></body></html>
