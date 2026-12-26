@@ -818,7 +818,7 @@
  }
 }
 </style><style id="phonePaperRule"></style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.17.5</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.17.6</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -2597,6 +2597,225 @@ b175Append("soc-6-modern-people",[{"type":"social","question":"坂本龍馬が�
 b175Append("soc-6-politics",[{"type":"social","question":"国会が法律の案を審議するのは何のためですか。","answer":"内容や影響を検討するため","explain":"法律案について議論します。","source":"politics"},{"type":"social","question":"内閣の仕事を調べるとき、どんな資料を使うとよいですか。","answer":"内閣が公表する資料など","explain":"公的な資料は制度を知る手がかりです。","source":"politics"},{"type":"social","question":"裁判所が法律に基づいて判断することは、何を守ることにつながりますか。","answer":"人々の権利や法の支配","explain":"公正な判断が重要です。","source":"politics"},{"type":"social","question":"三権分立で権限を分けるのは何のためですか。","answer":"一つの機関に権力が集中するのを防ぐため","explain":"互いに抑制し合う制度です。","source":"politics"},{"type":"social","question":"国会の議論を公開することは、国民にどんな利点がありますか。","answer":"政治の内容を知ることができる","explain":"政治を知る機会につながります。","source":"politics"}]);
 b175Append("soc-6-constitution",[{"type":"social","question":"地域の公共施設がどのように利用されているか調べる資料の例を一つ。","answer":"自治体の利用案内や事業報告など","explain":"公的な資料から地域の取り組みを調べられます。","source":"constitution"},{"type":"social","question":"人々の意見が異なるとき、互いの人権を尊重するにはどんな態度が大切ですか。","answer":"相手の考えを聞き、尊重する","explain":"一人一人の尊厳を大切にする考え方です。","source":"constitution"},{"type":"social","question":"選挙の前に候補者の考えを調べるのはなぜですか。","answer":"自分で判断して投票するため","explain":"政治へ参加するための情報です。","source":"constitution"},{"type":"social","question":"社会の課題について複数の資料を読むのは何のためですか。","answer":"さまざまな考えを知り自分で判断するため","explain":"多角的な視点で考えることにつながります。","source":"constitution"},{"type":"social","question":"地域の人が公共施設の利用について意見を伝える利点は何ですか。","answer":"地域の課題や要望が行政に伝わる","explain":"住民の意見を考える機会につながります。","source":"constitution"}]);
 b175Append("soc-6-world",[{"type":"social","question":"国や地域によって食文化が異なることを学ぶとき、大切な態度は何ですか。","answer":"違いを理解し尊重すること","explain":"相互理解が国際交流の土台です。","source":"course"},{"type":"social","question":"国際協力で複数の国が情報を共有するのはなぜですか。","answer":"共通の課題に協力して取り組むため","explain":"国境を越える課題には連携が役立ちます。","source":"course"},{"type":"social","question":"外国の学校と交流する際、相手の言語を学ぶことにはどんな良さがありますか。","answer":"互いの文化や考えを理解しやすくなる","explain":"交流を通じて相互理解を深められます。","source":"course"},{"type":"social","question":"世界の環境問題について調べるとき、地図や統計を使う利点は何ですか。","answer":"地域による違いや変化を読み取れる","explain":"資料から課題を多面的に考えます。","source":"course"},{"type":"social","question":"世界の子どもたちの生活を比べる際、大切にしたいことを一つ。","answer":"生活の背景や地域の違いを尊重する","explain":"一つの事例だけで全体を判断しないことが大切です。","source":"course"}]);
+// Ver.1.17.6: append new questions, correct same-denominator answer notation,
+// and retain all original question IDs while spreading equivalent questions across sheets.
+const bank176Added={},bank176Corrections=[],bank176Semantic={};
+function b176Append(id,rows){
+ const pool=b174Unit(id).get()[0];
+ const f=q=>q.task||q.question||q.stimulus;
+ const seen=new Set(pool.map(f));
+ let count=0;
+ for(const q of rows){
+  if(seen.has(f(q)))continue;
+  seen.add(f(q));pool.push({...q,id:id+'-b176-'+count++});
+ }
+ bank176Added[id]=(bank176Added[id]||0)+count;
+}
+function b176Word(g,key,rows){
+ const id='word-'+g+'-'+key,u=b174Unit(id);
+ b176Append(id,rows.map(d=>{const answer=wpShow(wpValue(d.e),d.format);return {type:'word',grade:g,kind:key,section:u.section,difficulty:u.difficulty,...d,answer,equation:wpFormula(d.e)+' = '+answer};}));
+}
+{
+ const a=[],b=[],c=[],d=[],e=[],f=[];
+ for(let x=1;x<=8;x++)for(let y=1;y<=9-x;y++){
+  a.push(wpStory('あかい おりがみが '+(10*x)+'まい、あおい おりがみが '+(10*y)+'まい あります。あわせて なんまい ですか。',wpAdd(10*x,10*y),'まい'));
+  a.push(wpStory('まめが '+(10*(x+y))+'こ あります。'+(10*x)+'こ つかうと、のこりは なんこ ですか。',wpSub(10*(x+y),10*x),'こ'));
+ }
+ for(let price=20;price<=90;price+=10)for(let n=2;n<=9;n++){
+  b.push(wpStory('1まい '+price+'円の はがきを '+n+'まい 買います。代金は 何円ですか。',wpMul(price,n),'円'));
+  b.push(wpStory('1こ '+price+'円の けしゴムを '+n+'こ 買います。代金は 何円ですか。',wpMul(price,n),'円'));
+ }
+ for(let n=12;n<=60;n+=3)for(const k of [10,100]){
+  c.push(wpStory('ある町の広場に'+n+'本の木があります。となりの町にはその'+k+'倍の木があります。となりの町には何本ありますか。',wpMul(n,k),'本'));
+  c.push(wpStory('シールが'+(n*k)+'枚あります。これは元の数の'+k+'倍です。元の数は何枚ですか。',wpDiv(n*k,k),'枚'));
+ }
+ for(let n=2;n<=25;n++){
+  d.push(wpStory('教室のゆかの面積は'+n+'m²です。何cm²ですか。',wpMul(n,10000),'cm²'));
+  d.push(wpStory('花だんの面積は'+(n*10000)+'cm²です。何m²ですか。',wpDiv(n*10000,10000),'m²'));
+  d.push(wpStory('面積が'+n+'m²の花だんと、面積が'+(n*5000)+'cm²の花だんがあります。合わせて何cm²ですか。',wpAdd(wpMul(n,10000),n*5000),'cm²'));
+ }
+ const gcd=(a,b)=>b?gcd(b,a%b):a;
+ for(let x=2;x<=9;x++)for(let y=x+1;y<=12;y++){
+  const g=gcd(x,y);
+  e.push(wpStory('今日、2つの係の当番が重なりました。一方は'+x+'日ごと、もう一方は'+y+'日ごとです。次に重なるのは何日後ですか。',wpMul(wpDiv(x,g),y),'日'));
+  e.push(wpStory('2台の機械が同時に合図を出しました。片方は'+x+'分ごと、もう片方は'+y+'分ごとです。次に同時に合図するのは何分後ですか。',wpMul(wpDiv(x,g),y),'分'));
+ }
+ for(let x=2;x<=9;x++)for(let y=2;y<=9;y++){
+  f.push(wpStory('色のちがう'+x+'本のペンと'+y+'種類のノートから、それぞれ1つを選びます。選び方は何通りありますか。',wpMul(x,y),'通り'));
+  f.push(wpStory('入口から広場までの道は'+x+'本、広場から出口までの道は'+y+'本あります。広場を通る行き方は何通りですか。',wpMul(x,y),'通り'));
+ }
+ b176Word(1,'tens',a);b176Word(2,'money',b);b176Word(3,'tenfold',c);b176Word(4,'area-units',d);b176Word(5,'common-multiple',e);b176Word(6,'permutation-pairs',f);
+}
+for(const k of ['frac-add','frac-sub']){
+ const pool=b174Unit('word-3-'+k).get()[0];
+ for(const q of pool){
+  if(q.format!=='fraction'||!q.id.includes('-b175-'))continue;
+  const [a,d]=q.e[1].split('/').map(Number),[b,d2]=q.e[2].split('/').map(Number);
+  if(d!==d2)continue;
+  const n=k==='frac-add'?a+b:a-b,answer=n===0?'0':n===d?'1':wpFr(n,d);
+  if(q.answer!==answer){bank176Corrections.push({id:q.id,before:q.answer,after:answer});q.answer=answer;q.equation=wpFormula(q.e)+' = '+answer;}
+ }
+}
+function b176Reading(g,rows){b176Append('jp-'+g+'-rd-main',rows.map(([stimulus,answer,b,c])=>({type:'reading',grade:g,stimulus,prompt:g<=2?'いちばん 大じな ことは？':g===3?'この文で一番大切なことは？':'この文で最も伝えたいことは？',answer,format:'choice',choices:[answer,b,c]})));}
+b176Reading(1,[
+ ['つくえの 上に ほんが あります。よんだら、もとの ところに もどします。','ほんを かたづける','ほんを かう','ほんを かく'],
+ ['てを あらった あと、きれいな ぬので ふきます。てが ぬれた ままに ならない ように します。','てを ふく','てを ぬらす','ぬのを あらう'],
+ ['みんなで おもちゃを つかいます。おわったら、つぎの 人に わたします。','じゅんばんに つかう','ひとりで つかう','おもちゃを かくす']
+]);
+b176Reading(2,[
+ ['工作の 前に、つかう どうぐを つくえに そろえます。と中で さがさなくて すみます。','どうぐを 先に そろえる','工作を 早く やめる','つくえを かえる'],
+ ['まちの 地図に、見つけた 花の ばしょを 書きました。あとで その ばしょに 行きやすく なりました。','地図に ばしょを 書く','花を ぜんぶ つむ','地図を 新しく 買う'],
+ ['雨の 日は、ろうかを ゆっくり 歩きます。ぬれた ゆかで すべらない ように します。','雨の 日は ゆっくり 歩く','雨の 日は ろうかを 走る','ゆかを 水で ぬらす']
+]);
+b176Reading(3,[
+ ['同じ本を読んでも、心にのこる場面は人によってちがう。友だちの感想を聞くと、新しい楽しみ方に気づくことがある。','ほかの人の感想から学ぶ','同じ感想だけを読む','本の題名だけを見る'],
+ ['かんさつのきろくには、見た日と場所も書く。後で見直したとき、何がかわったのかをくらべやすくなる。','日と場所もきろくする','場所を毎日かえる','きろくをすぐに消す'],
+ ['遠くの人に道を知らせるときは、曲がる場所の目じるしをつたえる。道の名前だけでは分かりにくいことがある。','道の目じるしもつたえる','道の長さだけをつたえる','目じるしをなくす']
+]);
+b176Reading(4,[
+ ['同じ場所でも、あさと夕方では人の動きが変わる。町のようすを調べるときは、時間を変えて観察するとよい。','時間を変えて町を観察する','あさだけ町を観察する','人の数をいつも同じにする'],
+ ['読んだ本の内ようを友達に伝えるため、心に残った場面とその理由を書いた。理由があると、感想がよりよく伝わる。','感想には理由もそえる','場面の名前を変える','本の長さだけを知らせる'],
+ ['作った物を使ってみると、作る前には気づかなかった使いにくさが分かる。試して直すことで、よりよい物になる。','使って試し、直す','初めから完成と決める','使う前にすてる']
+]);
+b176Reading(5,[
+ ['同じ量の雨でも、短時間に集中してふる場合と長い時間に分かれてふる場合では、川の水の増え方がちがう。量だけでなくふり方にも注目したい。','雨の量とふり方の両方に注目する','雨の量だけで判断する','川の長さだけを調べる'],
+ ['数人の意見だけでは、全体の考えを正しくつかめないことがある。調査では、どのような人から回答を集めたかも確かめたい。','回答した人の特ちょうも確かめる','回答の数を減らす','一人の意見を全体の意見とする'],
+ ['図書室の本を分類してならべると、必要な本が見つかりやすい。分け方を共同で決めておくことも大切である。','本の分け方を共有する','本をすべて同じ場所に置く','本の数だけを知らせる']
+]);
+b176Reading(6,[
+ ['ある対さくを評価するとき、実しした直後の変化だけでは十分でない。長い期間の変化も追うと、対さくの効果をより正確に考えられる。','短期と長期の変化から評価する','直後の変化だけで評価する','対さくを実ししない'],
+ ['異なる資料を比べるときは、調査時期や対象が同じかを確かめる必要がある。条件が異なるまま数値だけを比べると、誤った判断につながることがある。','資料を比べる条件を確認する','数値の大小だけで判断する','調査時期を無視する'],
+ ['地域の課題を解決する案を考えるとき、実現に必要な費用や人手も調べる。提案の良さと実現の可能性を合わせて検討したい。','提案の良さと実現性を考える','最も費用の高い案を選ぶ','必要な人手を考えない']
+]);
+function b176Social(id,rows,source='course'){b176Append(id,rows.map(([question,answer,explain])=>({type:'social',question,answer,explain,source})));}
+b176Social('soc-3-shop-work',[
+ ['店の人が売れ残りそうな品物を調べる理由は？','仕入れる数を見直すため','売れ行きに合わせた仕入れができる。'],
+ ['店の入口に買い物かごを置くのはなぜ？','客が品物を運びやすくするため','店内で買う物をまとめられる。'],
+ ['同じ店で午前と夕方の客の数を記録すると何が分かる？','時間帯による客の数のちがい','人が多い時間を見つけられる。'],
+ ['店員がしょう品の期限をたしかめるのはなぜ？','安全に買えるようにするため','品物を管理する仕事の一つ。'],
+ ['店で車いすの人も通れるように通路を広くするのはなぜ？','だれもが買い物しやすくするため','さまざまな人の利用を考えた工夫。']
+]);
+b176Social('soc-4-waste-cycle',[
+ ['まだ使える服を知り合いにゆずることは、3Rのどれ？','リユース','製品をそのまま再使用する。'],
+ ['水とうを持って行き、使い捨ての容器を買わないことは、3Rのどれ？','リデュース','ごみになる物を減らす。'],
+ ['資源を集める日に雨が降るとき、出し方をどう確かめるとよい？','自治体の案内を確認する','地域によって収集の決まりが異なる。'],
+ ['焼却施設と最終処分場を地図で調べるとき、どんな関係に注目するとよい？','焼却後の灰の運び先','処理のあともごみの流れは続く。'],
+ ['家庭のごみを減らした効果を調べるなら、取り組みの前と後の何を比べる？','ごみの量','同じ期間の量を比べると変化が分かる。']
+]);
+b176Social('soc-5-rice-season',[
+ ['田に苗を植える前に、種もみを選ぶのは何のため？','よく育つ苗を用意するため','苗づくりは米づくりの準備の一つ。'],
+ ['稲の穂が実った後、収穫する日を決めるとき何を観察する？','稲の実り具合や天気','収穫時期は稲や天候の状態によって決める。'],
+ ['米を保管する倉庫で温度やしつ度を管理するのはなぜ？','品質を保つため','出荷まで品質を保つ工夫。'],
+ ['米づくりで使う機械を調べるとき、人の作業と比べると何が分かる？','機械が作業を助ける役割','作業に必要な時間や労力に注目する。'],
+ ['農家が収穫量を毎年記録することにはどんな利点がある？','次の年の栽培計画に役立つ','天候や栽培方法と収穫量の関係を考えられる。']
+]);
+b176Social('soc-6-local-government',[
+ ['市の図書館の利用者数を調べることは、どんな計画に役立つ？','施設の利用に合わせた整備計画','住民の利用状況は計画を考える材料。'],
+ ['市の広報紙で公共工事について調べるとき、工事の場所のほかに何を確かめる？','工事の目的や期間','事業の目的と生活への影響を考える。'],
+ ['公園の使い方について異なる意見がある場合、何を聞くとよい？','それぞれの意見の理由','立場による考え方の違いを理解する。'],
+ ['地域の人口が変化すると、公共施設の計画にどんな影響が考えられる？','必要な施設の種類や規模が変わる','人口構成や利用者数に応じて考える。'],
+ ['地域の課題を市に伝える前、写真や地図を用意するとどんな利点がある？','課題の場所や状況を具体的に伝えられる','根拠を示すと状況が伝わりやすい。']
+]);
+{
+ const id='soc-5-food-rate',pool=b174Unit(id).get()[0];
+ // The original seven-question pool uses official 2023 data, not simulated numbers.
+ const q=pool.find(q=>q.id===id+'-q06');
+ if(q){bank176Corrections.push({id:q.id,before:q.answer,after:'24ポイント'});q.question='国産と海外に由来する割合の差は何ポイントですか。';q.answer='24ポイント';}
+ b176Append(id,[
+ ['この資料で示される2つの割合を合わせると何%ですか。','100%','全体を100%として表す。'],
+ ['この資料が示しているのは何年度の割合ですか。','2023年度','資料の題名から読み取る。'],
+ ['この資料だけで米の品目別自給率が分かりますか。','分からない','食料全体の供給熱量の割合であり、品目別ではない。'],
+ ['国産の割合は全体の半分より大きいですか、小さいですか。','小さい','38%は50%より小さい。'],
+ ['この資料が表しているのは、食料の重さと供給熱量のどちらに基づく割合ですか。','供給熱量','カロリーベースは熱量を基準とする。']
+ ].map(([question,answer,explain])=>({type:'social',question,answer,explain,statKey:'food',source:'food'})));
+}
+function b176Science(id,rows){b176Append(id,rows.map(([question,answer,explain])=>({type:'science',question,answer,explain})));}
+b176Science('sci-3-magnet',[
+ ['じしゃくにつく物を調べるとき、ガラスと鉄のうち鉄だけがついた。このことから、すべての物がつくといえる？','いえない','物によってつくかどうかが異なる。'],
+ ['じしゃくの両はしとまん中で鉄を引く力を比べるには、同じ鉄の物を使う？','使う','場所だけを変えて比べる。'],
+ ['じしゃくに近づけると動いた鉄のクリップは、力を受けたといえる？','いえる','ふれなくても鉄を引く力がはたらく。']
+]);
+b176Science('sci-3-sound',[
+ ['音を出している物のふるえをたしかめるには、目で見るほかにどんな方法がある？','手でそっとふれる','安全な物のふるえを感じて調べられる。'],
+ ['たいこを同じ強さでたたき、音を聞く場所を変えるとき、何を比べている？','聞く場所による音の聞こえ方','たたき方はそろえて比べる。'],
+ ['糸電話を工夫したら声が伝わった。声が伝わるとき糸に何が伝わっている？','ふるえ','音を出す物のふるえが伝わる。']
+]);
+b176Science('sci-4-temperature',[
+ ['午前9時から午後2時までは何時間ありますか。','5時間','9時から14時までの差。'],
+ ['この図で午後4時の気温は25℃より高いですか、低いですか。','低い','午後4時は22℃。'],
+ ['気温の変化を記録する表には気温以外に何を書きますか。','測った時こく','時こくと気温を組み合わせて記録する。']
+]);
+b176Science('sci-4-states',[
+ ['氷が入った容器の外側に水てきがついた。外側の水は主にどこから来た？','空気中の水じょう気','空気中の水じょう気が冷えて水になる。'],
+ ['同じ量の水を皿と細長い容器に入れ、同じ場所に置く。水の減り方のちがいを調べるには、何をそろえる？','置く時間','同じ時間で水の量を比べる。'],
+ ['水をこおらせた後、ふたをした容器の中で全てとかした。水の重さはもとの重さとどうなる？','同じ','出入りがなければ状態が変化しても重さは変わらない。']
+]);
+b176Science('sci-5-pendulum',[
+ ['ふりこを長くする実験で、何往復分の時間を測るかもそろえる理由は？','同じ条件で時間を比べるため','往復数が異なるとそのまま比較できない。'],
+ ['1往復に2秒かかるふりこが5往復する時間は何秒？','10秒','2秒×5回。'],
+ ['一度だけ測った時間が他の測定値と大きくちがった。次に何をするとよい？','同じ条件で再び測る','測り方や条件を確認して結果を確かめる。']
+]);
+b176Science('sci-5-growth',[
+ ['植物の成長を高さだけでなく葉の数でも調べる理由は？','成長のようすを別の面から確かめるため','高さと葉の数は別の観察項目。'],
+ ['肥料の効果を調べる鉢で、置く場所も変えてしまった。肥料だけの効果といえる？','いえない','ほかの条件が影響することがある。'],
+ ['植物の高さを毎日測るとき、ものさしを当てる位置をそろえる理由は？','測り方による差をなくすため','同じ基準で比べることが必要。']
+]);
+b176Science('sci-6-electricity',[
+ ['音が鳴る電子ブザーは、電気を主に何に変えて利用している？','音','電気を音に変える例。'],
+ ['電気を利用する器具を使う時間が短くなると、同じ器具で使う電気の量はどうなる？','少なくなる','同じ電力なら使用時間に応じて電力量が変わる。'],
+ ['発電機を同じ速さで回し、接続する器具を変える実験では、何によるちがいを調べている？','器具のちがい','発電機の回し方をそろえる。']
+]);
+b176Science('sci-6-lever',[
+ ['支点から同じ距離の左右におもりをつるしてつり合った。左右のおもりの重さの関係は？','等しい','距離が同じなら重さが等しいとつり合う。'],
+ ['同じ重さのおもりを右側で支点から遠ざけると、右のかたむけるはたらきはどうなる？','大きくなる','重さと支点からの距離の積が増える。'],
+ ['てこのつり合いを調べる前、何もつるしていないときの棒の状態をどうする？','水平にする','基準となる状態を整える。']
+]);
+function b176Group(id,ids){const pool=b174Unit(id).get()[0],key=id+'-semantic-'+ids[0];for(const s of ids){const q=pool.find(q=>q.id===id+'-'+s);if(!q)throw Error(id+' '+s);bank176Semantic[q.id]=key;}}
+b176Group('sci-3-magnet',['q02','q03','bank173-02']);
+b176Group('sci-3-magnet',['q04','b174-16']);
+b176Group('sci-3-sound',['q01','q02']);
+b176Group('sci-3-sound',['q03','b174-17']);
+b176Group('sci-4-skeleton',['q01','bank173-01']);
+b176Group('sci-4-temperature',['bank173-01','b174-15']);
+b176Group('sci-4-heat',['q03','bank173-02','b174-16']);
+b176Group('sci-4-states',['q08','b174-15']);
+b176Group('sci-5-growth',['q03','b174-15']);
+b176Group('sci-5-pendulum',['q02','b174-15']);
+b176Group('sci-6-combust',['bank173-03','b174-17']);
+b176Group('sci-6-breathing',['bank173-03','b174-16']);
+b176Group('sci-6-digest',['q05','b174-16']);
+b176Group('sci-6-circulation',['q04','b174-17']);
+b176Group('sci-6-lever',['q06','b174-16']);
+b176Group('sci-6-liquids',['q02','b174-16']);
+b176Group('sci-6-electricity',['q01','bank173-01','b174-15']);
+b176Group('soc-5-food-rate',['q01','q05']);
+b176Group('soc-5-food-rate',['q07','b176-4']);
+const b176Semantic=q=>bank176Semantic[q.id]||q.id;
+// For audited single-pool material units, prioritize distinct learning targets
+// without removing IDs or discarding unused variants. Reuse only at a cycle boundary.
+function bank176MaterialPages(pool,count,n,recent){
+ let unused=bank174Order(pool,recent),pages=[];
+ for(let p=0;p<count;p++){
+  const page=[],seen=new Set(),ids=new Set();
+  while(page.length<n){
+   if(!unused.length)unused=bank174Order(pool.filter(q=>!ids.has(q.id)),recent);
+   const counts=new Map();
+   for(const q of unused){const k=b176Semantic(q);counts.set(k,(counts.get(k)||0)+1);}
+   let best=-1,score=-Infinity;
+   for(let i=0;i<unused.length;i++){
+    const q=unused[i],k=b176Semantic(q);
+    if(ids.has(q.id))continue;
+    const s=(seen.has(k)?0:10000)+(counts.get(k)||0)*10-(recent.has(q.id)?100:0);
+    if(s>score){score=s;best=i;}
+   }
+   if(best<0)throw Error('出題条件を確認してください。');
+   const q=unused.splice(best,1)[0];page.push(q);seen.add(b176Semantic(q));ids.add(q.id);
+  }
+  pages.push(shuffle(page));
+ }
+ return pages;
+}
+
 const unitById=Object.fromEntries(units.map(u=>[u.id,u]));
 const jpCounts=u=>u?.counts||KANJI_COUNTS;
 function shuffle(xs){let arr=xs.slice();for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
@@ -3579,9 +3798,10 @@ const SOC_PLACE_NAMES=['公園','図書館','郵便局','交番','病院','駅',
 function socMakePages(unit,count,n,recent=new Set()){
  if(!unit.counts.includes(n))throw Error('社会科の問題数を選び直してください。');
  const pool=unit.get()[0];if(pool.length<n)throw Error('問題数が多すぎます。');
+ const semanticPages=pool.some(q=>bank176Semantic[q.id])?bank176MaterialPages(pool,count,n,recent):null;
  let unused=bank174Order(pool,recent),pages=[];
  for(let i=0;i<count;i++){
-   let page=unused.splice(0,n);
+   let page=semanticPages?semanticPages[i]:unused.splice(0,n);
    if(page.length<n){
      const used=new Set(page.map(q=>q.id));
      unused=shuffle(pool.filter(q=>!used.has(q.id)));
