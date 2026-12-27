@@ -1460,8 +1460,27 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
   body[data-print-ui] .heading-row>#c19QuickMix{grid-column:1/-1}
  }
 }
+</style><style id="mixedPrint1232-style">
+/* Ver.1.23.2: a mixed tray is one print job, even with diagrams or tables.
+   The native fallback uses the same portrait A4 sheet for every page.
+   Landscape content is rotated in its entirety rather than clipped/reflowed. */
+@media print{
+ body.phone-print-view.phone-mixed-print #printArea .phone-print-page,
+ body.phone-print-view.phone-mixed-print #printArea .phone-print-page[data-landscape="true"]{
+  width:196mm!important;height:273mm!important;margin:0 auto!important;
+  break-inside:avoid!important;page-break-inside:avoid!important;
+  break-after:auto!important;page-break-after:auto!important;page:auto!important;
+ }
+ body.phone-print-view.phone-mixed-print #printArea .phone-print-page>.sheet{
+  left:3.5mm!important;top:2.85mm!important;transform:scale(.9)!important;
+  transform-origin:top left!important;
+ }
+ body.phone-print-view.phone-mixed-print #printArea .phone-print-page[data-landscape="true"]>.sheet{
+  left:192.5mm!important;top:2.85mm!important;transform:rotate(90deg) scale(.9)!important;
+ }
+}
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.23.1</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.23.2</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -1487,8 +1506,8 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
     <a id="phonePdfOpen" class="hidden" target="_blank" rel="noopener">PDFを開く</a>
     <a id="phonePdfDownload" class="hidden" download>PDFを保存</a>
     <button id="phonePdfShare" class="hidden">PDFを共有・印刷</button>
-    <button id="phoneBrowserPrint" class="hidden">ブラウザ印刷（予備・白紙が入る場合あり）</button>
-    <details id="phonePrintHelp"><summary>印刷画面が開かない場合</summary><p>iPhone／iPad：算数の計算・国語のプリントは「A4 PDFを作成（白紙対策）」からPDFを開き、PDFの共有メニューで「プリント」を選んでください。アプリのWebページを直接印刷すると白紙が入る場合があります。Android：Chromeのメニューから「共有」→「印刷」を選びます。アプリ表示で利用できない場合は、SafariまたはChromeで開いてプリントを作成してください。用紙はA4を選びます。</p></details>
+    <button id="phoneBrowserPrint" class="hidden">ブラウザ印刷（予備）</button>
+    <details id="phonePrintHelp"><summary>印刷画面が開かない場合</summary><p>iPhone／iPad：PDFを作成できる場合はPDFを開き、共有メニューで「プリント」を選んでください。縦横混在で図表等が入る場合はA4縦にそろえて一括印刷します（横の教材は用紙上で90度回転）。ブラウザ印刷では用紙サイズをA4縦にし、白紙やはみ出しがないか印刷プレビューで確認してください。Android：Chromeのメニューから「共有」→「印刷」を選びます。アプリ表示で利用できない場合は、SafariまたはChromeで開いてプリントを作成してください。用紙はA4を選びます。</p></details>
   </div>
 </section>
 <div id="printArea" class="print-area"></div><div class="print-font-warning">印刷用書体を読み込み中です。画面に戻って「印刷・PDF保存」が有効になってから印刷してください。</div>
@@ -5498,8 +5517,8 @@ function recDecorateSheet(sheet,set){const focus=set.reviewFocus;if(!focus)retur
 function recBindings(){const openGrade=()=>recOpen('grade',true);$('recordBtn').onclick=()=>recOpen('calendar');$('gradePageBtn').onclick=openGrade;document.querySelectorAll('[data-rec-tab]').forEach(b=>b.onclick=()=>{recNotice('');recShowTab(b.dataset.recTab);});$('recSource').onchange=()=>{recReturn=null;const s=recSources.find(r=>r.id===$('recSource').value),p=recSourceInfo(s,s?.saved?.pageIndex||0);if(p)recPersonOptions(p.personId);recFillPages(0);};$('recPage').onchange=()=>{recDraft=recSourceInfo(recSources.find(r=>r.id===$('recSource').value),+$('recPage').value);$('recSourceTitle').textContent=recDraft?recDraft.title+' · '+recDraft.total+'問':'';recResetGrade();};$('recDate').onchange=()=>{recNotice('');recResetGrade();};$('recPerson').onchange=()=>{recNotice('');recDayPage=recUnitPage=recReviewPage=0;recResetGrade();recShowTab(recTab);};$('recMethod').onchange=()=>{if($('recMethod').value==='score')$('recScore').value=recDraft?recDraft.total-recDraft.misses.size:'';recRenderScore();};$('recScore').oninput=recRenderScore;$('recClearNumbers').onclick=()=>{recDraft?.misses.clear();recRenderNumbers();};$('recNumPrev').onclick=()=>{recNumPage--;recRenderNumbers();};$('recNumNext').onclick=()=>{recNumPage++;recRenderNumbers();};$('recSave').onclick=recSaveGrade;$('recShowSheet').onclick=recOpenSheetForCheck;$('recMonthPrev').onclick=()=>recMonthOffset(-1);$('recMonthNext').onclick=()=>recMonthOffset(1);$('recDayPrev').onclick=()=>{recDayPage--;recRenderCalendar();};$('recDayNext').onclick=()=>{recDayPage++;recRenderCalendar();};$('recMetric').onchange=recRenderGrowth;fillOpts($('recUnitSubject'),[['all','全教科'],...Object.entries(SET_DOMAINS)],'all');$('recUnitSubject').onchange=$('recUnitSort').onchange=()=>{recUnitPage=0;recRenderUnits();};$('recUnitPrev').onclick=()=>{recUnitPage--;recRenderUnits();};$('recUnitNext').onclick=()=>{recUnitPage++;recRenderUnits();};$('recReviewFilter').onchange=()=>{recReviewPage=0;recRenderReview();};$('recReviewPrev').onclick=()=>{recReviewPage--;recRenderReview();};$('recReviewNext').onclick=()=>{recReviewPage++;recRenderReview();};window.addEventListener('resize',()=>{if($('recordDialog').open)recShowTab(recTab);});}
 
 
-// Mobile print: group portrait/landscape independently so mobile print systems
-// that do not support mixed paper orientation get a uniform A4 print job.
+// Print tray: mixed is always available regardless of worksheet PDF support.
+// Native fallback rotates the whole landscape sheet in a portrait A4 job.
 let phonePrintOpen=false,phonePrintScroll=0,phonePageMeta=[];
 const appleTouchPrint=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(appleTouchPrint())document.documentElement.classList.add('apple-print-safe');
@@ -5516,6 +5535,7 @@ function renderPhonePrint(){
  if(!phonePrintOpen||!current)return;
  clearSafePrint();$('phonePdfStatus').textContent='';
  const selected=$('phonePrintMode').value,mixed=$('phoneOrientation').value==='mixed',landscape=$('phoneOrientation').value==='landscape';
+ document.body.classList.toggle('phone-mixed-print',mixed);
  const indexes=phonePageMeta.filter(p=>mixed||p.landscape===landscape).map(p=>p.index);
  const area=$('printArea'),frag=document.createDocumentFragment();
  const answers=selected==='both'?[false,true]:[selected==='answer'];
@@ -5526,11 +5546,14 @@ function renderPhonePrint(){
  area.replaceChildren(frag);
  const total=indexes.length*answers.length,other=phonePageMeta.length-indexes.length;
  $('phonePrintSummary').textContent='A4'+(mixed?'縦・横混在':landscape?'横':'縦')+' · '+total+'枚（印刷時は余白を確保）'+(other?'（別の向きの'+other*answers.length+'枚は用紙を切り替えて印刷）':'');
- $('phonePaperRule').textContent=mixed?'':'@page { size: A4 '+(landscape?'landscape':'portrait')+'; margin: 7mm; }';
+ // A single portrait paper definition also covers mixed native printing.
+ $('phonePaperRule').textContent='@page { size: A4 '+(!mixed&&landscape?'landscape':'portrait')+'; margin: 7mm; }';
  const fixed=(mixed||appleTouchPrint())&&canFixedPdf();
  if(fixed)$('phonePrintSummary').textContent+='　白紙防止のため、PDFを作成してから印刷してください。';
- $('phonePrintNow').textContent=fixed?'A4 PDFを作成（白紙対策）':'印刷・PDF保存';
- $('phoneBrowserPrint').classList.toggle('hidden',!fixed||mixed);
+ else if(mixed)$('phonePrintSummary').textContent+='　全枚数を一括印刷します（横のプリントはA4縦の用紙上で90度回転）。';
+ $('phonePrintNow').textContent=mixed?(fixed?'縦・横まとめてPDFを作成':'縦・横まとめて印刷・PDF保存'):(fixed?'A4 PDFを作成（白紙対策）':'印刷・PDF保存');
+ $('phoneBrowserPrint').textContent=mixed?'一括ブラウザ印刷（A4縦・横は自動回転）':'ブラウザ印刷（予備・白紙が入る場合あり）';
+ $('phoneBrowserPrint').classList.toggle('hidden',!fixed);
  $('phonePrintNow').disabled=!fontsReady||!total;
  sizePhonePages();
 }
@@ -5542,8 +5565,8 @@ function openPhonePrint(){
  const preferred=phonePageMeta[Math.min(actualPage(pageIndex),phonePageMeta.length-1)]?.landscape||false;
  const select=$('phoneOrientation');select.replaceChildren();
  for(const value of [false,true])if(phonePageMeta.some(p=>p.landscape===value))select.add(new Option(value?'A4 横':'A4 縦',value?'landscape':'portrait'));
- const mixedAllowed=!!current.customTray19&&phonePageMeta.some(p=>p.landscape)&&phonePageMeta.some(p=>!p.landscape)&&phonePageMeta.every(p=>fixedSheetType(makeSheet(current,p.index,false))!==null);
- if(mixedAllowed)select.add(new Option('A4 縦・横まとめてPDF','mixed'));
+ const mixedAllowed=!!current.customTray19&&phonePageMeta.some(p=>p.landscape)&&phonePageMeta.some(p=>!p.landscape);
+ if(mixedAllowed)select.add(new Option('A4 縦・横まとめて','mixed'));
  select.value=mixedAllowed?'mixed':preferred?'landscape':'portrait';
  $('phonePrintMode').value=mode==='both'?'both':mode==='answer'?'answer':'problem';
  phonePrintOpen=true;document.documentElement.classList.add('phone-print-view');document.body.classList.add('phone-print-view');
@@ -5552,7 +5575,7 @@ function openPhonePrint(){
 function closePhonePrint(){
  if(!phonePrintOpen)return;
  clearSafePrint();phonePrintOpen=false;phonePageMeta=[];$('phonePaperRule').textContent='';
- document.documentElement.classList.remove('phone-print-view');document.body.classList.remove('phone-print-view');
+ document.documentElement.classList.remove('phone-print-view');document.body.classList.remove('phone-print-view','phone-mixed-print');
  $('printArea').replaceChildren();renderPreview();window.scrollTo(0,phonePrintScroll);$('printBtn').focus({preventScroll:true});
 }
 $('phonePrintBack').onclick=closePhonePrint;
@@ -5740,7 +5763,7 @@ function createFixedPrintPdf(){
    const download=$('phonePdfDownload');download.href=safePrintUrl;download.download=safePrintFile.name;download.classList.remove('hidden');
    if(navigator.canShare?.({files:[safePrintFile]}))$('phonePdfShare').classList.remove('hidden');
    $('phonePdfStatus').textContent='A4 '+(images.some(x=>x.landscape)&&images.some(x=>!x.landscape)?'縦・横混在':images[0].landscape?'横':'縦')+'・'+images.length+'ページのPDFを作成しました。「PDFを開く」または「PDFを共有・印刷」を選んでください。';
-  }catch(e){console.error(e);$('phonePdfStatus').textContent=$('phoneOrientation').value==='mixed'?'PDFを作成できませんでした。用紙方向を切り替えて印刷してください。':'PDFを作成できませんでした。下の「ブラウザ印刷」をお試しください。';}
+  }catch(e){console.error(e);$('phonePdfStatus').textContent=$('phoneOrientation').value==='mixed'?'PDFを作成できませんでした。下の「一括ブラウザ印刷」で全枚数を印刷できます。':'PDFを作成できませんでした。下の「ブラウザ印刷」をお試しください。';}
   finally{if(job===safePrintSeq)button.disabled=false;}
  },0);
 }
@@ -5934,7 +5957,7 @@ $('subjects').addEventListener('click',e=>{
  rememberSubject();({op,unitId,questionsPerPage}=want==='kanji'?lastKanji:want==='decimal'?lastDecimal:want==='fraction'?lastFraction:want==='measure'?lastMeasure:want==='geometry'?lastGeometry:want==='angle'?lastAngle:want==='relation'?lastRelation:want==='data'?lastData:want==='word'?lastWord:want==='social'?lastSocial:want==='science'?lastScience:lastMath);
  renderSettings();markDirty();
 });
-$('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();if(domain==='kanji'&&b.dataset.jpOp){const g=Number(b.dataset.op.slice(-1));const kind=unitById[unitId].jpKind;unitId=(kind&&unitById['jp-'+g+'-'+kind])?'jp-'+g+'-'+kind:'kanji-g'+g;op='kanji';renderSettings();markDirty();return;}op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b&&!b.disabled){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{if($('unit').value==='__kanji_master__'){$('unit').value=unitId;openKanjiMaster();return;}unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('answerMode').onclick=()=>{mode='answer';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<previewCount()){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;if(phonePrintDevice()||current.customTray19&&current.pages.some((_,i)=>makeSheet(current,i,false).classList.contains('kanji-sheet'))&&current.pages.some((_,i)=>!makeSheet(current,i,false).classList.contains('kanji-sheet'))&&current.pages.every((_,i)=>fixedSheetType(makeSheet(current,i,false))!==null)){openPhonePrint();return;}preparePrint();window.print();};window.addEventListener('beforeprint',()=>{if(!phonePrintOpen)preparePrint();});window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);const activeBundle=setData.history.find(b=>b.id===setData.active&&isBundle(b));if(activeBundle){current=activeBundle;renderPreview();setStatus('前回の学習セットを表示しています。');}else if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
+$('ops').addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(!b)return;const domain=currentDomain();if(domain==='kanji'&&b.dataset.jpOp){const g=Number(b.dataset.op.slice(-1));const kind=unitById[unitId].jpKind;unitId=(kind&&unitById['jp-'+g+'-'+kind])?'jp-'+g+'-'+kind:'kanji-g'+g;op='kanji';renderSettings();markDirty();return;}op=b.dataset.op;unitId=units.find(u=>u.op===op&&domainOf(u)===domain).id;renderSettings();markDirty();});$('counts').addEventListener('click',e=>{let b=e.target.closest('[data-count]');if(b&&!b.disabled){count=+b.dataset.count;renderSettings();markDirty();}});$('questionCounts').addEventListener('click',e=>{let b=e.target.closest('[data-questions]');if(b&&!b.disabled){questionsPerPage=+b.dataset.questions;renderSettings();markDirty();}});$('unit').addEventListener('change',()=>{if($('unit').value==='__kanji_master__'){$('unit').value=unitId;openKanjiMaster();return;}unitId=$('unit').value;renderSettings();markDirty();});['person','printName','date','dateMode'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='dateMode')renderSettings();markDirty();}));$('generate').onclick=()=>createSet();$('problemMode').onclick=()=>{mode='problem';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('answerMode').onclick=()=>{mode='answer';pageIndex=Math.min(pageIndex,current.pages.length-1);renderPreview();};$('prev').onclick=()=>{if(pageIndex>0){pageIndex--;renderPreview();}};$('next').onclick=()=>{if(pageIndex+1<previewCount()){pageIndex++;renderPreview();}};$('printBtn').onclick=()=>{if(!fontsReady){if(fontLoadError)location.reload();return;}if(dirty&&!confirm('設定が変更されています。現在表示中のプリントを印刷しますか？'))return;if(phonePrintDevice()||current.customTray19&&current.pages.some((_,i)=>makeSheet(current,i,false).classList.contains('kanji-sheet'))&&current.pages.some((_,i)=>!makeSheet(current,i,false).classList.contains('kanji-sheet'))){openPhonePrint();return;}preparePrint();window.print();};window.addEventListener('beforeprint',()=>{if(!phonePrintOpen)preparePrint();});window.addEventListener('resize',scalePreview);if('ResizeObserver' in window){const observer=new ResizeObserver(()=>requestAnimationFrame(scalePreview));observer.observe(document.querySelector('.stage'));}$('peopleBtn').onclick=()=>{renderPeopleDialog();$('peopleDialog').showModal();};$('historyBtn').onclick=()=>{renderHistory();$('historyDialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('addPerson').onclick=()=>{let n=$('newName').value.trim();if(!n||data.people.some(p=>p.name===n)){$('nameNotice').textContent=n?'同じ名前が登録されています。':'名前を入力してください。';return;}let person={id:id(),name:n};data.people.push(person);persist();$('newName').value='';renderPeople(person.id);renderPeopleDialog();markDirty();};$('date').value=today();renderPeople(data.people[0]?.id);renderSettings();if(data.settings)applyConfig(data.settings);const activeBundle=setData.history.find(b=>b.id===setData.active&&isBundle(b));if(activeBundle){current=activeBundle;renderPreview();setStatus('前回の学習セットを表示しています。');}else if(data.history.length&&data.history[0].schema===1){current=data.history[0];applyConfig(current.config);renderPreview();setStatus('前回のプリントを表示しています。');}else createSet();
 loadPrintFonts();
 // Installable app shell; native Chrome install prompt when offered.
 let deferredInstall=null;
