@@ -1423,8 +1423,45 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
 }
 @media print{#review122Launcher{display:none!important}}
 </style>
-<link rel="stylesheet" href="camera123.css"></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.23</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<link rel="stylesheet" href="camera123.css"><style id="responsive1231-style">
+/* Ver.1.23.1: launcher rows are sized by their own available width.
+   The heading always occupies its own row; no print or record changes. */
+@media screen {
+ body[data-print-ui] .setup-scroll .heading-row{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(104px,calc((100% - 24px) / 5))),1fr));
+  align-items:stretch;justify-content:stretch;gap:6px;min-width:0;
+ }
+ body[data-print-ui] .heading-row>h2{
+  grid-column:1/-1;min-width:0;margin:0!important;line-height:1.25;
+  white-space:normal;word-break:keep-all;overflow-wrap:normal;
+ }
+ body[data-print-ui] .heading-row>:is(#plan20Launcher,#review122Launcher,#daily121Launcher,#cam123Launcher,#c19QuickMix){
+  min-width:0;max-width:100%;width:100%;min-height:44px;box-sizing:border-box;
+  padding:5px 4px;line-height:1.25;text-align:center;font-size:13px;
+  white-space:normal;word-break:keep-all;overflow-wrap:break-word;
+ }
+ /* 5 equal-priority actions: three across, then two wider actions.
+    Unlike flex wrapping, the title cannot be squeezed by the launchers. */
+ @media(max-width:599px) {
+  body[data-print-ui] .setup-scroll .heading-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  body[data-print-ui] .heading-row>:is(#plan20Launcher,#review122Launcher,#daily121Launcher,#cam123Launcher,#c19QuickMix){grid-column:span 2;font-size:12px}
+  body[data-print-ui] .heading-row>#cam123Launcher,
+  body[data-print-ui] .heading-row>#c19QuickMix{grid-column:span 3}
+  body[data-print-ui] .setup-scroll .heading-row>h2{font-size:18px!important;margin:0 0 1px!important}
+  body[data-print-ui] #familyPanel #dateMode{
+   width:140px;max-width:100%;min-height:38px;font-size:14px;padding-inline:6px;
+  }
+  body[data-print-ui] #familyPanel .date-controls{flex-wrap:wrap;min-width:0}
+  body[data-print-ui] #familyPanel .family-dates{gap:4px 6px;align-items:center}
+ }
+ @media(max-width:340px) {
+  body[data-print-ui] .setup-scroll .heading-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-print-ui] .heading-row>:is(#plan20Launcher,#review122Launcher,#daily121Launcher,#cam123Launcher,#c19QuickMix){grid-column:span 1;font-size:13px}
+  body[data-print-ui] .heading-row>#c19QuickMix{grid-column:1/-1}
+ }
+}
+</style></head><body>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.23.1</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
