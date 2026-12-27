@@ -1404,7 +1404,14 @@ body[data-print-ui] #peopleDialog[open]{width:min(600px,calc(100% - 20px));max-h
  @media(max-width:600px){.daily121-dialog{width:calc(100% - 12px);height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)}.daily121-dialog header,.daily121-dialog footer{padding:9px 10px}.daily121-body{padding:10px;gap:8px}.daily121-form{grid-template-columns:1fr 1fr;padding:9px;gap:8px}.daily121-actions{gap:5px}.daily121-actions button{font-size:12px;padding:4px;min-height:44px}.daily121-day{min-height:42px}.daily121-card p{font-size:13px}.daily121-calendar{padding:8px}}
 }
 @media print{#daily121Dialog,#daily121Launcher{display:none!important}}
-</style></head><body>
+</style><style id="daily1211ChoiceFit">
+/* Ver.1.21.1: fit the added daily-reading choices without changing legacy sheets. */
+.rd-sheet.rd-long .rd-qbody[data-daily-choice]{font-size:10.8pt;line-height:1.24}
+.rd-sheet.rd-long[data-grade="1"] .rd-qbody[data-daily-choice],.rd-sheet.rd-long[data-grade="2"] .rd-qbody[data-daily-choice]{font-size:11.5pt;line-height:1.28}
+.rd-sheet.rd-long[data-grade="5"] .rd-qbody[data-daily-choice],.rd-sheet.rd-long[data-grade="6"] .rd-qbody[data-daily-choice]{font-size:10.4pt;line-height:1.22}
+.rd-sheet.rd-long[data-grade="5"] .rd-qbody[data-daily-choice="dense"],.rd-sheet.rd-long[data-grade="6"] .rd-qbody[data-daily-choice="dense"]{font-size:10pt;line-height:1.18}
+</style>
+</head><body>
 <header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.21.1</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
@@ -4894,6 +4901,7 @@ function makeReadingSheet(set,index,answer=false){
   const item=el('div','rd-item'),qcol=el('div','rd-question'),no=el('span','kanji-number rd-number',String(i+1)),body=el('div','rd-qbody');
   if(q.stimulus)body.append(readText(el('p','rd-stimulus'),q.stimulus,g));
   const prompt=readText(el('p','rd-prompt'),q.prompt,g);body.append(prompt);
+  if(u.dailyReading&&q.dailyDay>30&&q.format==='choice'){const chars=q.prompt.length+(q.displayOrder||q.choices||[]).reduce((n,t)=>n+t.length+2,0);body.dataset.dailyChoice=chars>90?'dense':'normal';}
   if(q.displayOrder?.length){const opts=el('div','rd-options');for(const line of q.displayOrder)opts.append(readText(el('p'),line,g));body.append(opts);}
   qcol.append(no,body);item.append(qcol);
   const box=el('div','rd-answer');box.dataset.format=q.format;box.dataset.isAnswer=String(answer);box.dataset.long=String(q.format==='write'&&q.displayAnswer.length>23);
