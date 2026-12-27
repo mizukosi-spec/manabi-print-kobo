@@ -1,11 +1,11 @@
 'use strict';
 // Cache names are scoped to this app only, preserving other GitHub Pages apps.
 const CACHE_PREFIX='manabi-print-kobo-shell-';
-const CACHE=CACHE_PREFIX+'1.22';
+const CACHE=CACHE_PREFIX+'1.23';
 const ROOT=new URL(self.registration.scope);
 const INDEX=new URL('index.html',ROOT).href;
 const MASTER_ASSETS=['kanji-master/master.css','kanji-master/master.js',...Array.from({length:6},(_,i)=>['','b-','c-'].flatMap(v=>['a3','a4','write','key'].flatMap(k=>['pdf','webp'].map(e=>'kanji-master/g'+(i+1)+'/'+v+k+'.'+e)))).flat()];
-const ASSETS=['','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','Nunito-Regular.woff2','KleeOne-Regular.woff2','Nunito-Regular-OFL.txt','KleeOne-Regular-OFL.txt',...MASTER_ASSETS].map(p=>new URL(p,ROOT).href);
+const ASSETS=['','index.html','camera123.css','camera123-qr.js','camera123-model.js','camera123.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','Nunito-Regular.woff2','KleeOne-Regular.woff2','Nunito-Regular-OFL.txt','KleeOne-Regular-OFL.txt',...MASTER_ASSETS].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting();})());
 });

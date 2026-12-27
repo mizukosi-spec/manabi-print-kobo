@@ -1423,8 +1423,8 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
 }
 @media print{#review122Launcher{display:none!important}}
 </style>
-</head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.22</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<link rel="stylesheet" href="camera123.css"></head><body>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.23</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -6758,4 +6758,4 @@ $('daily121Make').onclick=()=>{try{const root=getRoot();applyConfig(root.config)
 $('daily121Send').onclick=()=>{try{c19Data=dailyTrayState();if(dailyTrayHas(person(),grade(),date()))throw Error('この日・学年・利用者の教材はトレイにあります。');c19AddTray(getRoot());trayLabels();say('印刷トレイに1枚追加しました。');draw();}catch(e){say(e.message);}};
 $('daily121TrayView').onclick=()=>{dialog.close();$('homeTrayView').click();};
 })();
-</script></body></html>
+</script><script src="camera123-qr.js"></script><script src="camera123-model.js"></script><script src="camera123.js"></script></body></html>
