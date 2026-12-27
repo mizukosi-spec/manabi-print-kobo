@@ -1258,7 +1258,7 @@ body[data-print-ui] #peopleDialog[open]{width:min(600px,calc(100% - 20px));max-h
 }
 
 </style><style id="combined192-style">
-/* Ver.1.19.2: single creation workspace, with all original controls and stable IDs. */
+/* Ver.1.19.3: single creation workspace, with all original controls and stable IDs. */
 @media screen {
  body[data-print-ui="b"][data-step="combined"] .setup-scroll{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;padding:8px 12px}
  body[data-print-ui="b"][data-step="combined"] .setup-scroll .heading-row{grid-column:1/-1}
@@ -1304,7 +1304,7 @@ body[data-print-ui] #peopleDialog[open]{width:min(600px,calc(100% - 20px));max-h
 }
 @media print{#homeTraySend,#homeTrayView,.combined-summary{display:none!important}}
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.19.2</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.19.3</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -5727,7 +5727,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  headActions.addEventListener('click',closeMenu);
  document.addEventListener('click',e=>{if(!head.contains(e.target))closeMenu()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
- const settings=$q('.settings'),title=$q('h2',settings),actual=by('subjects').closest('.control-row'),person=by('person').closest('.control-row'),date=by('dateMode').closest('.control-row'),ops=by('mathOpRow'),unit=by('unit').closest('.control-row'),stage=by('stageField'),question=by('questionCounts').closest('.control-row'),count=by('counts').closest('.control-row'),generate=by('generate'),status=by('status'),master=by('masterShortcut');
+ const settings=$q('.settings'),title=$q('h2',settings),actual=by('subjects').closest('.control-row'),person=by('person').closest('.control-row'),date=by('dateMode').closest('.control-row'),ops=by('mathOpRow'),unit=by('unit').closest('.control-row'),stage=by('stageField'),question=by('questionCounts').closest('.control-row'),countRow=by('counts').closest('.control-row'),generate=by('generate'),status=by('status'),master=by('masterShortcut');
  actual.classList.add('actual-subjects');
  const scroll=elem('div','setup-scroll'),heading=elem('div','heading-row');title.textContent='プリントをつくる';heading.append(title);scroll.append(heading);
  const subjects=elem('section','setup-group');subjects.id='subjectGroup';subjects.append(elem('div','group-label','教材を選ぶ'));
@@ -5735,7 +5735,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  const domainRow=elem('div','control-row','<label for="compareDomain">分野</label><select id="compareDomain" class="select"><option value="math">整数の計算</option><option value="decimal">小数の計算</option><option value="fraction">分数の計算</option><option value="measure">単位換算・量と測定</option><option value="geometry">図形の面積・体積</option><option value="angle">角度・図形の性質</option><option value="relation">割合・比・速さ</option><option value="data">データの活用・表とグラフ</option><option value="word">文章題（学年別）</option></select>');domainRow.id='compareDomainRow';
  subjects.append(domainRow,ops,unit,stage,master);master.innerHTML='<span class="master-short-icon" aria-hidden="true">文</span><span class="master-short-title">漢字マスタープリント<small>物語で新出漢字を総復習</small></span><span class="go" aria-hidden="true">›</span>';master.setAttribute('aria-label','漢字マスタープリント');
  scroll.append(subjects);
- const paper=elem('section','setup-group');paper.id='printGroup';paper.append(elem('div','group-label','枚数・設定'),question,count);
+ const paper=elem('section','setup-group');paper.id='printGroup';paper.append(elem('div','group-label','枚数・設定'),question,countRow);
  const detail=elem('details','','<summary>名前・日付など</summary><div class="detail-body"></div>');detail.id='compareDetail';$q('.detail-body',detail).append(person,date);paper.append(detail);scroll.append(paper);
  const actions=elem('div','setup-actions'),buttonRow=elem('div','combined-buttons'),summary=elem('div','combined-summary');
  const send=elem('button','','＋ トレイに送る'),tray=elem('button','','印刷トレイ（0枚）');
@@ -5753,7 +5753,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   domainRow.classList.toggle('hidden',major!=='math');
   by('compareDomain').value=lastMathDomain;
   for(const id of ['ops','questionCounts','counts']){const g=by(id);const visible=[...g.querySelectorAll('button')].filter(x=>!x.classList.contains('hidden')).length;g.style.setProperty('--visible',String(Math.min(id==='ops'?6:5,Math.max(1,visible))))}
-  by('combinedCurrent').textContent=questionsPerPage+'問 × '+count+'枚';
+  by('combinedCurrent').textContent=questionsPerPage+'問 × '+stateConfig().count+'枚';
 
   mastStyle();
  }
