@@ -1411,8 +1411,20 @@ body[data-print-ui] #peopleDialog[open]{width:min(600px,calc(100% - 20px));max-h
 .rd-sheet.rd-long[data-grade="5"] .rd-qbody[data-daily-choice],.rd-sheet.rd-long[data-grade="6"] .rd-qbody[data-daily-choice]{font-size:10.4pt;line-height:1.22}
 .rd-sheet.rd-long[data-grade="5"] .rd-qbody[data-daily-choice="dense"],.rd-sheet.rd-long[data-grade="6"] .rd-qbody[data-daily-choice="dense"]{font-size:10pt;line-height:1.18}
 </style>
+<style id="review122Style">
+@media screen {
+.p20-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-color:#a7cead;min-height:44px;font-weight:800;white-space:nowrap}
+.p20-review-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.p20-review-stats>div{display:grid;gap:2px;text-align:center;min-width:0;padding:10px 4px;background:#fff;border:1px solid #d8e3ef;border-radius:10px}
+.p20-review-stats strong{font-size:23px;color:#25634a}.p20-review-stats small{font-size:12px;overflow-wrap:anywhere}
+.p20-review-card .p20-person strong{font-size:16px}
+@media(max-width:500px){.p20-tabs{gap:4px}.p20-tabs button{padding:5px 2px;font-size:12px}.p20-head h2{font-size:17px}}
+}
+@media print{#review122Launcher{display:none!important}}
+</style>
 </head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.21.1</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.22</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -6383,6 +6395,36 @@ function questionCount(u,cfg,rate,minutes){
 }
 function estimate(u,n){if(u.longReading)return u.grade<=2?6:u.grade<=4?8:10;const d=domainOf(u);return Math.max(3,Math.ceil(n*(d==='math'?.25:d==='kanji'?.5:1)));}
 function stageList(u,r){const prior=r?.snapshot?.config?.stages||[];const s=[...new Set(prior.filter(n=>Number.isInteger(n)&&n>=1&&n<=9))];return u.stages==='one'?[s[0]||2]:u.stages==='multi'?(s.length>=2?s:[2,3]):[];}
+/* Ver.1.22: recommendations use actual, per-person graded sheets only. */
+const exactKey=(p,k)=>JSON.stringify(['review122-exact',p,k]);
+const similarKey=(p,u,d)=>JSON.stringify(['review122-similar',p,u,d]);
+function review122Proposals(rs,p,date,cfg,subjects=SUBJECTS){
+ const mine=recordsFor(rs,p,date).filter(r=>Number.isInteger(r.score)&&Number.isInteger(r.total));
+ const byUnit=new Map(),exact=[];
+ for(const r of mine){
+  const u=unitById[r.snapshot?.config?.unitId],nums=missed(r);
+  if(validUnit(u)&&subjects.includes(major(u))&&!r.reviewed&&typeof r.key==='string'&&r.key&&nums.length&&nums.length===r.total-r.score){
+   exact.push({unit:u.id,subject:major(u),title:r.title||u.title,kind:'exact',reason:'未復習 '+nums.length+'問・'+r.date.slice(5).replace('-','/')+'の採点（元の問題番号）',n:nums.length,minutes:estimate(u,nums.length),record:r,stages:stageList(u,r),reviewKey:exactKey(p,r.key)});
+  }
+  const v=unitById[r.unitId];
+  if(!validUnit(v)||r.snapshot?.custom19||!subjects.includes(major(v)))continue;
+  if(!byUnit.has(v.id))byUnit.set(v.id,[]);byUnit.get(v.id).push(r);
+ }
+ exact.sort((a,b)=>ratio(a.record)-ratio(b.record)||b.record.date.localeCompare(a.record.date));
+ const similar=[];
+ for(const [uid,rr] of byUnit){
+  const latest=rr[0];if(ratio(latest)===1)continue;
+  const recent=rr.slice(0,3),rate=recent.reduce((s,r)=>s+r.score,0)/recent.reduce((s,r)=>s+r.total,0);
+  const original=unitById[uid],u=original.dailyReading?unitById['jp-'+original.grade+'-rd-long']:original;
+  if(!validUnit(u))continue;
+  const n=questionCount(u,cfg,ratio(latest),cfg.minutes),stages=stageList(u,latest);
+  const due=dateDiff(date,latest.date)>=interval(rr);
+  similar.push({unit:u.id,sourceUnit:uid,subject:major(u),title:sheetTitle(u,stages),kind:'similar',reason:(original.dailyReading?'別の長文読解':ratio(latest)<.7?'基礎を確認する類題':'同じ単元の類題')+'・前回 '+Math.round(ratio(latest)*100)+'%・直近'+recent.length+'枚 '+Math.round(rate*100)+'%'+(latest.misses===null?'（正答数のみ）':''),n,minutes:estimate(u,n),stages,record:latest,reviewKey:similarKey(p,u.id,date),priority:(1-ratio(latest))*100+(1-rate)*40+(due?10:0)});
+ }
+ similar.sort((a,b)=>b.priority-a.priority||a.unit.localeCompare(b.unit));
+ return {exact,similar:[...new Map(similar.reverse().map(j=>[j.unit,j])).values()].sort((a,b)=>b.priority-a.priority),count:mine.length};
+}
+
 function planPerson(p,cfg,dates,rs,queued){
  const result=[],seenReview=new Set(),lastPlanned=new Map();
  const all=recordsFor(rs,p,today());
@@ -6397,14 +6439,14 @@ function planPerson(p,cfg,dates,rs,queued){
   const mine=all.filter(r=>r.date<=date.date);
   const eligible=[...new Map([...grades,...mine.map(r=>unitById[r.unitId]).filter(validUnit)].filter(u=>subjects.includes(major(u))).map(u=>[u.id,u])).values()];
   const byUnit=new Map();for(const r of mine){if(!byUnit.has(r.unitId))byUnit.set(r.unitId,[]);byUnit.get(r.unitId).push(r);}
-  const reviewed=mine.filter(r=>!r.reviewed&&missed(r).length&&subjects.includes(major(unitById[r.snapshot.config.unitId]))&&dateDiff(date.date,r.date)>=1&&!seenReview.has(r.key))
-   .sort((a,b)=>ratio(a)-ratio(b)||b.date.localeCompare(a.date));
+  const proposals=review122Proposals(mine,p,date.date,cfg,subjects);
   let mins=0;
   for(let slot=0;slot<max;slot++){
    let j=null;
-   if(slot===0&&cfg.balance!=='preview'&&reviewed.length){
-    const r=reviewed[0],u=unitById[r.snapshot.config.unitId],n=missed(r).length;
-    j={unit:u.id,subject:major(u),title:r.title||u.title,kind:'exact',reason:'前回の間違い '+n+'問（元の番号）',n,minutes:estimate(u,n),record:r,stages:stageList(u,r)};
+   if(slot===0&&cfg.balance!=='preview'){
+    const exact=proposals.exact.find(x=>!seenReview.has(x.record.key));
+    const similar=proposals.similar.find(x=>!lastPlanned.has(x.unit)||dateDiff(date.date,lastPlanned.get(x.unit))>=2);
+    j=exact||similar||null;
    }
    if(!j){
     const used=new Set(day.jobs.map(x=>x.subject));
@@ -6434,7 +6476,7 @@ function planPerson(p,cfg,dates,rs,queued){
    if(slot>0&&mins+j.minutes>cfg.minutes)break;
    if(j.kind==='exact')seenReview.add(j.record.key);
    lastPlanned.set(j.unit,date.date);mins+=j.minutes;
-   j={...j,person:p,date:date.date,key:key(p,date.date,slot),printName:cfg.printName,printDate:cfg.printDate,queued:queued.has(key(p,date.date,slot))||(j.kind!=='exact'&&unitById[j.unit]?.dailyReading&&queued.has(dailyQueueKey(p,j.unit,date.date)))};
+   j={...j,person:p,date:date.date,key:key(p,date.date,slot),printName:cfg.printName,printDate:cfg.printDate,queued:queued.has(key(p,date.date,slot))||!!(j.reviewKey&&queued.has(j.reviewKey))||(j.kind!=='exact'&&unitById[j.unit]?.dailyReading&&queued.has(dailyQueueKey(p,j.unit,date.date)))};
    day.jobs.push(j);
   }
  }
@@ -6445,7 +6487,7 @@ function trayState(){
  if(raw!==null){let v;try{v=JSON.parse(raw);}catch(e){}if(v?.schema!==1||!Array.isArray(v.tray)||!Array.isArray(v.favorites))throw Error('既存トレイを開けません。保存データは変更していません。');}
  return c19Read();
 }
-function queuedKeys(tray){const keys=new Set(tray.flatMap(x=>Array.isArray(x.root?.plan20Keys)?x.root.plan20Keys:[]));for(const x of tray)c19Walk(x.root,p=>{if(!p.reviewFocus&&unitById[p.config?.unitId]?.dailyReading){const date=p.config.dailyDate||p.pages?.[0]?.[0]?.dailyDate;if(date)keys.add(dailyQueueKey(p.config.personId||'',p.config.unitId,date));}});return keys;}
+function queuedKeys(tray){const keys=new Set(tray.flatMap(x=>Array.isArray(x.root?.plan20Keys)?x.root.plan20Keys:[]));for(const x of tray)c19Walk(x.root,p=>{if(p.reviewFocus?.key)keys.add(exactKey(p.config?.personId||'',p.reviewFocus.key));if(p.review122?.key)keys.add(p.review122.key);if(!p.reviewFocus&&unitById[p.config?.unitId]?.dailyReading){const date=p.config.dailyDate||p.pages?.[0]?.[0]?.dailyDate;if(date)keys.add(dailyQueueKey(p.config.personId||'',p.config.unitId,date));}});return keys;}
 function buildBundle(jobs,span){
  const groups=new Map(),parts=[],pages=[];
  for(const job of jobs){
@@ -6460,19 +6502,21 @@ function buildBundle(jobs,span){
   }else{
    const config={unitId:u.id,op:u.op,stages:job.stages,count:1,questionsPerPage:job.n,personId:job.person,printName:job.printName,dateMode:job.printDate?'fixed':'blank',date:job.date};
    const k=JSON.stringify([job.person,u.id]),recent=groups.get(k)||bank174Recent(config);
+   if(job.kind==='similar')for(const q of job.record?.snapshot?.pages?.flat()||[])recent.add(kanji179Writing(u.id)?kanji179Key(q):q.id);
    const questions=makePages(u,job.stages,1,job.n,recent,job.date);
    if(questions.length!==1||questions[0]?.length!==job.n)throw Error('問題数を確保できません：'+u.title);
    for(const q of questions.flat())recent.add(kanji179Writing(u.id)?kanji179Key(q):q.id);groups.set(k,recent);
    part=bundlePart({...config,date:job.date},questions,name,job.person,job.printName,job.printDate);
   }
+  if(job.reviewKey)part.review122={key:job.reviewKey,kind:job.kind,sourceUnit:job.sourceUnit||job.unit};
   parts.push(part);pages.push({part:parts.length-1,index:0,length:job.kind==='exact'?job.n:part.pages[0].length});
  }
- return {kind:'bundle',schema:1,id:id(),title:span===1?'今日のまなびプラン':'週間まなびプラン',name:'',personId:'',created:new Date().toISOString(),start:jobs[0].date,days:span,parts,pages,questions:pages.reduce((n,p)=>n+p.length,0),plan20Keys:jobs.map(j=>j.key)};
+ return {kind:'bundle',schema:1,id:id(),title:jobs.every(j=>j.key===j.reviewKey)?'苦手克服・自動復習プリント':span===1?'今日のまなびプラン':'週間まなびプラン',name:'',personId:'',created:new Date().toISOString(),start:jobs[0].date,days:span,parts,pages,questions:pages.reduce((n,p)=>n+p.length,0),plan20Keys:jobs.map(j=>j.key)};
 }
 function enqueue(jobs,span){
  if(!jobs.length)throw Error('追加するプリントを選んでください。');
  const t=trayState(),existing=queuedKeys(t.tray);
- if(jobs.some(j=>existing.has(j.key)||(j.kind!=='exact'&&unitById[j.unit]?.dailyReading&&existing.has(dailyQueueKey(j.person,j.unit,j.date)))))throw Error('すでにトレイに送った計画が含まれています。画面を開き直してください。');
+ const seen=new Set(existing);for(const j of jobs){const keys=[...new Set([j.key,j.reviewKey,j.kind!=='exact'&&unitById[j.unit]?.dailyReading?dailyQueueKey(j.person,j.unit,j.date):null].filter(Boolean))];if(keys.some(k=>seen.has(k)))throw Error('すでにトレイに送った計画・復習が含まれています。画面を開き直してください。');keys.forEach(k=>seen.add(k));}
  if(t.tray.length>=24||c19TrayCount(t.tray)+jobs.length>C19_LIMIT)throw Error('トレイの上限（24項目・60枚）を超えます。利用者や日にちを絞ってください。');
  c19Data=t;const bundle=buildBundle(jobs,span);
  // Existing enqueue performs a single atomic localStorage write. No history, profile or record is overwritten.
@@ -6487,11 +6531,14 @@ const oldRender=renderPreview;renderPreview=function(){oldRender();if(isBundle(c
 
 // Dialog: all people or one person, today or a 7-day preview, per-person preferences.
 const dialog=el('dialog','plan20-dialog');dialog.id='plan20Dialog';dialog.setAttribute('aria-labelledby','plan20Title');
-dialog.innerHTML='<div class="p20-head"><h2 id="plan20Title">今日のまなび</h2><button id="p20Close" type="button" aria-label="閉じる">✕</button></div><div class="p20-tabs" role="group" aria-label="まなびプランの画面"><button type="button" data-p20-tab="today" aria-pressed="true">今日</button><button type="button" data-p20-tab="week" aria-pressed="false">1週間</button><button type="button" data-p20-tab="policy" aria-pressed="false">学習方針</button></div><div class="p20-body" id="p20Body"></div><div class="p20-foot"><div id="p20Notice" role="status" aria-live="polite"></div><div class="p20-actions"><button id="p20Tray" type="button">印刷トレイ</button><button id="p20Send" type="button" class="p20-primary">トレイに送る</button></div></div>';
+dialog.innerHTML='<div class="p20-head"><h2 id="plan20Title">今日のまなび</h2><button id="p20Close" type="button" aria-label="閉じる">✕</button></div><div class="p20-tabs" role="group" aria-label="まなびプランの画面"><button type="button" data-p20-tab="today" aria-pressed="true">今日</button><button type="button" data-p20-tab="week" aria-pressed="false">1週間</button><button type="button" data-p20-tab="review" aria-pressed="false">苦手克服</button><button type="button" data-p20-tab="policy" aria-pressed="false">学習方針</button></div><div class="p20-body" id="p20Body"></div><div class="p20-foot"><div id="p20Notice" role="status" aria-live="polite"></div><div class="p20-actions"><button id="p20Tray" type="button">印刷トレイ</button><button id="p20Send" type="button" class="p20-primary">トレイに送る</button></div></div>';
 document.body.append(dialog);
 const launcher=el('button','c19-quick p20-launch','今日のまなび');launcher.id='plan20Launcher';launcher.type='button';document.querySelector('.heading-row').insertBefore(launcher,$('c19QuickMix'));
 const menu=el('button','','今日のまなびプラン');menu.type='button';$('compareMenuPanel').prepend(menu);
+const reviewMenu=el('button','','苦手克服・自動復習');reviewMenu.type='button';$('compareMenuPanel').prepend(reviewMenu);
+const reviewLauncher=el('button','c19-quick p20-launch','苦手克服');reviewLauncher.id='review122Launcher';reviewLauncher.type='button';document.querySelector('.heading-row').insertBefore(reviewLauncher,$('c19QuickMix'));
 const people=()=>data.people.length?data.people.map(p=>({id:p.id,name:p.name})):[{id:'',name:'名前なし'}];
+let reviewOwner='',reviewSubject='all';
 let tab='today',scope='__all__',owner='',start=today(),records=[],loaded=false,reading=false,busy=false,openSerial=0,days=[],selected=new Set(),notice='',recordError='';
 const ntext=(node,t)=>{node.textContent=t;};
 const say=t=>{notice=t;ntext($('p20Notice'),t);};
@@ -6569,26 +6616,60 @@ function renderPlan(box,s){
   cards.append(card);
  }
  box.append(cards);
- if(days.some(d=>d.jobs.some(j=>j.kind==='exact')))box.append(el('p','p20-hint','間違い直しは元の問題番号と資料を保持します。復習済みの登録は既存の「学習記録」から行えます。'));
+ if(days.some(d=>d.jobs.some(j=>j.kind==='exact')))box.append(el('p','p20-hint','間違い直しは元の問題番号と資料を保持します。復習済みの登録は既存の「学習記録」から行えます。類題は通常どおり採点できます。'));
 }
+function renderReview(box,s){
+ const list=[...data.people.map(p=>({id:p.id,name:p.name})),{id:'',name:'名前なし'}];
+ if(!list.some(p=>p.id===reviewOwner))reviewOwner=list[0].id;
+ const p=list.find(p=>p.id===reviewOwner);
+ const who=select(list.map(x=>[x.id,x.name]),reviewOwner,'復習の利用者'),subject=select([['all','すべての教科'],...SUBJECTS.map(k=>[k,LABELS[k]])],reviewSubject,'復習の教科');
+ who.onchange=()=>{reviewOwner=who.value;render();};subject.onchange=()=>{reviewSubject=subject.value;render();};
+ const bar=el('div','p20-controls');bar.append(field('利用者',who),field('教科',subject));box.append(bar);
+ if(reading){box.append(el('p','p20-hint','採点記録を確認しています…'));return;}
+ if(recordError){box.append(el('p','p20-warn',recordError+' 復習候補は作成していません。'));return;}
+ const cfg=getPolicy(reviewOwner,s),date=today(),q=queuedKeys(trayState().tray);
+ const result=review122Proposals(records,reviewOwner,date,cfg,reviewSubject==='all'?SUBJECTS:[reviewSubject]);
+ const jobs=[...result.exact,...result.similar].map(j=>({...j,person:reviewOwner,date,key:j.reviewKey,printName:cfg.printName,printDate:cfg.printDate,queued:q.has(j.reviewKey)}));
+ days=[{person:reviewOwner,date,jobs}];
+ selected=new Set(jobs.filter(j=>!j.queued).slice(0,3).map(j=>j.key));
+ const stat=el('section','p20-review-stats');
+ for(const [n,t] of [[result.count,'採点済みの枚数'],[result.exact.length,'間違い直し'],[result.similar.length,'類題の単元']]){const c=el('div');c.append(el('strong','',String(n)),el('small','',t));stat.append(c);}
+ box.append(stat,el('p','p20-hint','採点したプリントから自動で提案します。初めは最大3枚を選択しています。名前・日付の印刷は学習方針に従います。'));
+ if(!jobs.length)box.append(el('p','p20-warn',result.count?'選んだ教科に復習候補はありません。採点するたびに更新されます。':'まだ採点記録がありません。学習記録で採点すると復習が提案されます。'));
+ for(const [kind,title,hint] of [['exact','間違い直し','実際に間違えた問題を、元の番号・資料で印刷します。復習済みは学習記録から登録します。'],['similar','類題で復習','前回満点でない単元を優先します。同じ単元の別の問題を出題し、通常どおり採点できます。']]){
+  const subset=jobs.filter(j=>j.kind===kind);if(!subset.length)continue;
+  const card=el('section','p20-card p20-review-card');familyTint(card,p.id);
+  const head=el('div','p20-person');head.append(el('strong','',title),el('small','',subset.length+'件'));card.append(head);
+  const group=el('div','p20-day');group.append(el('p','p20-hint',hint));
+  for(const j of subset){
+   const l=el('label','p20-job'),c=el('input');c.type='checkbox';c.disabled=j.queued;c.checked=selected.has(j.key);c.setAttribute('aria-label',p.name+' '+title+' '+j.title);
+   const detail=el('div');detail.append(el('strong','',j.title),el('small','',j.queued?'トレイに追加済み':j.reason+' · '+j.n+'問'));
+   l.append(c,el('span','p20-tag '+j.subject,LABELS[j.subject]),detail);group.append(l);
+   c.onchange=()=>{if(c.checked)selected.add(j.key);else selected.delete(j.key);updateFooter();};
+  }
+  card.append(group);box.append(card);
+ }
+ box.append(button('学習記録・復習済みの登録',async()=>{dialog.close();await recOpen('review');recPersonOptions(reviewOwner);$('recPerson').onchange?.();}));
+}
+
 function render(){
  const box=$('p20Body');box.replaceChildren();days=[];selected.clear();
  for(const b of dialog.querySelectorAll('[data-p20-tab]'))b.setAttribute('aria-pressed',String(b.dataset.p20Tab===tab));
- $('plan20Title').textContent=tab==='week'?'週間まなびプラン':tab==='policy'?'学習方針':'今日のまなび';
+ $('plan20Title').textContent=tab==='week'?'週間まなびプラン':tab==='policy'?'学習方針':tab==='review'?'苦手克服・自動復習':'今日のまなび';
  $('p20Send').hidden=tab==='policy';
- try{const s=read();if(tab==='policy')renderPolicy(box,s);else renderPlan(box,s);}
+ try{const s=read();if(tab==='policy')renderPolicy(box,s);else if(tab==='review')renderReview(box,s);else renderPlan(box,s);}
  catch(e){box.append(el('p','p20-warn',e.message));}
  updateFooter();ntext($('p20Notice'),notice);
 }
 function switchTab(t){tab=t;notice='';$('p20Body').scrollTop=0;render();}
-async function open(){
+async function open(initial='today'){
  if(dialog.open)return;
- owner=people().find(x=>x.id===familyActive)?.id??people()[0].id;tab='today';scope='__all__';start=today();notice='';records=[];loaded=false;reading=true;recordError='';
+ owner=people().find(x=>x.id===familyActive)?.id??people()[0].id;tab=initial;reviewOwner=familyActive||'';reviewSubject='all';scope='__all__';start=today();notice='';records=[];loaded=false;reading=true;recordError='';
  const serial=++openSerial;dialog.showModal();render();
  try{const result=await recRead();if(serial!==openSerial)return;if(!Array.isArray(result))throw Error('記録形式不明');records=result;loaded=true;}catch(e){if(serial!==openSerial)return;recordError='学習記録の読み込みに失敗しました。';loaded=true;}
  finally{if(serial===openSerial){reading=false;if(dialog.open)render();}}
 }
-launcher.onclick=menu.onclick=open;
+launcher.onclick=menu.onclick=()=>open();reviewLauncher.onclick=reviewMenu.onclick=()=>open('review');
 $('p20Close').onclick=()=>dialog.close();
 dialog.querySelectorAll('[data-p20-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.p20Tab));
 $('p20Tray').onclick=()=>{dialog.close();$('homeTrayView').click();};
