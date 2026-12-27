@@ -1257,8 +1257,54 @@ body[data-print-ui] #peopleDialog[open]{width:min(600px,calc(100% - 20px));max-h
  }
 }
 
+</style><style id="combined192-style">
+/* Ver.1.19.2: single creation workspace, with all original controls and stable IDs. */
+@media screen {
+ body[data-print-ui="b"][data-step="combined"] .setup-scroll{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;padding:8px 12px}
+ body[data-print-ui="b"][data-step="combined"] .setup-scroll .heading-row{grid-column:1/-1}
+ body[data-print-ui="b"][data-step="combined"] .setup-group{padding:10px;gap:8px;min-width:0;border-radius:15px}
+ body[data-print-ui="b"][data-step="combined"] .group-label{font-size:14px}
+ body[data-print-ui="b"][data-step="combined"] #mainSubjects{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ body[data-print-ui="b"][data-step="combined"] #mainSubjects button{min-height:46px;flex-direction:row;align-items:center;justify-content:center;padding:4px 3px;gap:4px;font-size:13px;border-radius:10px}
+ body[data-print-ui="b"][data-step="combined"] #mainSubjects button[aria-pressed=true]{padding:3px 2px}
+ body[data-print-ui="b"][data-step="combined"] #mainSubjects .subject-icon{width:24px;height:24px;border-radius:6px;font-size:16px}
+ body[data-print-ui="b"][data-step="combined"] .control-row{gap:4px}
+ body[data-print-ui="b"][data-step="combined"] .setup-scroll .select{width:100%;max-width:100%;min-height:44px}
+ body[data-print-ui="b"][data-step="combined"] .choices button{min-height:44px}
+ body[data-print-ui="b"][data-step="combined"] #ops button{min-height:44px;font-size:15px}
+ body[data-print-ui="b"][data-step="combined"] #c19QuickFav{min-height:44px;margin-top:0}
+ body[data-print-ui="b"][data-step="combined"] #masterShortcut{margin-top:0}
+ body[data-print-ui="b"][data-step="combined"] .setup-actions{padding:6px 12px 8px;gap:5px}
+ .combined-summary{display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .combined-current{font-size:14px;color:var(--ink);font-weight:800;white-space:nowrap}
+ #homeTrayView{background:#fff;color:var(--green-dark);border:1px solid var(--line);border-radius:9px;padding:3px 10px;font-size:12px;min-height:44px}
+ .combined-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ body[data-print-ui] .combined-buttons #generate,#homeTraySend{min-height:46px;font-size:14px;line-height:1.25;letter-spacing:0;margin:0;padding:5px;border-radius:11px}
+ #homeTraySend{background:#536bce;color:#fff;border-color:#536bce;box-shadow:0 3px 9px #536bce22}
+ #homeTraySend:hover{background:#364db0}
+ body[data-print-ui="b"][data-step="combined"] .setup-actions #status{font-size:12px;line-height:1.35;max-height:36px;color:var(--ink)}
+ @media(min-width:600px) and (max-width:899px), (min-width:1080px) and (min-height:430px){
+  body[data-print-ui="b"][data-step="combined"] .setup-scroll{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}
+ }
+ @media(min-width:1080px) and (min-height:430px){
+  body[data-print-ui="b"][data-step="combined"] .app{grid-template-columns:minmax(630px,56%) minmax(0,1fr)}
+ }
+ @media(min-width:900px) and (max-width:1079px) and (min-height:430px){
+  body[data-print-ui="b"][data-step="combined"] .app{grid-template-columns:minmax(400px,52%) minmax(0,1fr)}
+ }
+ @media(max-width:599px){
+  body[data-print-ui="b"][data-step="combined"] .setup-scroll{padding:6px 8px;gap:6px}
+  body[data-print-ui="b"][data-step="combined"] .setup-group{padding:8px;gap:6px}
+  body[data-print-ui="b"][data-step="combined"] .setup-scroll h2{font-size:18px!important}
+  body[data-print-ui="b"][data-step="combined"] #mainSubjects{gap:4px}
+  body[data-print-ui="b"][data-step="combined"] #mainSubjects button{font-size:12px;gap:3px}
+  body[data-print-ui="b"][data-step="combined"] #mainSubjects .subject-icon{width:21px;height:21px;font-size:14px}
+  body[data-print-ui="b"][data-step="combined"] .setup-actions{padding-inline:8px}
+ }
+}
+@media print{#homeTraySend,#homeTrayView,.combined-summary{display:none!important}}
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.19.1</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.19.2</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -5670,7 +5716,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 </script><script id="ui118-script">/* Ver.1.18: adopted B layout; retain the original worksheet engine, controls, storage and print pipeline. */
 (()=>{
  const b=document.body;const by=id=>document.getElementById(id);
- b.dataset.printUi='b';b.dataset.view='create';b.dataset.step='1';
+ b.dataset.printUi='b';b.dataset.view='create';b.dataset.step='combined';
  const $q=(s,p=document)=>p.querySelector(s);
  function elem(tag,cls,inner){const x=document.createElement(tag);if(cls)x.className=cls;if(inner!==undefined)x.innerHTML=inner;return x}
  const head=$q('header'),headActions=$q('.header-actions',head),menu=elem('button','', '<span class="menu-lines" aria-hidden="true"></span>');
@@ -5683,17 +5729,19 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
  const settings=$q('.settings'),title=$q('h2',settings),actual=by('subjects').closest('.control-row'),person=by('person').closest('.control-row'),date=by('dateMode').closest('.control-row'),ops=by('mathOpRow'),unit=by('unit').closest('.control-row'),stage=by('stageField'),question=by('questionCounts').closest('.control-row'),count=by('counts').closest('.control-row'),generate=by('generate'),status=by('status'),master=by('masterShortcut');
  actual.classList.add('actual-subjects');
- const scroll=elem('div','setup-scroll'),heading=elem('div','heading-row');title.textContent='どのプリントにする？';heading.append(title);scroll.append(heading);
- const steps=elem('div','', '<button type="button" data-step-select="1" aria-pressed="true">教材を選ぶ</button><button type="button" data-step-select="2" aria-pressed="false">枚数・設定</button>');steps.id='bSteps';scroll.append(steps);
- const selection=elem('div','', '<small>選択した教材</small><strong id="bSelectionTitle"></strong>');selection.id='bSelection';scroll.append(selection);
- const subjects=elem('section','setup-group');subjects.id='subjectGroup';subjects.append(elem('div','group-label','教科'));
+ const scroll=elem('div','setup-scroll'),heading=elem('div','heading-row');title.textContent='プリントをつくる';heading.append(title);scroll.append(heading);
+ const subjects=elem('section','setup-group');subjects.id='subjectGroup';subjects.append(elem('div','group-label','教材を選ぶ'));
  const majors=elem('div','', '<button data-major="math" type="button"><span class="subject-icon math" aria-hidden="true">＋−</span>算数</button><button data-major="kanji" type="button"><span class="subject-icon" aria-hidden="true">あ</span>国語</button><button data-major="social" type="button"><span class="subject-icon soc" aria-hidden="true">地</span>社会</button><button data-major="science" type="button"><span class="subject-icon sci" aria-hidden="true">⚗</span>理科</button>');majors.id='mainSubjects';majors.setAttribute('role','group');majors.setAttribute('aria-label','教科を選ぶ');subjects.append(majors,actual);
  const domainRow=elem('div','control-row','<label for="compareDomain">分野</label><select id="compareDomain" class="select"><option value="math">整数の計算</option><option value="decimal">小数の計算</option><option value="fraction">分数の計算</option><option value="measure">単位換算・量と測定</option><option value="geometry">図形の面積・体積</option><option value="angle">角度・図形の性質</option><option value="relation">割合・比・速さ</option><option value="data">データの活用・表とグラフ</option><option value="word">文章題（学年別）</option></select>');domainRow.id='compareDomainRow';
  subjects.append(domainRow,ops,unit,stage,master);master.innerHTML='<span class="master-short-icon" aria-hidden="true">文</span><span class="master-short-title">漢字マスタープリント<small>物語で新出漢字を総復習</small></span><span class="go" aria-hidden="true">›</span>';master.setAttribute('aria-label','漢字マスタープリント');
  scroll.append(subjects);
- const paper=elem('section','setup-group');paper.id='printGroup';paper.append(elem('div','group-label','用紙設定'),question,count);
+ const paper=elem('section','setup-group');paper.id='printGroup';paper.append(elem('div','group-label','枚数・設定'),question,count);
  const detail=elem('details','','<summary>名前・日付など</summary><div class="detail-body"></div>');detail.id='compareDetail';$q('.detail-body',detail).append(person,date);paper.append(detail);scroll.append(paper);
- const actions=elem('div','setup-actions'),bNext=elem('button','','枚数・設定へ ›'),bBack=elem('button','','‹ 教材を選び直す');bNext.id='bNext';bBack.id='bBack';actions.append(bBack,bNext,generate,status);settings.replaceChildren(scroll,actions);
+ const actions=elem('div','setup-actions'),buttonRow=elem('div','combined-buttons'),summary=elem('div','combined-summary');
+ const send=elem('button','','＋ トレイに送る'),tray=elem('button','','印刷トレイ（0枚）');
+ send.type=tray.type='button';send.id='homeTraySend';tray.id='homeTrayView';generate.textContent='プリントを作成';
+ summary.append(elem('span','combined-current'),tray);summary.firstElementChild.id='combinedCurrent';
+ status.setAttribute('role','status');status.setAttribute('aria-live','polite');buttonRow.append(generate,send);actions.append(summary,buttonRow,status);settings.replaceChildren(scroll,actions);
  const nav=elem('nav','', '<button data-view-choice="create" aria-pressed="true"><span class="nav-icon" aria-hidden="true">✎</span>つくる</button><button data-view-choice="preview" aria-pressed="false"><span class="nav-icon" aria-hidden="true">▤</span>プレビュー</button>');nav.id='compareNav';nav.setAttribute('aria-label','画面を切り替える');$q('main.app').after(nav);
  let lastMathDomain='math';
  const mathDomains=['math','decimal','fraction','measure','geometry','angle','relation','data','word'];
@@ -5705,8 +5753,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   domainRow.classList.toggle('hidden',major!=='math');
   by('compareDomain').value=lastMathDomain;
   for(const id of ['ops','questionCounts','counts']){const g=by(id);const visible=[...g.querySelectorAll('button')].filter(x=>!x.classList.contains('hidden')).length;g.style.setProperty('--visible',String(Math.min(id==='ops'?6:5,Math.max(1,visible))))}
-  const dLabel=major==='math'?by('compareDomain').selectedOptions[0]?.textContent:({kanji:'国語',social:'社会',science:'理科'}[major]||'');
-  by('bSelectionTitle').textContent=dLabel+' ／ '+(unitById[unitId]?.label||unitById[unitId]?.title||'');
+  by('combinedCurrent').textContent=questionsPerPage+'問 × '+count+'枚';
 
   mastStyle();
  }
@@ -5714,9 +5761,6 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  const origSettings=renderSettings;renderSettings=function(){origSettings();sync()};
  majors.addEventListener('click',e=>{const el=e.target.closest('[data-major]');if(el)clickedDomain(el.dataset.major==='math'?lastMathDomain:el.dataset.major)});
  by('compareDomain').onchange=e=>clickedDomain(e.target.value);
- function setStep(n){b.dataset.step=String(n);for(const x of steps.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.stepSelect===String(n)));scroll.scrollTop=0}
- steps.addEventListener('click',e=>{const x=e.target.closest('[data-step-select]');if(x)setStep(x.dataset.stepSelect)});
- bNext.onclick=()=>setStep(2);bBack.onclick=()=>setStep(1);
  function fit(){
   const screen=by('screen'),paper=screen?.firstElementChild;
   // The legacy mobile fitter may have set an inline height while hidden.
@@ -5746,9 +5790,9 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  window.visualViewport?.addEventListener('resize',fit);
  document.fonts?.ready.then(()=>requestAnimationFrame(fit));
  new ResizeObserver(()=>requestAnimationFrame(fit)).observe($q('.stage'));
- sync();setStep(1);requestAnimationFrame(fit);
+ sync();requestAnimationFrame(fit);
 })();
-</script><script id="ui119-script">/* Ver.1.19 UI: a separate workspace keeps the two-step B home compact. */
+</script><script id="ui119-script">/* Ver.1.19 UI: custom workspace and print tray. */
 (()=>{
 const by=$, dialog=el('dialog','c19-dialog');dialog.id='custom19Dialog';dialog.setAttribute('aria-labelledby','c19Heading');
 dialog.innerHTML=`<div class="c19-shell">
@@ -5831,7 +5875,7 @@ function itemRow(title,sub,actions){const row=node('div','c19-list-row'),copy=no
 function renderTray(){
  const a=by('c19TrayRows');a.replaceChildren();by('c19TrayTotal').textContent=c19TrayCount()+'枚 / 最大60枚';
  by('c19TrayPreview').disabled=!c19Data.tray.length;by('c19TabCount').textContent=c19TrayCount()?String(c19TrayCount()):'';
- if(!c19Data.tray.length)a.append(node('p','c19-note','印刷トレイは空です。プレビューからプリントを追加できます。'));
+ if(!c19Data.tray.length)a.append(node('p','c19-note','印刷トレイは空です。作成画面やプレビューからプリントを追加できます。'));
  c19Data.tray.forEach((x,i)=>{
   const root=x.root;const move=d=>()=>{try{const next=clone(c19Read()),idx=next.tray.findIndex(a=>a.id===x.id),j=idx+d;if(idx<0||j<0||j>=next.tray.length)return;[next.tray[idx],next.tray[j]]=[next.tray[j],next.tray[idx]];next.trayId=id();c19AssertSave(next);refresh();}catch(e){msg(e.message);}};
   const up=btn('↑',move(-1)),down=btn('↓',move(1));up.disabled=i===0;down.disabled=i===c19Data.tray.length-1;up.setAttribute('aria-label','上へ移動');down.setAttribute('aria-label','下へ移動');
@@ -5853,12 +5897,12 @@ function renderFav(){
    familySwitch(owner,{show:false});if(f.kind==='mix')c19Publish(c19Generate(f.plan));else{const before=current?.id;applyConfig(f.cfg);createSet();if(current?.id===before)throw Error(by('status').textContent||'作成できませんでした。');}
    showPreview();
   }catch(e){msg(e.message);}},'c19-primary')];
-  if(f.kind==='mix')actions.push(btn('編集',()=>{storeMixDraft();familySwitch(owner,{show:false});loadDraft({...f.plan,cfg:{...f.plan.cfg,personId:familyId(owner)}});draftInitialized=true;showTab('mix');}));else actions.push(btn('設定へ',()=>{applyConfig(f.cfg);markDirty();dialog.close();document.querySelector('[data-view-choice="create"]')?.click();by('bNext').click();}));
+  if(f.kind==='mix')actions.push(btn('編集',()=>{storeMixDraft();familySwitch(owner,{show:false});loadDraft({...f.plan,cfg:{...f.plan.cfg,personId:familyId(owner)}});draftInitialized=true;showTab('mix');}));else actions.push(btn('設定へ',()=>{applyConfig(f.cfg);markDirty();dialog.close();document.querySelector('[data-view-choice="create"]')?.click();by('unit').focus({preventScroll:true});}));
   actions.push(btn('削除',()=>{try{const next=clone(c19Read());next.favorites=next.favorites.filter(a=>a.id!==f.id);c19AssertSave(next);refresh();msg('お気に入りから削除しました。');}catch(e){msg(e.message);}}));
   a.append(itemRow(f.title,sub,actions));
  });
 }
-function refresh(){renderTray();renderFav();by('c19MenuTray').textContent='印刷トレイ'+(c19TrayCount()?'（'+c19TrayCount()+'枚）':'');by('c19QuickTray').textContent='＋ トレイ'+(c19TrayCount()?' '+c19TrayCount():'');}
+function refresh(){renderTray();renderFav();const n=c19TrayCount();by('c19MenuTray').textContent='印刷トレイ'+(n?'（'+n+'枚）':'');by('c19QuickTray').textContent='＋ トレイ'+(n?' '+n:'');by('homeTrayView').textContent='印刷トレイ（'+n+'枚）';}
 function showTab(t){tab=t;msg('');for(const [key,id] of [['mix','c19Mix'],['tray','c19Tray'],['fav','c19Fav']])by(id).hidden=key!==t;by('c19MixFooter').hidden=t!=='mix';by('c19TrayFooter').hidden=t!=='tray';document.querySelectorAll('[data-c19-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c19Tab===tab)));by('c19Sub').textContent={mix:'単元を組み合わせて1枚のプリントに',tray:'作ったプリントをまとめて印刷',fav:'いつもの設定ですぐに新しい問題を'}[t];by('c19Body').scrollTop=0;refresh();}
 function open(t){
  c19Data=c19Read();const p=$('person').value;
@@ -5875,6 +5919,25 @@ menu.prepend(m1,m2,m3);
 const quick=btn('組み合わせ',()=>open('mix'),'c19-quick');quick.id='c19QuickMix';document.querySelector('.heading-row').append(quick);
 const add=btn('＋ トレイ',()=>{try{if(dirty)throw Error('設定変更中です。作成済みのプリントを確認してから追加してください。');c19AddTray(current);open('tray');msg('表示中のプリントを追加しました。');}catch(e){open('tray');msg(e.message);}},'c19-quick');add.id='c19QuickTray';document.querySelector('.preview-head .toolbar').prepend(add);
 const favorite=btn('☆ この設定を保存',()=>{try{const cfg=stateConfig();if(cfg.dateMode==='fixed'&&!cfg.date)throw Error('日付を指定してください。');saveFavorite({kind:'single',cfg,title:sheetTitle(unitById[cfg.unitId],cfg.stages)});setStatus('現在の設定をお気に入りに保存しました。');}catch(e){setStatus(e.message);}},'c19-quick');favorite.id='c19QuickFav';by('compareDetail').after(favorite);
+// Create a new set with the exact currently selected settings, enqueue its immutable
+// snapshot, and stay on the create screen. The old preview-only action is retained.
+by('homeTrayView').onclick=()=>open('tray');
+let homeSending=false;
+by('homeTraySend').onclick=()=>{
+ if(homeSending)return;
+ const button=by('homeTraySend');homeSending=true;button.disabled=true;
+ try{
+  const cfg=stateConfig();c19Data=c19Read();
+  if(cfg.dateMode==='fixed'&&!cfg.date)throw Error('日付を指定してください。');
+  if(c19Data.tray.length>=24||c19TrayCount()+cfg.count>C19_LIMIT)throw Error('印刷トレイは最大24項目・問題60枚です。先にトレイをご確認ください。');
+  const previous=current?.id;
+  createSet();
+  if(!current||current.id===previous||dirty)throw Error(by('status').textContent||'プリントを作成できませんでした。');
+  try{c19AddTray(current);}catch(e){throw Error('プリントは作成済みですが、トレイへの追加に失敗しました。'+e.message);}
+  refresh();setStatus(current.pages.length+'枚をトレイに追加しました（合計'+c19TrayCount()+'枚）。続けて教材を選べます。');
+ }catch(e){setStatus(e.message);}
+ finally{setTimeout(()=>{homeSending=false;button.disabled=false;},500);}
+};
 by('c19Close').onclick=()=>dialog.close();
 by('c19FavScope').onchange=renderFav;
 by('c19Person').onchange=()=>{const p=by('c19Person').value;storeMixDraft();familySwitch(p,{show:false});loadOwnerDraft(p);refresh();};
