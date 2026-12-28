@@ -1135,6 +1135,9 @@ body[data-print-ui] #masterShortcut{width:100%;margin-top:8px}
  .c19-levels{display:grid;gap:6px}.c19-levels strong{font-size:13px}.c19-triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  .c19-settings{grid-template-columns:minmax(76px,auto) minmax(0,1fr);align-items:center}.c19-check{grid-column:1/-1;display:flex;gap:10px;align-items:center;min-height:38px}.c19-check input{width:19px;height:19px;accent-color:#536bce}
  .c19-footer{flex:none;padding:8px 12px 12px;background:white;border-top:1px solid #dfe3ed;display:grid;gap:6px}.c19-footer strong{font-size:14px;color:#34498f;text-align:center}
+ #c19TrayFooter{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
+ #c19TrayFooter button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+ #c19TrayClear{background:#fff5f5;color:#9a3442;border-color:#dfaab0}
  .c19-notice{flex:none;color:#943c30;background:#fff4ec;padding:6px 12px;font-size:12px;line-height:1.4;max-height:72px;overflow:auto;overflow-wrap:anywhere}.c19-notice:empty{display:none}
  .c19-list-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e1e5ef;padding:8px 0;min-width:0}.c19-copy{flex:1;min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}.c19-copy strong{font-size:14px}.c19-copy small{color:#65738d;font-size:12px}.c19-list-actions{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}.c19-list-actions button{min-height:40px;padding:5px 8px;font-size:12px}
  @media(max-width:450px){
@@ -1480,7 +1483,7 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
  }
 }
 </style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.23.2</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.23.3</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -5920,6 +5923,19 @@ function c19Describe(set){
 }
 function c19Publish(set){clearActiveBundle();current=set;mode='problem';pageIndex=0;dirty=false;data.history.unshift(set);data.history=data.history.slice(0,20);persist();renderPreview();setStatus(c19Describe(set));return set;}
 function c19TrayCount(tray=c19Data.tray){return tray.reduce((n,x)=>n+(x.root?.pages?.length||0),0);}
+// Ver.1.23.3: clear the queue only; never erase history, favorites or records.
+function c19ClearTray(){
+ const before=c19Read();c19Data=before;
+ if(!before.tray.length)return 0;
+ const n=c19TrayCount(before.tray);
+ if(!confirm('印刷トレイの'+n+'枚（'+before.tray.length+'項目）をすべて削除しますか？\n作成履歴・学習記録・お気に入りは残ります。トレイにしかないプリントは復元できません。'))return null;
+ // Avoid clearing another tab's newly added/reordered worksheets.
+ const next=cloneSet(c19Read());
+ if(next.trayId!==before.trayId||JSON.stringify(next.tray)!==JSON.stringify(before.tray))throw Error('他の画面でトレイが変更されました。内容を確認してから、もう一度操作してください。');
+ next.tray=[];next.trayId=id();
+ c19AssertSave(next);
+ return n;
+}
 function c19AddTray(root){
  c19Data=c19Read();
  if(!root?.id||!root.pages?.length||root.reviewFocus||root.customTray19)throw Error('通常の問題プリントを作成してから追加してください（トレイ自体は追加できません）。');
@@ -6060,12 +6076,12 @@ dialog.innerHTML=`<div class="c19-shell">
    <div class="c19-card"><div class="c19-row-heading"><strong>1枚の出題内容</strong><button id="c19Preset" type="button">四則25問ずつ</button></div><div id="c19Rows"></div><button id="c19Add" type="button">＋ 単元を追加</button></div>
    <div class="c19-card c19-settings"><label for="c19Count">作成枚数</label><select id="c19Count"></select><label for="c19Person">利用者</label><select id="c19Person"></select><label for="c19DateMode">日付</label><select id="c19DateMode"><option value="blank">空欄（手書き）</option><option value="today">今日の日付</option><option value="fixed">日付を指定</option></select><label id="c19DateLabel" for="c19Date">指定日</label><input id="c19Date" type="date"><label class="c19-check"><input id="c19PrintName" type="checkbox" checked> 名前を印刷する</label></div>
   </section>
-  <section id="c19Tray" hidden><div class="c19-card"><div class="c19-row-heading"><strong id="c19TrayTotal"></strong><button id="c19TrayAdd">表示中のプリントを追加</button></div><p class="c19-note">追加時の問題・解答をそのまま保持します。印刷方向の異なる教材は端末に応じて分けて印刷できます。</p><div id="c19TrayRows"></div></div></section>
+  <section id="c19Tray" hidden><div class="c19-card"><div class="c19-row-heading"><strong id="c19TrayTotal"></strong><button id="c19TrayAdd">表示中のプリントを追加</button></div><p class="c19-note">追加時の問題・解答をそのまま保持します。縦・横の教材もまとめて印刷できます。</p><div id="c19TrayRows"></div></div></section>
   <section id="c19Fav" hidden><div class="c19-card"><div class="c19-row-heading"><strong>保存した設定</strong><button id="c19FavCurrent">現在の通常設定を保存</button></div><p class="c19-note">保存した設定から、次回も新しい問題を作れます。</p><label class="family-filter-row">表示する利用者<select id="c19FavScope"><option value="active">現在の利用者</option><option value="all">全員のお気に入り</option></select></label><div id="c19FavRows"></div></div></section>
  </div>
  <div id="c19Notice" class="c19-notice" role="status" aria-live="polite"></div>
  <div class="c19-footer" id="c19MixFooter"><strong id="c19Total"></strong><div class="c19-pair"><button id="c19Save" type="button">☆ 設定を保存</button><button id="c19Generate" class="c19-primary" type="button">プリントを作成</button></div></div>
- <div class="c19-footer" id="c19TrayFooter" hidden><button id="c19TrayPreview" class="c19-primary">まとめてプレビュー</button></div>
+ <div class="c19-footer" id="c19TrayFooter" hidden><button id="c19TrayClear" type="button" disabled>すべて削除</button><button id="c19TrayPreview" class="c19-primary" type="button">まとめてプレビュー</button></div>
 </div>`;
 document.body.append(dialog);
 let tab='mix',kind='math',rows=[],draftInitialized=false,draftOwner=null;
@@ -6130,7 +6146,7 @@ function renderRows(openIndex=-1){
 function itemRow(title,sub,actions){const row=node('div','c19-list-row'),copy=node('div','c19-copy');copy.append(node('strong','',title),node('small','',sub));const a=node('div','c19-list-actions');a.append(...actions);row.append(copy,a);return row;}
 function renderTray(){
  const a=by('c19TrayRows');a.replaceChildren();by('c19TrayTotal').textContent=c19TrayCount()+'枚 / 最大60枚';
- by('c19TrayPreview').disabled=!c19Data.tray.length;by('c19TabCount').textContent=c19TrayCount()?String(c19TrayCount()):'';
+ by('c19TrayPreview').disabled=!c19Data.tray.length;by('c19TrayClear').disabled=!c19Data.tray.length;by('c19TabCount').textContent=c19TrayCount()?String(c19TrayCount()):'';
  if(!c19Data.tray.length)a.append(node('p','c19-note','印刷トレイは空です。作成画面やプレビューからプリントを追加できます。'));
  c19Data.tray.forEach((x,i)=>{
   const root=x.root;const move=d=>()=>{try{const next=clone(c19Read()),idx=next.tray.findIndex(a=>a.id===x.id),j=idx+d;if(idx<0||j<0||j>=next.tray.length)return;[next.tray[idx],next.tray[j]]=[next.tray[j],next.tray[idx]];next.trayId=id();c19AssertSave(next);refresh();}catch(e){msg(e.message);}};
@@ -6210,6 +6226,7 @@ by('c19Count').onchange=totals;by('c19DateMode').onchange=dateVis;
 by('c19Generate').onclick=()=>{try{storeMixDraft();familySwitch(by('c19Person').value,{show:false});c19Publish(c19Generate(draft()));showPreview();}catch(e){msg(e.message);}};
 by('c19Save').onclick=()=>{try{const plan=c19Normalize(draft());saveFavorite({kind:'mix',plan,title:plan.title});}catch(e){msg(e.message);}};
 by('c19TrayAdd').onclick=()=>{try{if(dirty)throw Error('設定を変更しています。プリントを作成してから追加してください。');c19AddTray(current);refresh();msg('表示中のプリントを追加しました。');}catch(e){msg(e.message);}};
+by('c19TrayClear').onclick=()=>{try{const n=c19ClearTray();refresh();msg(n===null?'削除をキャンセルしました。':n===0?'印刷トレイは空です。':n+'枚をトレイから削除しました。作成履歴・学習記録・お気に入りは残っています。');}catch(e){c19Data=c19Read();refresh();msg(e.message);}};
 by('c19TrayPreview').onclick=()=>{try{c19OpenTrayBundle();showPreview();}catch(e){msg(e.message);}};
 by('c19FavCurrent').onclick=()=>{try{const cfg=stateConfig();if(cfg.dateMode==='fixed'&&!cfg.date)throw Error('日付を指定してください。');saveFavorite({kind:'single',cfg,title:sheetTitle(unitById[cfg.unitId],cfg.stages)});}catch(e){msg(e.message);}};
 window.addEventListener('storage',e=>{if(e.key===CUSTOM19_STORE){c19Data=c19Read();refresh();}});
