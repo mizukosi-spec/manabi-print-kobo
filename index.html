@@ -575,6 +575,7 @@
 .sci-sheet[data-science="pendulum"] .sci-table-box{gap:1mm}
 .sci-sheet[data-science="pendulum"] .sci-table th,.sci-sheet[data-science="pendulum"] .sci-table td{padding:1.4mm 1mm;font-size:11.5pt}
 
+
 </style><style>
 /* Vertical Japanese worksheets. Original kanji handwriting rules are unchanged. */
 .jp-sheet{gap:2.5mm;padding:8mm}
@@ -1482,8 +1483,55 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
   left:192.5mm!important;top:2.85mm!important;transform:rotate(90deg) scale(.9)!important;
  }
 }
-</style></head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.23.3</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+</style><style>
+/* Ver.1.24 A4 landscape 10-question reading: spacious horizontal-writing columns. */
+.rd-sheet.rd-ten124{display:grid;grid-template-columns:minmax(0,94mm) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:3mm 4mm;padding:8mm;writing-mode:horizontal-tb;direction:ltr}
+.rd-sheet.rd-ten124[data-shared="false"]{grid-template-columns:minmax(0,1fr)}
+.rd-sheet.rd-ten124 .jp-head{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:2mm;border:0;border-bottom:.35mm solid #333;padding:0 0 2mm}
+.rd-sheet.rd-ten124 .jp-title,.rd-sheet.rd-ten124 .jp-subtitle,.rd-sheet.rd-ten124 .jp-instruction,.rd-sheet.rd-ten124 .jp-meta-field{writing-mode:horizontal-tb;text-orientation:mixed;white-space:normal}
+.rd-sheet.rd-ten124 .jp-title{font-size:15pt;line-height:1.25}
+.rd-sheet.rd-ten124 .jp-subtitle{font-size:9pt;white-space:nowrap}
+.rd-sheet.rd-ten124 .jp-instruction{font-size:9pt;line-height:1.25;max-width:72mm}
+.rd-sheet.rd-ten124 .jp-meta{flex:none;display:flex;flex-direction:row;align-items:center;gap:3mm;padding:0}
+.rd-sheet.rd-ten124 .jp-meta-field{font-size:9pt;white-space:nowrap}
+.rd-sheet.rd-ten124 .jp-name{border:0;border-bottom:.2mm solid #777;min-width:23mm;min-height:0;max-height:none;max-width:34mm}
+.rd-sheet.rd-ten124 .jp-blank{min-width:5mm;min-height:0}
+.rd-sheet.rd-ten124 .k-tcy{text-combine-upright:none}
+.rd-sheet.rd-ten124 .rd-passage{writing-mode:horizontal-tb;text-orientation:mixed;grid-row:2;grid-column:1;display:flex;flex-direction:column;gap:2mm;padding:0 4mm 0 0;border-left:none;border-right:.25mm solid #777;min-width:0;min-height:0}
+.rd-sheet.rd-ten124 .rd-passage-title{font-size:14pt;line-height:1.3;white-space:normal}
+.rd-sheet.rd-ten124 .rd-long-genre{display:inline;font-size:9pt;margin:0 0 0 2mm}
+.rd-sheet.rd-ten124 .rd-passage-text{writing-mode:horizontal-tb;font-size:11.4pt;line-height:1.55;letter-spacing:0;flex:none;min-height:0;width:100%;max-width:100%}
+.rd-sheet.rd-ten124[data-grade="1"] .rd-passage-text,.rd-sheet.rd-ten124[data-grade="2"] .rd-passage-text{font-size:12.2pt;line-height:1.6}
+.rd-sheet.rd-ten124 .rd-passage-text p{margin:0 0 2mm;text-indent:1em}
+.rd-sheet.rd-ten124 .rd-grid{grid-row:2;grid-column:2;display:grid;grid-auto-flow:column;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:1mm 3mm;min-width:0;min-height:0;direction:ltr}
+.rd-sheet.rd-ten124[data-shared="false"] .rd-grid{grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:1mm 5mm}
+.rd-sheet.rd-ten124 .rd-item{display:flex;flex-direction:column;justify-content:space-between;gap:.6mm;padding:1mm 0;min-width:0;min-height:0;border-left:0;border-bottom:.18mm solid #aaa;align-items:stretch}
+.rd-sheet.rd-ten124 .rd-question{display:flex;flex-direction:row;align-items:flex-start;gap:1.2mm;flex:1 1 auto;width:100%;height:auto;max-height:none;min-height:0}
+.rd-sheet.rd-ten124 .rd-number{align-self:flex-start;margin:0;width:5.5mm;height:5.5mm;font-size:10pt}
+.rd-sheet.rd-ten124 .rd-qbody{writing-mode:horizontal-tb;text-orientation:mixed;flex:1;min-width:0;min-height:0;max-width:100%;padding:0;font-size:10pt;line-height:1.24;letter-spacing:0}
+.rd-sheet.rd-ten124[data-shared="false"] .rd-qbody{font-size:10.6pt;line-height:1.28}
+.rd-sheet.rd-ten124 .rd-qbody .rd-prompt,.rd-sheet.rd-ten124 .rd-qbody .rd-stimulus,.rd-sheet.rd-ten124 .rd-qbody .rd-options{display:block;white-space:normal;padding:0;margin:0}
+.rd-sheet.rd-ten124 .rd-qbody .rd-stimulus{border:0;font-weight:400;margin-bottom:.7mm}
+.rd-sheet.rd-ten124 .rd-qbody .rd-options p{display:inline;margin:0 .9mm 0 0;white-space:normal}
+.rd-sheet.rd-ten124 .rd-qbody .rd-options p::before{content:none}
+.rd-sheet.rd-ten124 .rd-answer,.rd-sheet.rd-ten124 .rd-answer[data-format="write"],.rd-sheet.rd-ten124 .rd-answer[data-format="choice"],.rd-sheet.rd-ten124 .rd-answer[data-format="order"]{writing-mode:horizontal-tb;align-self:stretch;flex:none;width:100%;height:7.3mm;min-height:7.3mm;max-width:none;margin:0;padding:.7mm 1.2mm;font-size:10pt;line-height:1.22}
+.rd-sheet.rd-ten124 .rd-answer[data-format="choice"],.rd-sheet.rd-ten124 .rd-answer[data-format="order"]{width:23mm;align-self:flex-end}
+.rd-sheet.rd-ten124 .rd-answer[data-is-answer="true"]{height:auto;min-height:7.3mm;font-size:9.3pt}
+.rd-sheet.rd-ten124 .rd-answer[data-long="true"]{min-height:9.5mm;height:auto}
+.rd-sheet.rd-ten124 .rd-answer[data-long="true"][data-is-answer="false"]{height:10mm}
+.rd-sheet.rd-ten124 .rd-long-explain{display:none}
+.soc-sheet[data-questions="10"] .soc-questions[data-mode="map"] .soc-ten-text{grid-column:1/-1;min-height:0}
+.soc-sheet[data-questions="10"] .soc-questions[data-mode="map"] .soc-ten-text .soc-answer{flex:0 0 48mm;width:48mm;min-height:7mm}
+.soc-sheet[data-questions="10"] .soc-questions[data-mode="map"] .soc-ten-text .soc-qtext{font-size:10.8pt;line-height:1.25}
+.soc-sheet[data-questions="10"] .soc-questions[data-mode="map"] .soc-ten-text .soc-number{font-size:11pt}
+.soc-sheet[data-questions="10"] .soc-questions[data-mode="direction"] .soc-qtext{font-size:10.5pt;line-height:1.2}
+.soc-sheet[data-questions="10"] .soc-questions[data-mode="facts"] .soc-qtext{font-size:10.5pt;line-height:1.22}
+.soc-sheet[data-questions="10"] .soc-questions[data-mode="facts"] .soc-answer{font-size:10pt;line-height:1.2}
+.sheet[data-data][data-questions="10"] .dt-draw .dt-source{flex-basis:32%}
+.sheet[data-data][data-questions="10"] .dt-draw .dt-question{font-size:10pt}
+</style>
+</head><body>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.24</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -2715,7 +2763,7 @@ dtRegister('stats','平均・代表値',[
 dtRegister('freq','度数・ドット',[
  ['dot-count','ドットプロットの読み取り','dot','dot-count'],['dot-total','ドットプロットの人数','dot','dot-total'],['dot-mode','ドットプロットの最頻値','dot','mode'],['dot-median','ドットプロットの中央値','dot','median'],['dot-draw','ドットプロットをかく','dot','draw'],['freq-read','度数分布表の読み取り','frequency','freq-read'],['freq-max','最も人数が多い階級','frequency','freq-max'],['freq-total','度数の合計','frequency','freq-total'],['freq-missing','度数分布表の空欄','frequency','freq-missing'],['freq-draw','度数分布表を作る','frequency','draw']]);
 dtMix('all','mix','データの活用（総合）',dtGroups);
-const dtCounts=u=>u?.draw?[5]:DATA_COUNTS;
+const dtCounts=u=>DATA_COUNTS;
 units.push(...dataUnits);
 
 // Original contextual arithmetic problems. Grade bands reference MEXT 2017 elementary arithmetic,
@@ -3937,10 +3985,10 @@ function dailyDay(date=dailyJST()){const d=(dailyEpoch(date)-dailyEpoch(RD_DAILY
 function dailyAdd(date,n){return new Date(dailyEpoch(date)+n*86400000).toISOString().slice(0,10);}
 function dailyHash(s){let v=2166136261;for(const c of s){v=Math.imul(v^c.charCodeAt(0),16777619);}return v>>>0;}
 function dailyShuffle(values,seed){const a=values.slice();let x=dailyHash(seed)||1;for(let i=a.length-1;i>0;i--){x^=x<<13;x^=x>>>17;x^=x<<5;const j=(x>>>0)%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
-function dailyPages(unit,date=dailyJST()){
+function dailyPages(unit,date=dailyJST(),n=5){
  const day=dailyDay(date),page=unit.get()[0].filter(q=>q.dailyDay===day);
  if(page.length!==5)throw Error('日替わり教材を読み込めません。');
- return [page.map(q=>{
+ return [ten124Shared(page,n).map(q=>{
   const base={...q,dailyDate:date};
   if(q.format==='choice'){
    // Stable across devices and reprints; repeat cycle retains the original answer order.
@@ -3950,16 +3998,17 @@ function dailyPages(unit,date=dailyJST()){
   return {...base,displayAnswer:q.answer,answerText:q.answer};
  })];
 }
-function dailyRoot(grade,date,personId,printName=true,printDate=true){
+function dailyRoot(grade,date,personId,printName=true,printDate=true,n=5){
  const unit=unitById['jp-'+grade+'-rd-daily'];if(!unit)throw Error('学年を選択してください。');
- const pages=dailyPages(unit,date),name=printName?(data.people.find(p=>p.id===personId)?.name||''):'';
- const config={op:'kanji',unitId:unit.id,stages:[],count:1,questionsPerPage:5,personId,printName,dateMode:printDate?'fixed':'blank',date,dailyDate:date};
- return {id:id(),schema:1,created:new Date().toISOString(),config,title:sheetTitle(unit,[])+'（'+date.slice(5).replace('-','月')+'日）',name,date:printDate?date:'',scheduledDate:date,remainder:false,questionsPerPage:5,pages};
+ const pages=dailyPages(unit,date,n),name=printName?(data.people.find(p=>p.id===personId)?.name||''):'';
+ const config={op:'kanji',unitId:unit.id,stages:[],count:1,questionsPerPage:n,personId,printName,dateMode:printDate?'fixed':'blank',date,dailyDate:date};
+ return {id:id(),schema:1,created:new Date().toISOString(),config,title:sheetTitle(unit,[])+'（'+date.slice(5).replace('-','月')+'日）',name,date:printDate?date:'',scheduledDate:date,remainder:false,questionsPerPage:n,pages};
 }
 function dailyRecordDate(r){const p=r?.snapshot;return p?.config?.dailyDate||p?.pages?.[0]?.[0]?.dailyDate||'';}
 function dailyRecordBest(records,personId,grade,date){
- const matches=records.filter(r=>r.personId===personId&&r.unitId==='jp-'+grade+'-rd-daily'&&dailyRecordDate(r)===date&&Number.isFinite(r.score)&&r.total===5);
- return matches.length?Math.max(...matches.map(r=>r.score)):null;
+ const matches=records.filter(r=>r.personId===personId&&r.unitId==='jp-'+grade+'-rd-daily'&&dailyRecordDate(r)===date&&Number.isFinite(r.score)&&[5,10].includes(r.total));
+ matches.sort((a,b)=>b.score/b.total-a.score/a.total||b.total-a.total);
+ return matches.length?{score:matches[0].score,total:matches[0].total}:null;
 }
 function dailyTrayState(){
  const raw=localStorage.getItem(CUSTOM19_STORE);
@@ -3967,10 +4016,134 @@ function dailyTrayState(){
  return c19Read();
 }
 function dailyQueueKey(personId,unit,date){return 'daily:'+JSON.stringify([personId,unit,date]);}
-function dailyTrayHas(personId,grade,date){
+function dailyTrayHas(personId,grade,date,n=null){
  const unit='jp-'+grade+'-rd-daily';
- return c19Data.tray.some(x=>{let found=false;c19Walk(x.root,p=>{if(!p.reviewFocus&&p.config?.unitId===unit&&(p.config.personId||'')===personId&&(p.config.dailyDate||p.pages?.[0]?.[0]?.dailyDate)===date)found=true;});return found;});
+ return c19Data.tray.some(x=>{let found=false;c19Walk(x.root,p=>{if(!p.reviewFocus&&p.config?.unitId===unit&&(p.config.personId||'')===personId&&(p.config.dailyDate||p.pages?.[0]?.[0]?.dailyDate)===date&&(n===null||p.pages?.[0]?.length===n))found=true;});return found;});
 }
+
+// Ver.1.24: additional questions are separate from the existing five-question banks.
+// The 5-question layout, original question IDs, dated lesson cycle and stored snapshots are unchanged.
+const ten124ReadingCache=new Map();
+// Build-time fixed source spans: same exact additions on every browser, including offline.
+const ten124ReadingSpans={"jp-1-rd-short-p01":[[16,3],[27,2],[53,3],[57,3],[63,2]],"jp-1-rd-short-p02":[[6,2],[20,2],[34,2],[49,2],[66,2]],"jp-1-rd-short-p03":[[8,2],[20,2],[44,3],[54,2],[58,2]],"jp-1-rd-short-p04":[[12,2],[23,4],[36,2],[59,2],[75,2]],"jp-1-rd-short-p05":[[4,2],[24,2],[41,2],[60,2],[72,3]],"jp-1-rd-short-b174-p01":[[4,2],[20,3],[32,3],[42,2],[55,2]],"jp-1-rd-short-b178-lesson01":[[7,4],[20,2],[36,2],[49,2],[65,2]],"jp-1-rd-story-p01":[[17,2],[31,2],[54,2],[77,3],[102,4]],"jp-1-rd-story-p02":[[21,2],[38,2],[72,4],[92,2],[115,2]],"jp-1-rd-story-p03":[[4,3],[34,4],[59,2],[97,3],[118,2]],"jp-1-rd-story-p04":[[12,2],[37,3],[65,2],[91,2],[116,3]],"jp-1-rd-story-p05":[[16,2],[36,3],[69,2],[84,2],[114,2]],"jp-1-rd-story-b174-p01":[[8,2],[23,2],[35,4],[54,2],[67,2]],"jp-1-rd-story-b178-lesson01":[[15,2],[22,2],[49,3],[70,2],[90,2]],"jp-1-rd-explain-p01":[[6,4],[31,2],[56,3],[74,2],[90,2]],"jp-1-rd-explain-p02":[[5,2],[22,3],[44,4],[68,2],[91,2]],"jp-1-rd-explain-p03":[[12,2],[28,2],[48,3],[69,2],[87,3]],"jp-1-rd-explain-p04":[[11,3],[35,2],[58,2],[81,2],[105,2]],"jp-1-rd-explain-p05":[[8,3],[30,2],[54,2],[74,2],[104,2]],"jp-1-rd-explain-b174-p01":[[14,2],[19,3],[32,2],[46,2],[62,2]],"jp-1-rd-explain-b178-lesson01":[[4,4],[38,2],[50,3],[69,3],[95,2]],"jp-2-rd-short-p01":[[9,2],[26,3],[45,3],[59,2],[68,2]],"jp-2-rd-short-p02":[[9,3],[31,3],[51,2],[65,2],[87,2]],"jp-2-rd-short-p03":[[4,2],[27,2],[38,3],[55,2],[73,2]],"jp-2-rd-short-p04":[[16,2],[30,2],[46,3],[67,2],[70,2]],"jp-2-rd-short-p05":[[13,2],[27,2],[47,2],[71,3],[83,2]],"jp-2-rd-short-b174-p01":[[9,2],[19,3],[27,2],[38,2],[56,2]],"jp-2-rd-short-b178-lesson01":[[7,2],[19,2],[43,2],[55,2],[59,2]],"jp-2-rd-story-p01":[[14,2],[42,2],[72,2],[96,2],[132,2]],"jp-2-rd-story-p02":[[17,5],[33,3],[66,2],[94,2],[126,2]],"jp-2-rd-story-p03":[[10,3],[40,2],[72,3],[98,3],[118,3]],"jp-2-rd-story-p04":[[13,3],[48,2],[69,2],[98,2],[126,2]],"jp-2-rd-story-p05":[[20,2],[44,3],[75,5],[111,2],[143,2]],"jp-2-rd-story-b174-p01":[[15,2],[27,3],[46,3],[69,3],[85,2]],"jp-2-rd-story-b178-lesson01":[[6,2],[49,2],[72,4],[103,3],[131,2]],"jp-2-rd-explain-p01":[[0,4],[37,2],[68,3],[90,2],[114,3]],"jp-2-rd-explain-p02":[[18,3],[35,2],[60,2],[92,2],[119,2]],"jp-2-rd-explain-p03":[[6,2],[36,2],[55,2],[87,2],[112,2]],"jp-2-rd-explain-p04":[[12,3],[33,2],[65,2],[87,2],[108,2]],"jp-2-rd-explain-p05":[[20,2],[35,2],[64,2],[87,3],[109,2]],"jp-2-rd-explain-b174-p01":[[9,4],[22,2],[45,2],[59,2],[73,3]],"jp-2-rd-explain-b178-lesson01":[[8,2],[28,3],[63,2],[91,2],[106,2]],"jp-3-rd-short-p01":[[9,2],[39,2],[52,2],[69,2],[90,2]],"jp-3-rd-short-p02":[[6,2],[26,2],[55,2],[66,2],[85,2]],"jp-3-rd-short-p03":[[11,2],[27,2],[57,2],[72,2],[94,2]],"jp-3-rd-short-p04":[[10,2],[38,2],[53,3],[72,2],[88,2]],"jp-3-rd-short-p05":[[12,2],[31,2],[45,3],[79,2],[93,2]],"jp-3-rd-short-b174-p01":[[3,2],[25,3],[38,2],[56,3],[73,2]],"jp-3-rd-short-b178-lesson01":[[8,2],[19,2],[32,2],[41,2],[59,2]],"jp-3-rd-story-p01":[[7,2],[43,2],[67,3],[103,2],[134,2]],"jp-3-rd-story-p02":[[6,2],[32,4],[73,3],[95,2],[121,2]],"jp-3-rd-story-p03":[[20,3],[41,2],[71,3],[100,2],[127,2]],"jp-3-rd-story-p04":[[13,2],[50,2],[81,3],[107,2],[137,2]],"jp-3-rd-story-p05":[[16,2],[39,2],[59,2],[95,2],[116,3]],"jp-3-rd-story-b174-p01":[[11,2],[33,2],[54,3],[71,4],[91,2]],"jp-3-rd-story-b178-lesson01":[[14,3],[47,3],[66,3],[94,5],[114,2]],"jp-3-rd-explain-p01":[[12,2],[28,2],[64,2],[88,3],[111,4]],"jp-3-rd-explain-p02":[[11,3],[29,2],[48,3],[74,2],[94,3]],"jp-3-rd-explain-p03":[[8,2],[35,2],[59,2],[91,2],[105,3]],"jp-3-rd-explain-p04":[[5,2],[37,2],[67,2],[93,2],[116,2]],"jp-3-rd-explain-p05":[[13,4],[36,2],[43,3],[74,2],[94,3]],"jp-3-rd-explain-b174-p01":[[12,2],[29,2],[46,2],[77,2],[89,2]],"jp-3-rd-explain-b178-lesson01":[[10,2],[39,2],[65,2],[90,2],[110,2]],"jp-4-rd-short-p01":[[11,2],[21,2],[44,2],[53,2],[61,2]],"jp-4-rd-short-p02":[[8,2],[25,2],[45,2],[65,2],[72,3]],"jp-4-rd-short-p03":[[8,2],[20,2],[44,2],[64,2],[82,3]],"jp-4-rd-short-p04":[[7,2],[33,2],[53,2],[70,3],[91,2]],"jp-4-rd-short-p05":[[9,3],[36,2],[54,2],[74,2],[100,2]],"jp-4-rd-short-b174-p01":[[10,2],[27,2],[42,2],[55,3],[78,2]],"jp-4-rd-short-b178-lesson01":[[3,2],[34,3],[49,2],[56,2],[82,2]],"jp-4-rd-story-p01":[[14,2],[43,2],[67,3],[95,2],[122,4]],"jp-4-rd-story-p02":[[20,3],[42,2],[71,2],[96,2],[111,2]],"jp-4-rd-story-p03":[[20,2],[50,2],[59,2],[102,2],[130,2]],"jp-4-rd-story-p04":[[15,2],[38,2],[69,2],[101,2],[132,2]],"jp-4-rd-story-p05":[[17,2],[44,2],[78,2],[102,2],[131,3]],"jp-4-rd-story-b174-p01":[[14,2],[28,2],[47,2],[65,2],[90,2]],"jp-4-rd-story-b178-lesson01":[[22,2],[52,2],[78,2],[105,2],[141,2]],"jp-4-rd-explain-p01":[[13,3],[33,2],[53,2],[78,2],[103,4]],"jp-4-rd-explain-p02":[[8,2],[35,2],[59,2],[78,2],[108,2]],"jp-4-rd-explain-p03":[[18,2],[35,2],[70,2],[86,2],[111,2]],"jp-4-rd-explain-p04":[[13,2],[31,2],[51,3],[71,2],[100,2]],"jp-4-rd-explain-p05":[[12,2],[32,2],[70,2],[91,4],[121,2]],"jp-4-rd-explain-b174-p01":[[9,2],[24,3],[44,2],[62,2],[80,2]],"jp-4-rd-explain-b178-lesson01":[[16,2],[41,2],[58,2],[85,2],[112,2]],"jp-5-rd-short-p01":[[9,2],[32,2],[49,3],[75,2],[94,2]],"jp-5-rd-short-p02":[[11,2],[32,3],[56,2],[67,2],[89,2]],"jp-5-rd-short-p03":[[7,2],[26,2],[44,2],[66,2],[85,4]],"jp-5-rd-short-p04":[[12,2],[30,3],[54,3],[68,2],[92,2]],"jp-5-rd-short-p05":[[8,2],[31,2],[55,2],[64,2],[89,2]],"jp-5-rd-short-b174-p01":[[7,2],[31,2],[40,2],[55,2],[67,2]],"jp-5-rd-short-b178-lesson01":[[9,3],[24,2],[44,2],[62,2],[76,2]],"jp-5-rd-story-p01":[[15,2],[49,2],[86,3],[119,2],[151,2]],"jp-5-rd-story-p02":[[11,2],[50,2],[88,2],[113,2],[151,3]],"jp-5-rd-story-p03":[[15,2],[48,2],[81,2],[107,2],[144,2]],"jp-5-rd-story-p04":[[12,2],[46,3],[76,2],[101,2],[138,3]],"jp-5-rd-story-p05":[[19,3],[45,3],[74,2],[103,2],[137,2]],"jp-5-rd-story-b174-p01":[[6,2],[28,2],[60,2],[77,4],[98,2]],"jp-5-rd-story-b178-lesson01":[[17,2],[50,2],[71,2],[102,2],[129,2]],"jp-5-rd-explain-p01":[[16,2],[46,3],[75,2],[111,2],[135,2]],"jp-5-rd-explain-p02":[[15,2],[47,2],[78,2],[107,2],[140,2]],"jp-5-rd-explain-p03":[[14,2],[40,2],[67,2],[96,2],[120,2]],"jp-5-rd-explain-p04":[[13,2],[44,2],[69,2],[97,3],[127,3]],"jp-5-rd-explain-p05":[[13,2],[38,2],[65,2],[91,2],[118,3]],"jp-5-rd-explain-b174-p01":[[9,3],[31,2],[49,3],[71,2],[82,2]],"jp-5-rd-explain-b178-lesson01":[[12,2],[48,3],[71,2],[96,3],[126,2]],"jp-6-rd-short-p01":[[16,2],[32,2],[54,3],[73,2],[97,2]],"jp-6-rd-short-p02":[[12,2],[26,3],[41,2],[63,2],[84,2]],"jp-6-rd-short-p03":[[9,2],[29,2],[52,2],[69,2],[88,2]],"jp-6-rd-short-p04":[[9,2],[30,2],[45,2],[66,2],[77,2]],"jp-6-rd-short-p05":[[10,2],[39,2],[57,2],[74,2],[96,2]],"jp-6-rd-short-b174-p01":[[9,2],[25,2],[46,2],[67,2],[79,3]],"jp-6-rd-short-b178-lesson01":[[11,2],[26,2],[44,2],[67,2],[83,2]],"jp-6-rd-story-p01":[[20,2],[58,2],[89,2],[124,2],[165,3]],"jp-6-rd-story-p02":[[15,2],[47,2],[77,2],[118,3],[138,2]],"jp-6-rd-story-p03":[[17,2],[52,3],[86,2],[118,2],[157,3]],"jp-6-rd-story-p04":[[15,2],[49,3],[74,2],[110,2],[142,2]],"jp-6-rd-story-p05":[[12,2],[47,2],[87,2],[114,3],[145,2]],"jp-6-rd-story-b174-p01":[[8,2],[35,2],[66,2],[80,2],[104,2]],"jp-6-rd-story-b178-lesson01":[[16,2],[48,2],[82,2],[112,2],[148,2]],"jp-6-rd-explain-p01":[[13,2],[44,2],[74,2],[108,2],[143,2]],"jp-6-rd-explain-p02":[[17,2],[44,3],[80,2],[109,2],[139,2]],"jp-6-rd-explain-p03":[[16,3],[48,2],[80,2],[115,2],[146,2]],"jp-6-rd-explain-p04":[[8,2],[39,3],[72,2],[94,2],[123,2]],"jp-6-rd-explain-p05":[[17,3],[48,2],[75,4],[106,2],[134,2]],"jp-6-rd-explain-b174-p01":[[13,2],[30,2],[59,3],[83,2],[104,2]],"jp-6-rd-explain-b178-lesson01":[[14,2],[43,2],[68,4],[96,2],[128,2]],"jp-1-rd-long-p01":[[17,2],[54,2],[92,4],[125,2],[170,5]],"jp-1-rd-long-p02":[[10,3],[52,3],[89,2],[125,4],[158,4]],"jp-1-rd-long-p03":[[19,2],[46,3],[81,2],[114,2],[154,2]],"jp-1-rd-long-p04":[[23,2],[54,2],[91,2],[127,2],[165,2]],"jp-1-rd-long-p05":[[18,4],[58,2],[106,2],[150,2],[194,3]],"jp-2-rd-long-p01":[[24,2],[76,2],[115,2],[169,2],[225,2]],"jp-2-rd-long-p02":[[22,2],[70,2],[110,3],[161,2],[214,2]],"jp-2-rd-long-p03":[[24,3],[67,2],[103,2],[146,3],[196,3]],"jp-2-rd-long-p04":[[33,2],[61,2],[109,2],[153,2],[195,2]],"jp-2-rd-long-p05":[[18,3],[67,2],[132,3],[182,3],[235,2]],"jp-3-rd-long-p01":[[25,2],[81,2],[133,2],[190,4],[231,2]],"jp-3-rd-long-p02":[[30,3],[72,2],[124,3],[168,3],[224,2]],"jp-3-rd-long-p03":[[18,2],[73,2],[121,2],[170,3],[223,2]],"jp-3-rd-long-p04":[[27,2],[78,2],[123,2],[181,2],[229,2]],"jp-3-rd-long-p05":[[31,3],[92,3],[139,2],[189,2],[250,2]],"jp-4-rd-long-p01":[[31,3],[102,3],[156,2],[208,2],[279,4]],"jp-4-rd-long-p02":[[39,2],[94,3],[148,2],[212,2],[267,2]],"jp-4-rd-long-p03":[[26,2],[83,2],[139,3],[191,3],[243,2]],"jp-4-rd-long-p04":[[30,2],[90,2],[150,3],[202,3],[266,2]],"jp-4-rd-long-p05":[[34,2],[86,2],[154,2],[217,2],[283,3]],"jp-5-rd-long-p01":[[36,2],[112,2],[186,3],[257,2],[337,2]],"jp-5-rd-long-p02":[[35,2],[103,2],[179,2],[254,2],[325,2]],"jp-5-rd-long-p03":[[31,2],[98,4],[176,3],[243,2],[311,2]],"jp-5-rd-long-p04":[[31,2],[97,3],[163,2],[227,2],[296,2]],"jp-5-rd-long-p05":[[41,2],[118,3],[191,4],[273,2],[354,2]],"jp-6-rd-long-p01":[[44,2],[126,2],[222,3],[313,3],[402,2]],"jp-6-rd-long-p02":[[40,4],[124,3],[214,2],[297,2],[386,3]],"jp-6-rd-long-p03":[[45,2],[120,2],[200,3],[279,4],[352,2]],"jp-6-rd-long-p04":[[46,4],[120,2],[202,2],[291,2],[374,2]],"jp-6-rd-long-p05":[[47,2],[129,2],[218,3],[304,2],[389,2]],"jp-1-rd-daily-p01":[[16,3],[53,2],[81,2],[118,2],[143,3]],"jp-1-rd-daily-p02":[[18,2],[44,2],[79,2],[104,2],[135,2]],"jp-1-rd-daily-p03":[[13,4],[45,2],[73,2],[102,2],[140,2]],"jp-1-rd-daily-p04":[[23,3],[46,2],[74,3],[107,2],[123,3]],"jp-1-rd-daily-p05":[[16,3],[50,2],[79,3],[113,2],[140,2]],"jp-1-rd-daily-p06":[[17,2],[54,2],[92,4],[125,2],[170,5]],"jp-1-rd-daily-p07":[[9,2],[45,3],[70,3],[101,2],[130,3]],"jp-1-rd-daily-p08":[[15,3],[42,2],[68,3],[103,3],[123,4]],"jp-1-rd-daily-p09":[[14,2],[49,2],[72,2],[98,2],[132,3]],"jp-1-rd-daily-p10":[[17,2],[42,2],[72,3],[103,2],[134,2]],"jp-1-rd-daily-p11":[[12,3],[33,2],[67,2],[98,2],[118,3]],"jp-1-rd-daily-p12":[[10,3],[52,3],[89,2],[125,4],[158,4]],"jp-1-rd-daily-p13":[[15,2],[41,2],[70,2],[96,3],[126,2]],"jp-1-rd-daily-p14":[[12,3],[40,2],[78,2],[114,3],[138,3]],"jp-1-rd-daily-p15":[[14,2],[36,3],[73,2],[101,2],[130,2]],"jp-1-rd-daily-p16":[[14,2],[55,2],[70,2],[87,3],[126,3]],"jp-1-rd-daily-p17":[[13,2],[41,2],[67,3],[96,2],[118,2]],"jp-1-rd-daily-p18":[[19,2],[46,3],[81,2],[114,2],[154,2]],"jp-1-rd-daily-p19":[[12,2],[37,2],[63,2],[101,2],[128,3]],"jp-1-rd-daily-p20":[[13,2],[48,2],[73,2],[101,3],[131,4]],"jp-1-rd-daily-p21":[[11,2],[28,2],[65,3],[99,2],[127,3]],"jp-1-rd-daily-p22":[[17,3],[40,3],[65,2],[107,4],[125,2]],"jp-1-rd-daily-p23":[[17,2],[49,2],[68,3],[94,2],[128,3]],"jp-1-rd-daily-p24":[[23,2],[54,2],[91,2],[127,2],[165,2]],"jp-1-rd-daily-p25":[[15,3],[44,2],[78,2],[104,3],[129,2]],"jp-1-rd-daily-p26":[[12,3],[29,4],[67,2],[87,2],[116,3]],"jp-1-rd-daily-p27":[[12,3],[36,2],[66,3],[90,2],[114,2]],"jp-1-rd-daily-p28":[[13,3],[43,3],[65,2],[93,3],[130,3]],"jp-1-rd-daily-p29":[[12,4],[29,2],[69,3],[83,2],[115,4]],"jp-1-rd-daily-p30":[[18,4],[58,2],[106,2],[150,2],[194,3]],"jp-1-rd-daily-p31":[[13,2],[54,3],[92,3],[125,2],[166,2]],"jp-1-rd-daily-p32":[[9,2],[39,2],[76,2],[106,3],[132,3]],"jp-1-rd-daily-p33":[[13,3],[39,2],[62,3],[93,2],[115,4]],"jp-1-rd-daily-p34":[[11,2],[40,3],[60,2],[86,2],[111,2]],"jp-1-rd-daily-p35":[[13,2],[37,2],[71,3],[88,4],[108,3]],"jp-1-rd-daily-p36":[[16,2],[43,2],[61,2],[86,2],[113,3]],"jp-1-rd-daily-p37":[[11,3],[40,2],[66,4],[93,2],[113,2]],"jp-1-rd-daily-p38":[[14,2],[45,2],[61,3],[93,3],[123,4]],"jp-1-rd-daily-p39":[[14,2],[40,2],[60,2],[84,3],[113,3]],"jp-1-rd-daily-p40":[[9,2],[26,3],[51,2],[77,3],[110,2]],"jp-1-rd-daily-p41":[[5,2],[33,3],[67,3],[88,2],[112,3]],"jp-1-rd-daily-p42":[[21,4],[41,3],[65,2],[84,2],[110,2]],"jp-1-rd-daily-p43":[[20,2],[35,3],[53,2],[77,2],[106,3]],"jp-1-rd-daily-p44":[[4,2],[39,2],[63,2],[92,2],[122,4]],"jp-1-rd-daily-p45":[[12,3],[35,3],[61,2],[91,2],[123,2]],"jp-1-rd-daily-p46":[[13,2],[31,2],[47,2],[74,2],[92,2]],"jp-1-rd-daily-p47":[[5,4],[28,3],[55,4],[78,2],[95,2]],"jp-1-rd-daily-p48":[[14,2],[32,3],[60,2],[77,3],[108,2]],"jp-1-rd-daily-p49":[[14,2],[40,2],[60,4],[89,2],[113,3]],"jp-1-rd-daily-p50":[[18,2],[31,2],[56,3],[77,2],[102,2]],"jp-1-rd-daily-p51":[[23,3],[34,2],[63,2],[72,2],[98,3]],"jp-1-rd-daily-p52":[[10,3],[36,2],[48,3],[79,3],[100,2]],"jp-1-rd-daily-p53":[[0,2],[42,3],[64,2],[92,2],[115,2]],"jp-1-rd-daily-p54":[[17,3],[31,2],[52,2],[71,3],[97,3]],"jp-1-rd-daily-p55":[[9,4],[42,2],[66,2],[87,2],[121,3]],"jp-1-rd-daily-p56":[[12,3],[36,3],[58,2],[82,4],[106,4]],"jp-1-rd-daily-p57":[[11,2],[36,3],[65,3],[90,2],[117,4]],"jp-1-rd-daily-p58":[[15,2],[31,2],[52,2],[73,2],[96,2]],"jp-1-rd-daily-p59":[[12,4],[36,2],[57,2],[86,2],[117,3]],"jp-1-rd-daily-p60":[[17,3],[31,4],[59,3],[83,3],[106,2]],"jp-1-rd-daily-p61":[[14,4],[37,2],[56,2],[84,2],[114,2]],"jp-1-rd-daily-p62":[[4,3],[42,2],[57,2],[79,3],[108,3]],"jp-1-rd-daily-p63":[[21,2],[46,2],[70,2],[105,2],[131,3]],"jp-1-rd-daily-p64":[[10,3],[37,2],[55,2],[78,2],[98,2]],"jp-1-rd-daily-p65":[[8,2],[28,2],[41,2],[69,2],[87,3]],"jp-1-rd-daily-p66":[[9,2],[21,2],[48,2],[71,3],[90,4]],"jp-1-rd-daily-p67":[[19,2],[32,3],[58,2],[82,3],[111,3]],"jp-1-rd-daily-p68":[[12,2],[36,3],[53,3],[76,2],[102,2]],"jp-1-rd-daily-p69":[[14,3],[35,2],[63,2],[82,2],[110,2]],"jp-1-rd-daily-p70":[[19,2],[34,3],[51,3],[72,3],[96,2]],"jp-1-rd-daily-p71":[[5,3],[33,3],[60,3],[85,2],[112,4]],"jp-1-rd-daily-p72":[[5,3],[35,2],[68,3],[80,3],[105,2]],"jp-1-rd-daily-p73":[[8,2],[35,3],[61,4],[101,2],[115,3]],"jp-1-rd-daily-p74":[[15,2],[40,2],[62,2],[89,2],[110,2]],"jp-1-rd-daily-p75":[[3,2],[39,2],[69,4],[94,3],[125,3]],"jp-1-rd-daily-p76":[[4,3],[36,2],[62,3],[89,2],[113,2]],"jp-1-rd-daily-p77":[[12,2],[37,2],[64,3],[84,2],[106,2]],"jp-1-rd-daily-p78":[[20,2],[33,2],[48,2],[85,3],[91,2]],"jp-1-rd-daily-p79":[[22,3],[40,2],[63,2],[84,3],[110,3]],"jp-1-rd-daily-p80":[[10,3],[40,2],[61,3],[80,2],[115,2]],"jp-1-rd-daily-p81":[[8,2],[37,2],[58,3],[92,3],[108,4]],"jp-1-rd-daily-p82":[[16,3],[31,3],[59,3],[78,2],[109,2]],"jp-1-rd-daily-p83":[[6,2],[36,2],[60,3],[91,2],[111,3]],"jp-1-rd-daily-p84":[[9,3],[41,3],[50,4],[75,2],[96,2]],"jp-1-rd-daily-p85":[[12,2],[37,2],[64,3],[86,2],[117,3]],"jp-1-rd-daily-p86":[[23,2],[35,2],[58,2],[76,2],[103,2]],"jp-1-rd-daily-p87":[[15,2],[31,2],[59,3],[86,2],[106,3]],"jp-1-rd-daily-p88":[[20,2],[45,2],[53,3],[89,2],[112,3]],"jp-1-rd-daily-p89":[[14,2],[28,3],[65,2],[92,2],[115,2]],"jp-1-rd-daily-p90":[[13,2],[37,2],[65,3],[82,2],[113,3]],"jp-2-rd-daily-p01":[[16,2],[56,2],[83,2],[121,2],[160,2]],"jp-2-rd-daily-p02":[[14,2],[55,2],[77,3],[103,2],[146,3]],"jp-2-rd-daily-p03":[[16,3],[33,2],[73,3],[105,2],[128,2]],"jp-2-rd-daily-p04":[[11,3],[43,2],[76,4],[119,2],[147,4]],"jp-2-rd-daily-p05":[[14,3],[49,3],[76,2],[116,2],[140,3]],"jp-2-rd-daily-p06":[[24,2],[76,2],[115,2],[169,2],[225,2]],"jp-2-rd-daily-p07":[[23,2],[53,2],[104,2],[125,2],[166,3]],"jp-2-rd-daily-p08":[[14,2],[51,2],[86,3],[120,2],[156,4]],"jp-2-rd-daily-p09":[[18,2],[57,2],[83,3],[122,2],[153,3]],"jp-2-rd-daily-p10":[[17,3],[53,2],[79,2],[109,2],[138,2]],"jp-2-rd-daily-p11":[[19,2],[52,2],[90,2],[127,3],[166,3]],"jp-2-rd-daily-p12":[[22,2],[70,2],[110,3],[161,2],[214,2]],"jp-2-rd-daily-p13":[[14,2],[48,2],[80,2],[108,4],[142,3]],"jp-2-rd-daily-p14":[[12,4],[54,3],[92,2],[120,2],[160,3]],"jp-2-rd-daily-p15":[[16,3],[45,2],[76,2],[102,2],[139,3]],"jp-2-rd-daily-p16":[[13,2],[35,2],[78,2],[98,2],[144,2]],"jp-2-rd-daily-p17":[[20,2],[51,2],[83,2],[123,3],[151,3]],"jp-2-rd-daily-p18":[[24,3],[67,2],[103,2],[146,3],[196,3]],"jp-2-rd-daily-p19":[[17,4],[49,2],[91,3],[111,2],[157,3]],"jp-2-rd-daily-p20":[[17,3],[45,3],[75,4],[107,4],[138,2]],"jp-2-rd-daily-p21":[[10,2],[49,4],[79,2],[116,2],[146,4]],"jp-2-rd-daily-p22":[[17,2],[47,4],[78,2],[125,2],[151,4]],"jp-2-rd-daily-p23":[[14,2],[35,2],[76,3],[93,2],[110,3]],"jp-2-rd-daily-p24":[[33,2],[61,2],[109,2],[153,2],[195,2]],"jp-2-rd-daily-p25":[[17,3],[53,3],[77,2],[107,2],[139,2]],"jp-2-rd-daily-p26":[[12,4],[55,3],[73,4],[104,2],[127,3]],"jp-2-rd-daily-p27":[[9,4],[43,2],[74,3],[100,2],[132,2]],"jp-2-rd-daily-p28":[[14,2],[49,2],[72,2],[113,2],[142,2]],"jp-2-rd-daily-p29":[[5,2],[38,3],[81,2],[104,3],[131,2]],"jp-2-rd-daily-p30":[[18,3],[67,2],[132,3],[182,3],[235,2]],"jp-2-rd-daily-p31":[[23,2],[60,2],[108,3],[155,2],[198,2]],"jp-2-rd-daily-p32":[[9,2],[50,2],[88,2],[116,4],[151,3]],"jp-2-rd-daily-p33":[[23,3],[55,3],[87,2],[125,2],[162,4]],"jp-2-rd-daily-p34":[[11,2],[40,3],[82,2],[108,4],[142,2]],"jp-2-rd-daily-p35":[[15,2],[47,3],[71,3],[107,3],[133,3]],"jp-2-rd-daily-p36":[[16,2],[43,2],[73,4],[107,3],[136,3]],"jp-2-rd-daily-p37":[[11,3],[52,2],[83,2],[121,2],[141,2]],"jp-2-rd-daily-p38":[[16,2],[45,2],[79,2],[106,3],[137,2]],"jp-2-rd-daily-p39":[[14,2],[40,2],[73,2],[107,4],[140,2]],"jp-2-rd-daily-p40":[[9,2],[41,2],[77,3],[108,2],[121,2]],"jp-2-rd-daily-p41":[[5,2],[53,3],[79,2],[106,2],[138,3]],"jp-2-rd-daily-p42":[[21,4],[41,3],[65,2],[109,2],[140,2]],"jp-2-rd-daily-p43":[[20,2],[39,2],[70,4],[94,2],[124,2]],"jp-2-rd-daily-p44":[[17,2],[49,2],[66,4],[115,2],[135,3]],"jp-2-rd-daily-p45":[[19,3],[52,2],[80,4],[111,2],[154,2]],"jp-2-rd-daily-p46":[[13,2],[36,2],[74,2],[96,3],[109,2]],"jp-2-rd-daily-p47":[[5,4],[47,2],[66,2],[97,2],[114,2]],"jp-2-rd-daily-p48":[[14,2],[48,2],[77,3],[93,2],[133,2]],"jp-2-rd-daily-p49":[[14,2],[40,2],[78,4],[105,3],[138,3]],"jp-2-rd-daily-p50":[[18,2],[38,2],[61,4],[95,2],[126,2]],"jp-2-rd-daily-p51":[[23,3],[42,3],[72,2],[97,3],[118,3]],"jp-2-rd-daily-p52":[[20,3],[48,3],[74,3],[111,3],[139,2]],"jp-2-rd-daily-p53":[[0,2],[42,3],[72,2],[114,2],[136,2]],"jp-2-rd-daily-p54":[[17,3],[39,2],[71,3],[95,2],[117,2]],"jp-2-rd-daily-p55":[[19,2],[45,2],[80,3],[108,2],[140,3]],"jp-2-rd-daily-p56":[[12,3],[43,2],[68,4],[100,2],[127,2]],"jp-2-rd-daily-p57":[[11,2],[42,2],[81,2],[111,2],[142,2]],"jp-2-rd-daily-p58":[[15,2],[40,2],[70,2],[99,2],[124,2]],"jp-2-rd-daily-p59":[[12,4],[45,2],[75,3],[100,2],[142,3]],"jp-2-rd-daily-p60":[[17,3],[40,2],[71,2],[104,4],[130,2]],"jp-2-rd-daily-p61":[[14,4],[48,2],[80,2],[114,2],[128,2]],"jp-2-rd-daily-p62":[[4,3],[42,2],[71,2],[98,3],[120,2]],"jp-2-rd-daily-p63":[[21,2],[46,2],[74,3],[119,3],[159,3]],"jp-2-rd-daily-p64":[[13,2],[41,2],[68,2],[78,2],[119,2]],"jp-2-rd-daily-p65":[[8,2],[41,2],[53,3],[88,3],[113,3]],"jp-2-rd-daily-p66":[[14,2],[44,2],[71,3],[91,3],[122,3]],"jp-2-rd-daily-p67":[[19,2],[58,2],[73,3],[103,3],[133,3]],"jp-2-rd-daily-p68":[[12,2],[40,2],[76,2],[103,3],[131,2]],"jp-2-rd-daily-p69":[[14,3],[42,2],[75,3],[106,2],[132,2]],"jp-2-rd-daily-p70":[[19,2],[34,3],[72,3],[88,3],[115,2]],"jp-2-rd-daily-p71":[[5,3],[49,2],[77,2],[114,2],[140,4]],"jp-2-rd-daily-p72":[[5,3],[45,2],[68,3],[106,2],[130,2]],"jp-2-rd-daily-p73":[[8,2],[51,2],[74,2],[115,2],[151,3]],"jp-2-rd-daily-p74":[[15,2],[42,2],[76,3],[106,3],[133,2]],"jp-2-rd-daily-p75":[[3,2],[55,2],[81,2],[112,2],[146,3]],"jp-2-rd-daily-p76":[[17,2],[44,2],[73,2],[101,2],[136,2]],"jp-2-rd-daily-p77":[[20,2],[48,2],[75,2],[110,3],[133,2]],"jp-2-rd-daily-p78":[[20,2],[33,2],[48,2],[83,2],[101,3]],"jp-2-rd-daily-p79":[[22,3],[40,2],[63,2],[98,2],[132,3]],"jp-2-rd-daily-p80":[[10,3],[43,2],[80,2],[103,2],[145,2]],"jp-2-rd-daily-p81":[[16,2],[42,2],[75,3],[104,4],[138,4]],"jp-2-rd-daily-p82":[[16,3],[49,2],[78,2],[107,3],[129,2]],"jp-2-rd-daily-p83":[[17,2],[45,2],[75,2],[109,2],[144,3]],"jp-2-rd-daily-p84":[[9,3],[41,3],[75,2],[104,2],[119,2]],"jp-2-rd-daily-p85":[[12,2],[47,2],[80,3],[112,2],[141,2]],"jp-2-rd-daily-p86":[[23,2],[45,2],[71,2],[94,2],[125,2]],"jp-2-rd-daily-p87":[[15,2],[45,2],[74,2],[107,2],[135,3]],"jp-2-rd-daily-p88":[[20,2],[45,2],[82,3],[97,3],[140,2]],"jp-2-rd-daily-p89":[[14,2],[42,2],[76,2],[102,2],[137,2]],"jp-2-rd-daily-p90":[[13,2],[42,2],[74,2],[100,2],[135,3]],"jp-3-rd-daily-p01":[[15,2],[56,2],[114,3],[158,2],[203,2]],"jp-3-rd-daily-p02":[[27,3],[68,2],[110,2],[160,2],[200,2]],"jp-3-rd-daily-p03":[[23,2],[71,2],[120,2],[160,2],[210,2]],"jp-3-rd-daily-p04":[[24,2],[66,3],[108,3],[153,2],[200,2]],"jp-3-rd-daily-p05":[[24,2],[69,2],[116,2],[161,2],[208,2]],"jp-3-rd-daily-p06":[[25,2],[81,2],[133,2],[190,4],[231,2]],"jp-3-rd-daily-p07":[[14,2],[65,2],[110,2],[159,3],[207,2]],"jp-3-rd-daily-p08":[[21,2],[59,2],[88,2],[128,3],[166,2]],"jp-3-rd-daily-p09":[[17,2],[63,2],[105,2],[148,4],[192,2]],"jp-3-rd-daily-p10":[[25,2],[64,2],[110,3],[157,2],[194,2]],"jp-3-rd-daily-p11":[[27,2],[74,2],[131,2],[171,2],[229,2]],"jp-3-rd-daily-p12":[[30,3],[72,2],[124,3],[168,3],[224,2]],"jp-3-rd-daily-p13":[[20,4],[59,2],[101,3],[141,2],[181,2]],"jp-3-rd-daily-p14":[[23,2],[62,2],[115,3],[156,2],[203,2]],"jp-3-rd-daily-p15":[[24,2],[63,2],[104,2],[147,2],[191,2]],"jp-3-rd-daily-p16":[[23,2],[67,3],[109,3],[151,3],[198,2]],"jp-3-rd-daily-p17":[[17,2],[65,2],[109,2],[154,3],[194,2]],"jp-3-rd-daily-p18":[[18,2],[73,2],[121,2],[170,3],[223,2]],"jp-3-rd-daily-p19":[[20,2],[61,2],[105,3],[141,2],[193,2]],"jp-3-rd-daily-p20":[[23,2],[55,2],[93,2],[141,2],[183,2]],"jp-3-rd-daily-p21":[[21,2],[65,2],[99,3],[152,4],[194,2]],"jp-3-rd-daily-p22":[[24,3],[58,2],[101,3],[140,2],[184,3]],"jp-3-rd-daily-p23":[[17,2],[72,2],[119,3],[164,2],[217,2]],"jp-3-rd-daily-p24":[[27,2],[78,2],[123,2],[181,2],[229,2]],"jp-3-rd-daily-p25":[[20,2],[59,2],[108,2],[134,2],[185,2]],"jp-3-rd-daily-p26":[[19,2],[61,2],[102,2],[136,3],[187,3]],"jp-3-rd-daily-p27":[[25,2],[55,4],[94,2],[140,4],[177,2]],"jp-3-rd-daily-p28":[[11,4],[57,3],[95,3],[138,2],[169,3]],"jp-3-rd-daily-p29":[[25,3],[63,2],[108,2],[151,3],[187,2]],"jp-3-rd-daily-p30":[[31,3],[92,3],[139,2],[189,2],[250,2]],"jp-3-rd-daily-p31":[[14,2],[56,3],[86,3],[134,5],[164,2]],"jp-3-rd-daily-p32":[[12,3],[43,2],[81,2],[115,2],[149,3]],"jp-3-rd-daily-p33":[[8,2],[51,2],[95,2],[125,3],[162,2]],"jp-3-rd-daily-p34":[[11,2],[42,4],[74,4],[101,2],[123,4]],"jp-3-rd-daily-p35":[[9,3],[39,2],[67,3],[94,2],[116,4]],"jp-3-rd-daily-p36":[[19,2],[48,2],[73,3],[105,3],[137,2]],"jp-3-rd-daily-p37":[[16,2],[43,2],[65,2],[90,2],[118,2]],"jp-3-rd-daily-p38":[[13,2],[38,2],[66,3],[90,2],[117,3]],"jp-3-rd-daily-p39":[[15,2],[44,3],[79,2],[106,2],[136,3]],"jp-3-rd-daily-p40":[[13,4],[40,3],[71,2],[101,2],[128,2]],"jp-3-rd-daily-p41":[[5,2],[34,2],[52,3],[76,2],[97,2]],"jp-3-rd-daily-p42":[[17,2],[44,2],[69,2],[99,2],[129,3]],"jp-3-rd-daily-p43":[[10,2],[36,2],[58,2],[83,3],[102,2]],"jp-3-rd-daily-p44":[[12,2],[35,3],[65,2],[91,2],[116,2]],"jp-3-rd-daily-p45":[[15,2],[41,2],[78,2],[103,2],[140,2]],"jp-3-rd-daily-p46":[[13,2],[36,2],[65,2],[88,2],[120,2]],"jp-3-rd-daily-p47":[[13,2],[37,3],[60,3],[80,3],[112,2]],"jp-3-rd-daily-p48":[[15,3],[45,2],[71,2],[102,2],[126,4]],"jp-3-rd-daily-p49":[[7,2],[42,2],[67,3],[93,2],[120,2]],"jp-3-rd-daily-p50":[[13,2],[35,2],[59,2],[87,2],[113,3]],"jp-3-rd-daily-p51":[[13,2],[46,2],[64,2],[95,2],[125,3]],"jp-3-rd-daily-p52":[[10,3],[34,3],[57,2],[92,2],[110,3]],"jp-3-rd-daily-p53":[[16,2],[36,2],[71,2],[90,2],[113,4]],"jp-3-rd-daily-p54":[[11,2],[44,2],[76,2],[100,3],[131,2]],"jp-3-rd-daily-p55":[[12,2],[29,3],[68,2],[87,2],[113,2]],"jp-3-rd-daily-p56":[[12,2],[36,2],[53,2],[77,2],[99,2]],"jp-3-rd-daily-p57":[[2,3],[44,2],[72,2],[98,2],[124,2]],"jp-3-rd-daily-p58":[[12,2],[36,2],[63,2],[86,3],[105,2]],"jp-3-rd-daily-p59":[[13,3],[36,2],[60,2],[91,2],[116,4]],"jp-3-rd-daily-p60":[[17,4],[41,2],[72,2],[100,2],[128,2]],"jp-3-rd-daily-p61":[[12,3],[30,2],[61,2],[82,2],[107,2]],"jp-3-rd-daily-p62":[[19,3],[38,2],[77,3],[105,2],[127,2]],"jp-3-rd-daily-p63":[[13,2],[46,5],[72,3],[102,2],[125,2]],"jp-3-rd-daily-p64":[[18,2],[28,2],[56,3],[83,2],[98,2]],"jp-3-rd-daily-p65":[[22,3],[48,3],[68,3],[98,2],[117,2]],"jp-3-rd-daily-p66":[[13,2],[46,4],[77,2],[100,3],[127,2]],"jp-3-rd-daily-p67":[[7,2],[37,2],[56,2],[74,3],[101,2]],"jp-3-rd-daily-p68":[[19,2],[36,2],[65,3],[79,3],[104,2]],"jp-3-rd-daily-p69":[[15,3],[45,2],[75,4],[106,2],[135,2]],"jp-3-rd-daily-p70":[[13,2],[40,3],[65,2],[95,2],[115,2]],"jp-3-rd-daily-p71":[[12,3],[37,2],[63,3],[84,2],[109,2]],"jp-3-rd-daily-p72":[[16,2],[43,2],[71,2],[101,2],[125,3]],"jp-3-rd-daily-p73":[[14,2],[26,2],[55,2],[77,3],[101,3]],"jp-3-rd-daily-p74":[[17,2],[33,3],[65,3],[81,4],[105,2]],"jp-3-rd-daily-p75":[[13,2],[38,2],[66,2],[88,2],[120,2]],"jp-3-rd-daily-p76":[[7,5],[39,2],[58,3],[80,2],[111,3]],"jp-3-rd-daily-p77":[[16,2],[44,3],[72,2],[103,2],[129,2]],"jp-3-rd-daily-p78":[[16,2],[47,2],[80,2],[106,2],[138,3]],"jp-3-rd-daily-p79":[[13,2],[37,2],[57,2],[84,2],[101,2]],"jp-3-rd-daily-p80":[[12,2],[38,2],[64,3],[88,2],[117,2]],"jp-3-rd-daily-p81":[[12,2],[43,3],[73,2],[101,2],[128,2]],"jp-3-rd-daily-p82":[[7,2],[32,3],[51,3],[75,2],[99,2]],"jp-3-rd-daily-p83":[[10,3],[42,2],[66,2],[95,2],[125,3]],"jp-3-rd-daily-p84":[[15,3],[45,3],[73,2],[102,2],[129,2]],"jp-3-rd-daily-p85":[[15,2],[35,2],[53,3],[70,2],[94,2]],"jp-3-rd-daily-p86":[[11,3],[36,2],[64,2],[81,2],[105,2]],"jp-3-rd-daily-p87":[[14,2],[43,3],[76,2],[105,3],[129,2]],"jp-3-rd-daily-p88":[[11,2],[28,2],[56,3],[77,3],[98,2]],"jp-3-rd-daily-p89":[[16,2],[34,2],[55,5],[82,2],[100,4]],"jp-3-rd-daily-p90":[[17,2],[39,4],[64,5],[100,2],[120,2]],"jp-4-rd-daily-p01":[[27,2],[78,4],[125,2],[175,2],[231,2]],"jp-4-rd-daily-p02":[[24,3],[83,2],[144,2],[194,2],[253,6]],"jp-4-rd-daily-p03":[[23,2],[76,2],[126,3],[176,3],[225,3]],"jp-4-rd-daily-p04":[[20,2],[74,3],[132,2],[173,2],[232,2]],"jp-4-rd-daily-p05":[[21,3],[77,2],[120,2],[173,2],[222,2]],"jp-4-rd-daily-p06":[[31,3],[102,3],[156,2],[208,2],[279,4]],"jp-4-rd-daily-p07":[[18,3],[73,2],[116,2],[164,2],[211,4]],"jp-4-rd-daily-p08":[[24,2],[66,3],[109,2],[155,2],[195,2]],"jp-4-rd-daily-p09":[[26,2],[66,2],[119,2],[169,2],[213,2]],"jp-4-rd-daily-p10":[[21,2],[63,2],[110,2],[157,2],[205,2]],"jp-4-rd-daily-p11":[[20,2],[72,2],[119,2],[161,2],[203,2]],"jp-4-rd-daily-p12":[[39,2],[94,3],[148,2],[212,2],[267,2]],"jp-4-rd-daily-p13":[[20,2],[69,2],[121,2],[161,2],[211,2]],"jp-4-rd-daily-p14":[[15,2],[67,2],[101,2],[142,2],[178,2]],"jp-4-rd-daily-p15":[[29,2],[71,2],[110,3],[156,2],[197,2]],"jp-4-rd-daily-p16":[[26,2],[68,2],[117,2],[168,2],[214,2]],"jp-4-rd-daily-p17":[[23,2],[68,2],[115,3],[157,2],[200,2]],"jp-4-rd-daily-p18":[[26,2],[83,2],[139,3],[191,3],[243,2]],"jp-4-rd-daily-p19":[[27,2],[70,3],[115,2],[163,2],[215,2]],"jp-4-rd-daily-p20":[[21,2],[59,2],[102,2],[143,2],[183,2]],"jp-4-rd-daily-p21":[[23,2],[70,2],[123,2],[176,2],[220,2]],"jp-4-rd-daily-p22":[[25,2],[64,2],[103,2],[164,2],[208,2]],"jp-4-rd-daily-p23":[[23,2],[68,2],[116,2],[166,3],[205,2]],"jp-4-rd-daily-p24":[[30,2],[90,2],[150,3],[202,3],[266,2]],"jp-4-rd-daily-p25":[[18,3],[69,2],[110,2],[151,2],[198,2]],"jp-4-rd-daily-p26":[[26,6],[73,2],[133,2],[171,4],[219,2]],"jp-4-rd-daily-p27":[[30,2],[85,2],[133,2],[182,2],[236,2]],"jp-4-rd-daily-p28":[[22,2],[65,2],[112,3],[146,2],[199,2]],"jp-4-rd-daily-p29":[[23,2],[74,2],[120,2],[170,2],[212,2]],"jp-4-rd-daily-p30":[[34,2],[86,2],[154,2],[217,2],[283,3]],"jp-4-rd-daily-p31":[[29,2],[67,2],[121,2],[163,2],[211,2]],"jp-4-rd-daily-p32":[[22,2],[69,3],[104,3],[138,2],[186,2]],"jp-4-rd-daily-p33":[[25,3],[69,2],[116,2],[162,3],[210,2]],"jp-4-rd-daily-p34":[[22,3],[55,2],[98,2],[133,2],[168,4]],"jp-4-rd-daily-p35":[[9,3],[51,2],[94,2],[118,2],[148,2]],"jp-4-rd-daily-p36":[[19,2],[48,2],[90,2],[137,2],[182,2]],"jp-4-rd-daily-p37":[[16,2],[53,2],[90,2],[119,2],[155,2]],"jp-4-rd-daily-p38":[[13,2],[58,3],[88,2],[117,2],[153,2]],"jp-4-rd-daily-p39":[[20,2],[60,2],[92,2],[127,2],[166,4]],"jp-4-rd-daily-p40":[[13,4],[49,2],[80,2],[123,2],[155,2]],"jp-4-rd-daily-p41":[[19,4],[52,3],[83,2],[111,2],[148,2]],"jp-4-rd-daily-p42":[[17,2],[48,2],[97,2],[121,2],[161,3]],"jp-4-rd-daily-p43":[[17,2],[36,2],[69,2],[101,3],[127,2]],"jp-4-rd-daily-p44":[[12,2],[46,2],[83,2],[119,2],[141,2]],"jp-4-rd-daily-p45":[[15,2],[58,2],[92,2],[133,3],[168,2]],"jp-4-rd-daily-p46":[[17,3],[47,2],[88,2],[120,2],[154,3]],"jp-4-rd-daily-p47":[[17,2],[49,3],[80,3],[116,2],[153,2]],"jp-4-rd-daily-p48":[[15,3],[59,2],[92,2],[126,2],[166,4]],"jp-4-rd-daily-p49":[[7,2],[51,2],[80,2],[119,2],[151,2]],"jp-4-rd-daily-p50":[[17,2],[45,3],[83,3],[110,2],[145,2]],"jp-4-rd-daily-p51":[[15,2],[46,2],[87,2],[114,2],[148,2]],"jp-4-rd-daily-p52":[[10,3],[57,2],[79,2],[103,3],[144,3]],"jp-4-rd-daily-p53":[[16,2],[55,2],[74,3],[108,2],[142,4]],"jp-4-rd-daily-p54":[[11,2],[53,2],[88,2],[111,4],[157,2]],"jp-4-rd-daily-p55":[[12,2],[54,2],[80,3],[111,2],[140,2]],"jp-4-rd-daily-p56":[[12,2],[39,3],[71,2],[94,2],[129,2]],"jp-4-rd-daily-p57":[[22,3],[52,2],[94,2],[118,2],[156,2]],"jp-4-rd-daily-p58":[[12,2],[52,2],[74,2],[105,2],[131,2]],"jp-4-rd-daily-p59":[[13,3],[49,3],[84,2],[118,3],[153,4]],"jp-4-rd-daily-p60":[[17,4],[49,4],[87,2],[124,2],[156,2]],"jp-4-rd-daily-p61":[[12,3],[53,2],[77,2],[108,2],[139,3]],"jp-4-rd-daily-p62":[[19,3],[51,2],[86,2],[120,2],[160,2]],"jp-4-rd-daily-p63":[[13,2],[51,2],[92,2],[120,2],[159,2]],"jp-4-rd-daily-p64":[[18,2],[45,2],[68,2],[107,2],[120,2]],"jp-4-rd-daily-p65":[[22,3],[53,2],[86,2],[115,2],[155,2]],"jp-4-rd-daily-p66":[[13,2],[46,4],[83,2],[121,3],[157,2]],"jp-4-rd-daily-p67":[[19,2],[49,3],[74,3],[101,2],[131,2]],"jp-4-rd-daily-p68":[[19,2],[46,3],[79,3],[103,3],[142,2]],"jp-4-rd-daily-p69":[[15,3],[51,2],[87,4],[121,3],[157,2]],"jp-4-rd-daily-p70":[[13,2],[40,3],[82,2],[117,2],[148,2]],"jp-4-rd-daily-p71":[[19,2],[37,2],[72,3],[96,2],[131,2]],"jp-4-rd-daily-p72":[[16,2],[43,2],[84,3],[107,4],[150,2]],"jp-4-rd-daily-p73":[[14,2],[41,2],[74,2],[97,3],[126,3]],"jp-4-rd-daily-p74":[[17,2],[44,2],[72,2],[100,2],[132,2]],"jp-4-rd-daily-p75":[[13,2],[57,2],[75,4],[114,3],[143,2]],"jp-4-rd-daily-p76":[[18,2],[39,2],[76,2],[107,2],[139,3]],"jp-4-rd-daily-p77":[[16,2],[48,3],[82,3],[117,2],[152,2]],"jp-4-rd-daily-p78":[[16,2],[58,2],[89,3],[132,3],[173,3]],"jp-4-rd-daily-p79":[[13,2],[51,2],[75,2],[106,2],[127,2]],"jp-4-rd-daily-p80":[[12,2],[56,2],[88,2],[129,2],[158,2]],"jp-4-rd-daily-p81":[[17,2],[51,2],[83,4],[111,2],[154,2]],"jp-4-rd-daily-p82":[[7,2],[32,3],[61,2],[86,2],[118,2]],"jp-4-rd-daily-p83":[[19,2],[52,3],[82,2],[120,2],[159,3]],"jp-4-rd-daily-p84":[[15,3],[55,2],[83,4],[123,2],[158,2]],"jp-4-rd-daily-p85":[[15,2],[43,2],[70,2],[97,2],[123,2]],"jp-4-rd-daily-p86":[[16,2],[50,4],[74,3],[106,3],[136,2]],"jp-4-rd-daily-p87":[[17,2],[50,2],[93,2],[126,2],[161,2]],"jp-4-rd-daily-p88":[[11,2],[42,2],[70,2],[93,3],[123,2]],"jp-4-rd-daily-p89":[[16,2],[46,2],[72,2],[97,4],[129,4]],"jp-4-rd-daily-p90":[[17,2],[50,2],[84,3],[120,3],[150,2]],"jp-5-rd-daily-p01":[[39,2],[105,2],[182,2],[253,2],[322,2]],"jp-5-rd-daily-p02":[[37,2],[95,2],[160,3],[223,3],[287,2]],"jp-5-rd-daily-p03":[[34,2],[105,2],[163,2],[236,2],[299,2]],"jp-5-rd-daily-p04":[[29,3],[90,3],[152,2],[208,3],[262,2]],"jp-5-rd-daily-p05":[[28,2],[91,2],[140,5],[200,3],[256,2]],"jp-5-rd-daily-p06":[[36,2],[112,2],[186,3],[257,2],[337,2]],"jp-5-rd-daily-p07":[[23,3],[82,2],[133,2],[194,3],[246,2]],"jp-5-rd-daily-p08":[[28,2],[84,2],[145,2],[206,2],[263,2]],"jp-5-rd-daily-p09":[[30,2],[91,2],[152,2],[208,2],[270,2]],"jp-5-rd-daily-p10":[[23,3],[79,2],[135,2],[188,2],[242,2]],"jp-5-rd-daily-p11":[[28,2],[79,3],[132,2],[184,2],[230,2]],"jp-5-rd-daily-p12":[[35,2],[103,2],[179,2],[254,2],[325,2]],"jp-5-rd-daily-p13":[[27,2],[82,2],[137,2],[188,4],[241,2]],"jp-5-rd-daily-p14":[[27,2],[79,2],[140,2],[189,2],[252,2]],"jp-5-rd-daily-p15":[[26,2],[80,2],[142,3],[198,4],[260,2]],"jp-5-rd-daily-p16":[[30,2],[78,2],[132,2],[187,2],[241,3]],"jp-5-rd-daily-p17":[[27,3],[74,3],[124,2],[176,2],[225,2]],"jp-5-rd-daily-p18":[[31,2],[98,4],[176,3],[243,2],[311,2]],"jp-5-rd-daily-p19":[[35,2],[88,2],[151,3],[211,2],[269,2]],"jp-5-rd-daily-p20":[[27,2],[80,3],[131,2],[184,2],[234,2]],"jp-5-rd-daily-p21":[[27,2],[78,2],[124,2],[177,2],[223,2]],"jp-5-rd-daily-p22":[[32,2],[93,3],[155,3],[214,2],[275,2]],"jp-5-rd-daily-p23":[[31,2],[82,2],[135,2],[181,2],[233,2]],"jp-5-rd-daily-p24":[[31,2],[97,3],[163,2],[227,2],[296,2]],"jp-5-rd-daily-p25":[[27,2],[71,2],[133,2],[182,2],[244,2]],"jp-5-rd-daily-p26":[[20,2],[77,2],[136,2],[184,2],[249,2]],"jp-5-rd-daily-p27":[[21,2],[73,3],[120,2],[171,2],[221,2]],"jp-5-rd-daily-p28":[[25,2],[78,2],[127,3],[174,2],[226,3]],"jp-5-rd-daily-p29":[[28,2],[80,2],[133,2],[183,2],[235,2]],"jp-5-rd-daily-p30":[[41,2],[118,3],[191,4],[273,2],[354,2]],"jp-5-rd-daily-p31":[[25,2],[70,3],[120,2],[163,2],[215,2]],"jp-5-rd-daily-p32":[[23,3],[72,2],[115,2],[168,2],[217,2]],"jp-5-rd-daily-p33":[[19,2],[65,2],[109,2],[155,2],[199,5]],"jp-5-rd-daily-p34":[[23,2],[72,2],[112,2],[165,3],[216,3]],"jp-5-rd-daily-p35":[[22,2],[67,2],[118,2],[159,3],[206,3]],"jp-5-rd-daily-p36":[[21,2],[69,2],[105,2],[163,2],[205,2]],"jp-5-rd-daily-p37":[[20,2],[57,2],[98,2],[131,2],[167,2]],"jp-5-rd-daily-p38":[[19,2],[57,3],[98,2],[134,3],[185,2]],"jp-5-rd-daily-p39":[[27,2],[62,2],[107,2],[152,3],[195,2]],"jp-5-rd-daily-p40":[[12,2],[60,3],[96,2],[141,2],[181,2]],"jp-5-rd-daily-p41":[[22,2],[63,2],[104,5],[147,3],[186,2]],"jp-5-rd-daily-p42":[[23,2],[59,2],[100,2],[151,2],[191,4]],"jp-5-rd-daily-p43":[[18,2],[62,3],[105,2],[147,2],[188,2]],"jp-5-rd-daily-p44":[[22,2],[54,2],[98,3],[135,2],[169,2]],"jp-5-rd-daily-p45":[[14,3],[58,3],[101,2],[140,2],[184,2]],"jp-5-rd-daily-p46":[[19,2],[62,2],[87,2],[130,2],[178,2]],"jp-5-rd-daily-p47":[[22,2],[65,2],[102,2],[142,2],[189,2]],"jp-5-rd-daily-p48":[[18,3],[55,2],[93,3],[128,2],[166,5]],"jp-5-rd-daily-p49":[[19,2],[55,2],[100,2],[134,2],[178,2]],"jp-5-rd-daily-p50":[[18,2],[53,3],[92,2],[123,2],[152,3]],"jp-5-rd-daily-p51":[[17,2],[53,3],[96,3],[130,2],[174,2]],"jp-5-rd-daily-p52":[[20,3],[62,2],[98,3],[140,2],[177,2]],"jp-5-rd-daily-p53":[[19,2],[57,2],[97,2],[130,3],[171,2]],"jp-5-rd-daily-p54":[[22,3],[61,2],[99,4],[142,2],[180,2]],"jp-5-rd-daily-p55":[[16,2],[53,2],[93,2],[125,2],[158,2]],"jp-5-rd-daily-p56":[[18,2],[60,2],[91,2],[127,2],[158,2]],"jp-5-rd-daily-p57":[[20,3],[63,2],[95,2],[142,2],[180,2]],"jp-5-rd-daily-p58":[[19,3],[49,3],[92,2],[121,2],[158,2]],"jp-5-rd-daily-p59":[[20,3],[52,2],[90,2],[124,2],[165,2]],"jp-5-rd-daily-p60":[[14,2],[60,2],[103,3],[140,2],[183,2]],"jp-5-rd-daily-p61":[[19,2],[54,2],[86,2],[125,2],[162,3]],"jp-5-rd-daily-p62":[[20,2],[58,2],[98,3],[142,3],[183,2]],"jp-5-rd-daily-p63":[[17,2],[47,2],[87,2],[131,5],[156,3]],"jp-5-rd-daily-p64":[[18,2],[55,2],[103,2],[132,2],[168,3]],"jp-5-rd-daily-p65":[[20,2],[56,2],[90,2],[129,2],[160,2]],"jp-5-rd-daily-p66":[[21,2],[55,2],[97,2],[132,2],[171,2]],"jp-5-rd-daily-p67":[[13,2],[52,2],[84,2],[120,2],[157,2]],"jp-5-rd-daily-p68":[[18,2],[59,2],[96,2],[132,3],[176,2]],"jp-5-rd-daily-p69":[[18,3],[59,2],[94,2],[134,2],[171,2]],"jp-5-rd-daily-p70":[[19,2],[61,3],[94,2],[140,2],[174,2]],"jp-5-rd-daily-p71":[[16,2],[61,4],[98,2],[139,2],[176,2]],"jp-5-rd-daily-p72":[[19,2],[58,2],[98,2],[130,2],[167,3]],"jp-5-rd-daily-p73":[[14,2],[50,2],[91,2],[124,2],[155,3]],"jp-5-rd-daily-p74":[[20,4],[67,2],[102,3],[145,2],[190,2]],"jp-5-rd-daily-p75":[[19,2],[63,2],[99,2],[140,2],[184,3]],"jp-5-rd-daily-p76":[[19,2],[50,3],[81,2],[117,2],[150,3]],"jp-5-rd-daily-p77":[[18,2],[59,2],[100,2],[137,2],[176,2]],"jp-5-rd-daily-p78":[[17,2],[58,2],[97,3],[130,2],[172,2]],"jp-5-rd-daily-p79":[[18,2],[54,2],[85,4],[122,2],[159,2]],"jp-5-rd-daily-p80":[[19,4],[60,2],[96,2],[132,3],[168,2]],"jp-5-rd-daily-p81":[[14,2],[48,3],[86,2],[116,2],[151,3]],"jp-5-rd-daily-p82":[[15,2],[52,3],[98,2],[127,2],[165,2]],"jp-5-rd-daily-p83":[[20,2],[56,2],[99,2],[135,3],[173,2]],"jp-5-rd-daily-p84":[[17,2],[53,3],[93,2],[131,2],[168,2]],"jp-5-rd-daily-p85":[[20,2],[49,2],[84,2],[118,2],[154,2]],"jp-5-rd-daily-p86":[[21,2],[54,2],[91,2],[123,3],[165,2]],"jp-5-rd-daily-p87":[[19,2],[61,3],[97,2],[126,3],[175,2]],"jp-5-rd-daily-p88":[[16,2],[47,2],[82,2],[120,2],[153,2]],"jp-5-rd-daily-p89":[[18,2],[54,2],[96,2],[128,2],[172,2]],"jp-5-rd-daily-p90":[[19,2],[55,2],[98,2],[129,2],[164,2]],"jp-6-rd-daily-p01":[[37,3],[118,2],[186,2],[262,2],[339,2]],"jp-6-rd-daily-p02":[[36,2],[113,3],[187,3],[265,2],[337,2]],"jp-6-rd-daily-p03":[[34,2],[108,3],[178,2],[249,2],[324,2]],"jp-6-rd-daily-p04":[[35,2],[111,2],[189,2],[255,2],[333,2]],"jp-6-rd-daily-p05":[[32,2],[97,3],[170,2],[234,2],[300,2]],"jp-6-rd-daily-p06":[[44,2],[126,2],[222,3],[313,3],[402,2]],"jp-6-rd-daily-p07":[[39,2],[114,2],[187,2],[260,2],[337,2]],"jp-6-rd-daily-p08":[[31,4],[97,2],[164,2],[230,2],[299,3]],"jp-6-rd-daily-p09":[[33,2],[101,2],[164,2],[232,2],[299,2]],"jp-6-rd-daily-p10":[[29,2],[94,2],[155,2],[215,2],[275,2]],"jp-6-rd-daily-p11":[[34,2],[107,2],[181,2],[254,2],[324,2]],"jp-6-rd-daily-p12":[[40,4],[124,3],[214,2],[297,2],[386,3]],"jp-6-rd-daily-p13":[[40,2],[101,2],[171,2],[239,2],[307,3]],"jp-6-rd-daily-p14":[[35,2],[106,2],[181,2],[250,2],[321,2]],"jp-6-rd-daily-p15":[[34,3],[103,2],[171,3],[243,2],[317,3]],"jp-6-rd-daily-p16":[[32,4],[103,2],[177,3],[249,2],[315,2]],"jp-6-rd-daily-p17":[[30,3],[100,3],[162,2],[229,2],[292,2]],"jp-6-rd-daily-p18":[[45,2],[120,2],[200,3],[279,4],[352,2]],"jp-6-rd-daily-p19":[[36,2],[103,2],[168,2],[236,2],[302,2]],"jp-6-rd-daily-p20":[[37,2],[107,2],[179,2],[244,3],[320,2]],"jp-6-rd-daily-p21":[[32,2],[103,2],[170,2],[234,2],[302,2]],"jp-6-rd-daily-p22":[[35,5],[102,4],[167,2],[235,2],[304,2]],"jp-6-rd-daily-p23":[[36,2],[115,2],[187,3],[262,4],[341,2]],"jp-6-rd-daily-p24":[[46,4],[120,2],[202,2],[291,2],[374,2]],"jp-6-rd-daily-p25":[[32,2],[97,2],[166,2],[218,2],[292,2]],"jp-6-rd-daily-p26":[[33,2],[101,2],[163,2],[234,2],[299,2]],"jp-6-rd-daily-p27":[[36,2],[103,2],[173,2],[250,2],[314,3]],"jp-6-rd-daily-p28":[[31,2],[97,2],[164,2],[222,2],[289,2]],"jp-6-rd-daily-p29":[[38,2],[109,2],[181,2],[252,2],[326,2]],"jp-6-rd-daily-p30":[[47,2],[129,2],[218,3],[304,2],[389,2]],"jp-6-rd-daily-p31":[[29,2],[90,2],[147,2],[208,2],[262,2]],"jp-6-rd-daily-p32":[[23,3],[90,2],[145,2],[213,2],[270,2]],"jp-6-rd-daily-p33":[[30,2],[78,2],[130,2],[187,2],[233,2]],"jp-6-rd-daily-p34":[[28,3],[81,2],[143,2],[201,2],[257,3]],"jp-6-rd-daily-p35":[[25,2],[81,2],[135,2],[188,2],[238,2]],"jp-6-rd-daily-p36":[[33,2],[80,3],[136,2],[191,2],[245,2]],"jp-6-rd-daily-p37":[[24,2],[64,2],[114,2],[157,2],[201,2]],"jp-6-rd-daily-p38":[[24,2],[76,2],[125,3],[180,2],[221,2]],"jp-6-rd-daily-p39":[[27,2],[80,2],[128,2],[182,2],[232,2]],"jp-6-rd-daily-p40":[[29,2],[68,2],[125,2],[176,2],[225,2]],"jp-6-rd-daily-p41":[[25,2],[80,2],[127,3],[180,2],[232,2]],"jp-6-rd-daily-p42":[[23,2],[79,2],[128,3],[176,4],[235,2]],"jp-6-rd-daily-p43":[[24,2],[74,3],[125,3],[175,2],[228,2]],"jp-6-rd-daily-p44":[[25,2],[75,2],[125,3],[172,2],[221,2]],"jp-6-rd-daily-p45":[[31,2],[72,2],[115,2],[171,2],[219,2]],"jp-6-rd-daily-p46":[[24,2],[74,2],[122,2],[171,2],[218,2]],"jp-6-rd-daily-p47":[[25,2],[75,2],[119,2],[175,2],[223,2]],"jp-6-rd-daily-p48":[[27,2],[67,2],[111,2],[158,2],[202,2]],"jp-6-rd-daily-p49":[[25,2],[68,2],[115,2],[160,2],[204,2]],"jp-6-rd-daily-p50":[[21,2],[65,2],[99,2],[151,3],[200,2]],"jp-6-rd-daily-p51":[[22,2],[67,2],[111,2],[156,2],[199,2]],"jp-6-rd-daily-p52":[[20,3],[69,3],[118,2],[166,2],[218,2]],"jp-6-rd-daily-p53":[[26,2],[70,2],[119,2],[164,2],[205,2]],"jp-6-rd-daily-p54":[[22,3],[68,2],[121,2],[164,2],[217,2]],"jp-6-rd-daily-p55":[[26,2],[71,2],[110,2],[156,3],[197,2]],"jp-6-rd-daily-p56":[[18,2],[70,2],[120,3],[166,2],[211,2]],"jp-6-rd-daily-p57":[[20,3],[75,2],[119,3],[164,3],[211,5]],"jp-6-rd-daily-p58":[[19,3],[66,2],[106,2],[149,3],[192,2]],"jp-6-rd-daily-p59":[[23,2],[69,2],[117,3],[159,2],[193,2]],"jp-6-rd-daily-p60":[[28,2],[71,2],[121,2],[169,2],[216,2]],"jp-6-rd-daily-p61":[[19,2],[59,2],[106,2],[157,2],[190,2]],"jp-6-rd-daily-p62":[[24,2],[77,3],[126,2],[179,2],[224,2]],"jp-6-rd-daily-p63":[[24,2],[65,2],[105,2],[152,2],[192,2]],"jp-6-rd-daily-p64":[[21,2],[69,2],[112,2],[160,2],[207,2]],"jp-6-rd-daily-p65":[[23,2],[70,2],[113,3],[162,2],[207,2]],"jp-6-rd-daily-p66":[[21,2],[69,2],[109,2],[153,2],[199,2]],"jp-6-rd-daily-p67":[[13,2],[58,2],[105,2],[146,2],[186,2]],"jp-6-rd-daily-p68":[[24,2],[66,2],[118,2],[162,2],[212,2]],"jp-6-rd-daily-p69":[[18,3],[68,2],[116,2],[154,4],[203,2]],"jp-6-rd-daily-p70":[[23,2],[68,2],[120,2],[162,2],[212,2]],"jp-6-rd-daily-p71":[[25,2],[68,2],[120,3],[160,3],[210,2]],"jp-6-rd-daily-p72":[[19,2],[69,2],[112,2],[155,2],[201,2]],"jp-6-rd-daily-p73":[[22,3],[63,2],[104,2],[144,2],[190,3]],"jp-6-rd-daily-p74":[[24,2],[76,3],[128,2],[176,2],[226,2]],"jp-6-rd-daily-p75":[[22,2],[70,2],[120,3],[170,2],[214,2]],"jp-6-rd-daily-p76":[[19,2],[64,2],[100,2],[143,2],[186,3]],"jp-6-rd-daily-p77":[[24,2],[72,3],[119,2],[167,2],[213,2]],"jp-6-rd-daily-p78":[[17,2],[68,2],[112,2],[159,2],[200,2]],"jp-6-rd-daily-p79":[[21,2],[57,2],[102,2],[146,2],[192,2]],"jp-6-rd-daily-p80":[[25,2],[72,2],[116,2],[160,2],[206,2]],"jp-6-rd-daily-p81":[[22,2],[63,2],[102,2],[142,2],[182,2]],"jp-6-rd-daily-p82":[[22,2],[61,2],[107,2],[151,2],[199,2]],"jp-6-rd-daily-p83":[[23,2],[72,2],[123,2],[164,2],[210,2]],"jp-6-rd-daily-p84":[[22,3],[66,2],[113,2],[155,2],[201,2]],"jp-6-rd-daily-p85":[[20,2],[59,2],[102,2],[145,3],[188,3]],"jp-6-rd-daily-p86":[[21,2],[68,2],[117,2],[158,2],[208,2]],"jp-6-rd-daily-p87":[[19,2],[69,2],[113,2],[158,4],[206,2]],"jp-6-rd-daily-p88":[[19,2],[56,3],[104,2],[147,2],[184,2]],"jp-6-rd-daily-p89":[[24,2],[70,2],[113,2],[159,2],[206,2]],"jp-6-rd-daily-p90":[[19,2],[66,2],[108,2],[151,2],[199,2]]};
+function ten124ReadingExtras(page){
+ const first=page[0],key=first.lessonId;
+ if(ten124ReadingCache.has(key))return ten124ReadingCache.get(key);
+ const low=first.grade<=2,text=first.passage.replace(/\//g,'\n');
+ const spans=ten124ReadingSpans[key];
+ if(!spans||spans.length!==5)throw Error('10問の読解教材を準備できません：'+key);
+ const extras=spans.map(([start,len],i)=>{
+  const word=text.slice(start,start+len);
+  // Keep each quotation inside its original paragraph and show enough surrounding text.
+  const pStart=text.lastIndexOf('\n',start-1)+1;
+  let pEnd=text.indexOf('\n',start);if(pEnd<0)pEnd=text.length;
+  let l=Math.max(pStart,start-10),r=Math.min(pEnd,start+len+10);
+  const left=text.slice(l,start),right=text.slice(start+len,r);
+  const quote=(l>pStart?'…':'')+left+'（　）'+right+(r<pEnd?'…':'');
+  const prompt=low?'「'+quote+'」の（　）に 入る ことばを、文から ぬき出しましょう。':'「'+quote+'」の（　）に入る言葉を本文から抜き出しましょう。';
+  return {...first,id:key+'-v124-q'+(i+6),prompt,format:'write',answer:word,choices:undefined,order:undefined,explanation:undefined,ten124:true,ten124Quote:left+word+right,ten124Offset:start};
+ });
+ ten124ReadingCache.set(key,extras);return extras;
+}
+function ten124Shared(page,n){return n===10?[...page,...ten124ReadingExtras(page)]:page;}
+const ten124Focus={
+ 1:[
+ ['はなは えを かくのが にがてでした。まい日 少しずつ かくと、前より じょうずに なりました。','つづけると じょうずに なる','えは すぐに かける','まい日 えが かわる'],
+ ['そらは つみ木が たおれて こまりました。下に 大きな 木を おくと、たかく つめました。','やり方を かえると うまく いく','つみ木は ぜんぶ 大きい','たおれたら やめる'],
+ ['ともだちが 本を さがして いました。ゆうは いっしょに さがしました。二人で 見つけました。','たすけあうと よい','本は 一人で よむ','本を かくすと よい'],
+ ['花に 水を あげる しごとを、二人で かわりばんこに しました。花は げんきに そだちました。','しごとを 分けると つづけられる','花には 水が いらない','一人だけで する'],
+ ],
+ 2:[
+ ['二人は いけんが ちがいました。わけを 話し合うと、どちらの よさも 分かりました。','話し合うと 相手の 考えが 分かる','同じ いけんだけが よい','話さずに 決める'],
+ ['工作が うまく いかなかったので、紙の おり方を かえました。今度は しっかり 立ちました。','工夫すると できることが ある','紙は 立たない','失敗したら やめる'],
+ ['朝の 道で 小さな 花を 見つけました。次の日も 見ると、花の 数が ふえていました。','よく 見ると へんかに 気づく','花は 毎日 同じ','朝しか 花は さかない'],
+ ['係の 仕事を 一人に まかせず、二人で 分けました。早く おわり、みんなの じゅんびが できました。','分け合うと 仕事が 進む','係は 一人で する','仕事は おそい方が よい'],
+ ],
+ 3:[
+ ['雨の日の校庭と晴れの日の校庭を観察した。水たまりの場所を比べると、地面の低い場所が分かった。','くらべると 地面の特ちょうが分かる','雨の日は校庭を見ない','水たまりはどこも同じ'],
+ ['同じ本を読んでも、心にのこった場面は人によってちがった。理由を聞くと、自分とは別の読み方に気づいた。','人の読み方から新しい発見ができる','本は一人で読むべきだ','同じ本なら感想も同じだ'],
+ ['係の仕事が終わらないとき、必要な作業を書き出して順番を考えた。みんなが動きやすくなった。','手順を考えると協力しやすい','仕事を増やせばよい','順番は関係ない'],
+ ['観察で予想とちがう結果が出た。まちがいと決めずに、同じ方法でもう一度たしかめた。','予想とちがっても確かめる','予想は必ず正しい','結果を予想に合わせる'],
+ ],
+ 4:[
+ ['町の古い写真には道の広さが写っていた。昔を知る人の話から、その道を通った人々の目的も分かった。','写真と話を合わせると理解が深まる','写真だけで全てが分かる','昔の道は必要ない'],
+ ['二つの公園で同じ時間に利用者を数えた。ちがう曜日にも調べ、結果のかたよりを少なくした。','条件や日を変えて確かめることが大切','一度の数だけで決める','人数は毎日同じになる'],
+ ['班で調べた資料の数値がちがった。作られた年を確かめると、同じ時期の数値ではなかった。','資料の時期を確認して比べる','数値が大きい方が正しい','年は関係がない'],
+ ['作品を見せ合うと、友達は自分の気づかなかった長所を伝えてくれた。次の作品でもその長所を生かした。','他者の見方を改善に生かせる','作品は見せない方がよい','長所は変えられない'],
+ ],
+ 5:[
+ ['ある商品は売上が増えたが、利益は減った。材料費が上がっていたため、売上だけでは経営の状態は判断できない。','複数の資料を合わせて判断する','売上が増えれば利益も必ず増す','材料費は関係がない'],
+ ['委員会は全員に意見を聞いたが、欠席者の考えは分からなかった。後日その人たちにも尋ねた。','意見を集める範囲に注意する','欠席者の意見は必要ない','多数決だけでよい'],
+ ['同じ長さの文章でも、説明の順番が変わると理解しやすさが変わった。読み手に合わせて構成を工夫した。','読み手を考えて構成を工夫する','文章は短いほど必ずよい','順番に意味はない'],
+ ['観察の日だけ池の水がにごっていた。前日の雨を記録し、晴れが続いた日にも観察することにした。','条件を変えて確かめる必要がある','水は必ずにごっている','雨が原因と断定してよい'],
+ ],
+ 6:[
+ ['資料Aは全市の人数、資料Bは一地区の人数を示す。同じ割合を比べるには、それぞれの母数を確認する必要がある。','資料の対象を確かめて比較する','人数が多い方の割合も必ず多い','対象は確認しなくてよい'],
+ ['便利なサービスが導入された後、利用者が増えた。同時に料金も下がっていたため、増加の理由を一つには決められない。','複数の要因を検討して判断する','新サービスだけが理由である','料金だけが理由である'],
+ ['ある提案は多くの費用を必要とするが、安全性の向上が期待できる。別の案は安価だが、効果が限られる。','費用と効果の両方を検討する','費用が安ければ必ずよい','効果だけで決める'],
+ ['記事には調査結果と筆者の意見が書かれていた。読者はそれぞれを区別してから、筆者の主張を検討した。','事実と意見を区別して読む','筆者の意見は全て事実だ','調査結果は読まなくてよい'],
+ ]
+};
+function ten124FocusPool(unit,pool){
+ if(pool.length>=10)return pool;
+ return [...pool,...(ten124Focus[unit.grade]||[]).map(([stimulus,answer,...wrong],i)=>({type:'reading',grade:unit.grade,difficulty:'advanced',stimulus,prompt:unit.grade<=2?'いちばん 大じな ことは？':'この文で最も伝えたいことは？',answer,format:'choice',choices:[answer,...wrong],id:unit.id+'-v124-'+(i+1)}))];
+}
+const ten124SocFacts={
+ 'soc-3-shops-advanced':[
+ ['牛乳を 店に ならべるとき、冷ぞうケースを使うのはなぜですか。','冷やして品質を保つため'],
+ ['買い物をする人が多い時間に、レジをふやすのはなぜですか。','待つ時間を短くするため'],
+ ['店が商品のねだんを分かりやすく表示するのはなぜですか。','買う人がねだんを確かめられるため'],
+ ['店が品物の売れた数を記録するのはなぜですか。','次に用意する数を考えるため'],
+ ['お年よりが商品を運びにくいとき、店にできる工夫を一つ答えましょう。','配達サービスを行う（例）']],
+ 'soc-4-water-advanced':[
+ ['水道管から水がもれているとき、早く修理するのはなぜですか。','水のむだや断水を防ぐため'],
+ ['浄水場で水のよごれを調べるため、水を取り出して検査するのはなぜですか。','安全な水か確かめるため'],
+ ['水源の森林を保全することは、川の水を守ることとどう関係しますか。','土の流出をおさえ、水源を守る'],
+ ['水が使えない災害に備えて家庭でできることを一つ答えましょう。','飲み水を備蓄する（例）'],
+ ['浄水場と下水処理場のうち、家庭から出たよごれた水をきれいにするのはどちらですか。','下水処理場']],
+ 'soc-5-industry-advanced':[
+ ['製品の大きさをそろえるため、工場が測定を行うのはなぜですか。','決められた規格を満たすか確かめるため'],
+ ['組立工場が部品の到着時刻を調整するのはなぜですか。','必要な部品を必要な時に使うため'],
+ ['大きく重い製品を大量に遠くへ運ぶとき、船を使う利点は何ですか。','一度に多くの荷物を運べる'],
+ ['同じ工程で不良品が続いたとき、工場では何を調べるとよいですか。','機械や作業工程の原因（例）'],
+ ['工場が使用する水や電気の量を記録するのはなぜですか。','資源やエネルギーのむだを減らすため']],
+ 'soc-6-local-government-advanced':[
+ ['市が道路の危険箇所について住民から情報を集めるのはなぜですか。','実際の困り事や危険を把握するため'],
+ ['新しい公共施設を計画する際、将来の維持費も調べるのはなぜですか。','完成後も使い続けられるか考えるため'],
+ ['市の議会が予算案を審議するのは何のためですか。','税金等の使い道を確認し議決するため'],
+ ['地域の避難所を整備するとき、高齢者や障害のある人の意見を聞くのはなぜですか。','誰もが利用しやすい施設にするため'],
+ ['市が事業を終えた後に結果を住民に知らせるのはなぜですか。','税金の使い道や事業の成果を説明するため']]
+};
+function ten124SocPage(unit,pool){
+ const first=shuffle(pool).map(q=>({...q})),n=10-first.length;
+ if(n<=0)return first.slice(0,10);
+ const extra=(question,answer,i,more={})=>({type:'social',source:unit.source||'course',id:unit.id+'-v124-'+i,question,answer,ten124Text:true,...more});
+ let add=[];
+ if(unit.socialKind==='map'&&unit.source!=='plain'){
+  // Name/capital pairing comes from the existing authoritative geographic bank.
+  const pairs=unitById['soc-4-'+(unit.cap?'pref':'capital')+(unit.region&&unit.region!=='all'?'-'+unit.region:'-all')]?.get()[0]||
+   units.filter(u=>u.socialKind==='map'&&!!u.cap!==!!unit.cap&&u.source!=='plain'&&u.source!=='mountain').flatMap(u=>u.get()[0]);
+  const all=new Map(pairs.filter(p=>p.geoId).map(q=>[q.geoId,q.answer]));
+  add=first.slice(0,n).map(q=>extra(unit.cap?q.answer+'が都道府県庁所在地である都道府県は？':q.answer+'の都道府県庁所在地は？',all.get(q.geoId),q.geoId));
+ }else if(unit.source==='plain'){
+  const ordered=first.slice().sort((a,b)=>a.point[1]-b.point[1]);
+  const fromNorth=ordered[0],fromSouth=ordered.at(-1),fromEast=first.slice().sort((a,b)=>b.point[0]-a.point[0])[0];
+  // Ask for the displayed marker numbers, so answer does not repeat another blank.
+  add=[['地図の最も北にある点の番号は？',fromNorth],['地図の最も南にある点の番号は？',fromSouth],['地図の最も東にある点の番号は？',fromEast]].map(([q,p],i)=>extra(q,String(first.indexOf(p)+1),i));
+ }else if(unit.socialKind==='direction'){
+  add=[extra('学校は、学校の北にある場所から見てどの方位ですか。','南',1),extra('学校は、学校の東にある場所から見てどの方位ですか。','西',2)];
+ }else if(ten124SocFacts[unit.id]){
+  add=ten124SocFacts[unit.id].map(([q,a],i)=>extra(q,a,i));
+ }
+ if(add.length!==n||add.some(q=>!q.answer))throw Error('10問の社会教材を準備できません：'+unit.id);
+ const page=[...first,...add];
+ if(unit.socialKind==='direction'){
+  const places=shuffle(SOC_PLACE_NAMES);first.forEach(q=>q.answer=places[q.dir]);page[0].places=places;
+ }
+ return page;
+}
+// Enable exactly the former 5-only reading and social units. Math data uses its 5/10 renderer.
+for(const u of units)if((u.readingType||u.domain==='social')&&u.counts?.length===1&&u.counts[0]===5)u.counts=[5,10];
 
 const jpCounts=u=>u?.counts||KANJI_COUNTS;
 function shuffle(xs){let arr=xs.slice();for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
@@ -4066,7 +4239,7 @@ function kanji179Pages(pool,count,n,recent=new Set()){
  return pages;
 }
 function makePages(unit,stages,count,questionsPerPage=100,recent=new Set(),dailyDate=dailyJST()){
- if(unit.dailyReading){if(count!==1||questionsPerPage!==5)throw Error("今日の長文は1日1枚・5問です。");return dailyPages(unit,dailyDate);}
+ if(unit.dailyReading){if(count!==1||![5,10].includes(questionsPerPage))throw Error("今日の長文は1日1枚・5問または10問です。");return dailyPages(unit,dailyDate,questionsPerPage);}
  if(unit.readingType)return makeReadingPages(unit,count,questionsPerPage,recent);
  if(['social','science'].includes(unit.domain))return socMakePages(unit,count,questionsPerPage,recent);
  if(unit.domain==='word'&&!WORD_COUNTS.includes(questionsPerPage))throw Error('文章題の問題数を選び直してください。');
@@ -4907,16 +5080,16 @@ function rdDecorate(q){
  return {...q,displayAnswer:q.answer,answerText:q.answer};
 }
 function makeReadingPages(unit,count,questionsPerPage,recent=new Set()){
- if(questionsPerPage!==5)throw Error('読解は1枚5問です。');
+ if(![5,10].includes(questionsPerPage))throw Error('読解は1枚5問または10問です。');
  const max=unit.maxSheets||10;if(count>max)throw Error('この単元は'+max+'枚まで選べます。');
- const questions=unit.get()[0];
+ const n=questionsPerPage,base=unit.get()[0],questions=n===10&&unit.readingType!=='shared'?ten124FocusPool(unit,base):base;
  if(unit.readingType==='shared'){
   const lessons=new Map();for(const q of questions){if(!lessons.has(q.lessonId))lessons.set(q.lessonId,[]);lessons.get(q.lessonId).push(q);}
-  return bank174Order([...lessons.values()],recent,page=>page[0].id).slice(0,count).map(page=>page.map(rdDecorate));
+  return bank174Order([...lessons.values()],recent,page=>page[0].id).slice(0,count).map(page=>ten124Shared(page,n).map(rdDecorate));
  }
  // Focus units cycle the question bank without within-page repetitions. Preserve old history logic.
  let unused=bank174Order(questions,recent),pages=[];
- for(let i=0;i<count;i++){let page=unused.splice(0,5);if(page.length<5){let used=new Set(page.map(q=>q.id));unused=shuffle(questions.filter(q=>!used.has(q.id)));page.push(...unused.splice(0,5-page.length));}pages.push(shuffle(page).map(rdDecorate));}
+ for(let i=0;i<count;i++){let page=unused.splice(0,n);if(page.length<n){let used=new Set(page.map(q=>q.id));unused=shuffle(questions.filter(q=>!used.has(q.id)));page.push(...unused.splice(0,n-page.length));}pages.push(shuffle(page).map(rdDecorate));}
  return pages;
 }
 function rdText(node,text,grade){
@@ -4951,7 +5124,7 @@ function rdDailyText(node,value,grade){
 function makeReadingSheet(set,index,answer=false){
  const u=unitById[set.config.unitId],page=set.pages[index],g=u.grade,shared=u.readingType==='shared';
  const readText=u.dailyReading&&!page[0].sourceQuestionId?rdDailyText:u.longReading?rdLongText:rdText;
- const sheet=el('article','sheet kanji-sheet rd-sheet');if(u.longReading)sheet.classList.add('rd-long');sheet.dataset.grade=String(g);sheet.dataset.questions=String(page.length);sheet.dataset.shared=String(shared);sheet.dataset.kind=u.jpKind;
+ const sheet=el('article','sheet kanji-sheet rd-sheet');if(u.longReading)sheet.classList.add('rd-long');sheet.dataset.grade=String(g);sheet.dataset.questions=String(page.length);sheet.dataset.shared=String(shared);sheet.dataset.kind=u.jpKind;if(page.length===10)sheet.classList.add('rd-ten124');
  sheet.setAttribute('aria-label',`${index+1}枚目 国語読解 ${answer?'解答':'問題'} ${page.length}問`);
  const head=el('div','jp-head'),title=el('h3','jp-title');readText(title,u.dailyReading?(g<=2?"きょうの ながい 文":"今日の長文"):u.longReading&&g<=2?"ながい 文を よむ":u.label,g);
  const sub=el('span','jp-subtitle rd-title-meta','　小学');sub.append(el('span','k-tcy',String(g)),document.createTextNode('年　'),el('span','k-tcy',String(page.length)),document.createTextNode('問'+(answer?'　解答':'')));title.append(sub);
@@ -4976,7 +5149,7 @@ function makeReadingSheet(set,index,answer=false){
   if(q.displayOrder?.length){const opts=el('div','rd-options');for(const line of q.displayOrder)opts.append(readText(el('p'),line,g));body.append(opts);}
   qcol.append(no,body);item.append(qcol);
   const box=el('div','rd-answer');box.dataset.format=q.format;box.dataset.isAnswer=String(answer);box.dataset.long=String(q.format==='write'&&q.displayAnswer.length>23);
-  box.setAttribute('aria-label',answer?q.displayAnswer:'解答欄');if(answer){readText(box,q.displayAnswer,g);if(u.longReading&&q.explanation){const note=el('span','rd-long-explain');readText(note,'　'+q.explanation,g);box.append(note);}}
+  box.setAttribute('aria-label',answer?q.displayAnswer:'解答欄');if(answer){readText(box,q.displayAnswer,g);if(u.longReading&&q.explanation&&page.length!==10){const note=el('span','rd-long-explain');readText(note,'　'+q.explanation,g);box.append(note);}}
   item.append(box);grid.append(item);
  });
  sheet.append(grid);return sheet;
@@ -5021,7 +5194,7 @@ function makeJapaneseSheet(set,index,answer=false){
 const SOC_PLACE_NAMES=['公園','図書館','郵便局','交番','病院','駅','市役所','店'];
 function socMakePages(unit,count,n,recent=new Set()){
  if(!unit.counts.includes(n))throw Error('社会科の問題数を選び直してください。');
- const pool=unit.get()[0];if(pool.length<n)throw Error('問題数が多すぎます。');
+ const pool=unit.get()[0];if(unit.domain==='social'&&n===10&&pool.length<10)return Array.from({length:count},()=>ten124SocPage(unit,pool));if(pool.length<n)throw Error('問題数が多すぎます。');
  const semanticPages=pool.some(q=>bank176Semantic[q.id])?bank176MaterialPages(pool,count,n,recent):null;
  let unused=bank174Order(pool,recent),pages=[];
  for(let i=0;i<count;i++){
@@ -5186,7 +5359,7 @@ function socQuestions(page,answer,mode){
  page.forEach((q,i)=>{
   const row=el('div','soc-question');row.append(el('span','soc-number',String(i+1)+'.'));
   if(mode==='symbols'){row.append(socSymbol(q.symbol));}
-  else if(mode!=='map')row.append(el('div','soc-qtext',q.question));
+  else if(mode!=='map'||q.ten124Text){row.append(el('div','soc-qtext',q.question));if(mode==='map')row.classList.add('soc-ten-text');}
   row.append(socAnswer(q,answer));list.append(row);
  });
  return list;
@@ -5209,12 +5382,12 @@ function makeSocialSheet(set,index,answer=false){
  const meta=el('div','sheet-meta'),name=el('div','meta-name');name.append(el('span','','名前：'),el('span','name-val',set.name||'　'));meta.append(name);
  const d=set.date?set.date.split('-'):null;meta.append(el('span','',d?`${+d[1]}月 ${+d[2]}日`:'　　月　　日'),el('span','','時間：　　分　　秒'));header.append(meta);
  const instruction=kind==='map'?(u.cap?'番号の点が示す都道府県庁所在地を書きましょう。':u.source==='mountain'?'番号の点が示す山の名前を書きましょう。':u.source==='plain'?'番号が示す平野の名前を書きましょう（位置はおよそ）。':'番号の点が示す都道府県名を書きましょう。'):kind==='stats'?'資料を読んで答えましょう。':kind==='direction'?'町の地図を見て答えましょう。':kind==='symbols'?'地図記号が表すものを書きましょう。':kind==='timeline'?'年表の空欄に当てはまる年（西暦）を書きましょう。':'問いに答えましょう。';
- header.append(el('div','soc-instruction',instruction));sheet.append(header);
+ header.append(el('div','soc-instruction',instruction+(kind==='map'&&page.some(q=>q.ten124Text)?'　文章の問題にも答えましょう。':'')));sheet.append(header);
  if(kind==='map'){
-   const fig=el('div','soc-figure soc-map');fig.append(socMap(page,u));sheet.append(fig);
+   const fig=el('div','soc-figure soc-map');fig.append(socMap(page.filter(q=>!q.ten124Text),u));sheet.append(fig);
    sheet.append(el('p','soc-note','主な島・行政界を簡略化した学習用地図。沖縄は別縮尺の場合があります。'));
    sheet.append(socQuestions(page,answer,kind));
-   sheet.append(socSource('map',u.cap?['capital']:u.source==='map'?[]:[u.source]));
+   sheet.append(socSource('map',u.cap||page.some(q=>q.ten124Text&&q.source==='map')?['capital']:u.source==='map'?[]:[u.source]));
  }else if(kind==='stats'){
    const data=page[0].statData||SOC_STATS[u.statKey];
    const fig=el('div','soc-figure soc-stat');fig.append(el('h4','',data.title),socChart(data),el('p','soc-note',data.note));sheet.append(fig,socQuestions(page,answer,kind),socSource(data.source,data.source==='garbage'?['garbagePrev']:[]));
@@ -5689,7 +5862,10 @@ function rasterCalculationSheet(sheet){
     if(!node.nodeValue.trim())return;
     const st=getComputedStyle(node.parentElement);
     if(st.visibility!=='visible'||!visibleColor(st.color))return;
-    if(node.parentElement.closest('.k-tcy')||st.writingMode.startsWith('vertical')||st.writingMode.startsWith('sideways')){paintVertical(node,st);return;}
+    if((!copy.classList.contains('rd-ten124')&&node.parentElement.closest('.k-tcy'))||st.writingMode.startsWith('vertical')||st.writingMode.startsWith('sideways')){paintVertical(node,st);return;}
+    if(copy.classList.contains('rd-ten124')){
+      const t=node.nodeValue;for(let i=0;i<t.length;){const size=t.codePointAt(i)>65535?2:1;const ch=t.slice(i,i+size);if(ch.trim()){range.setStart(node,i);range.setEnd(node,i+size);paintHorizontal(node,st,range.getBoundingClientRect(),ch);}i+=size;}return;
+    }
     range.selectNodeContents(node);const t=node.nodeValue.replace(/[\t\n\r]+/g,' ');
     // Horizontally printed calculation expressions retain the established rendering.
     paintHorizontal(node,st,range.getBoundingClientRect(),t);return;
@@ -6769,25 +6945,25 @@ const launcher=el('button','c19-quick','今日の長文');launcher.id='daily121L
 document.querySelector('.heading-row').insertBefore(launcher,$('c19QuickMix'));
 const menu=el('button','','今日の長文');menu.type='button';$('compareMenuPanel').prepend(menu);
 const dialog=el('dialog','daily121-dialog');dialog.id='daily121Dialog';dialog.setAttribute('aria-labelledby','daily121Title');
-dialog.innerHTML='<header><div><h2 id="daily121Title">今日の長文</h2><small>1日1編・5問　90日分×6学年</small></div><button type="button" id="daily121Close" aria-label="閉じる">閉じる</button></header><div class="daily121-body"><section class="daily121-form"><label>利用者<select id="daily121Person"></select></label><label>学年<select id="daily121Grade"></select></label><label>教材の日付<input type="date" id="daily121Date"></label><button type="button" id="daily121Today">今日に戻る</button><div class="daily121-checks"><label><input id="daily121Name" type="checkbox">名前を印刷</label><label><input id="daily121PrintDate" type="checkbox">記入欄に日付を印刷</label></div></section><div class="daily121-card" id="daily121Preview"></div><section class="daily121-calendar" aria-label="過去の長文"><div class="daily121-calhead"><button id="daily121Prev" type="button" aria-label="前の月">‹</button><strong id="daily121Month"></strong><button id="daily121Next" type="button" aria-label="次の月">›</button></div><div class="daily121-grid" id="daily121Days"></div><small>● 学習記録あり（最高正答数）　― まだ学習記録なし</small><p id="daily121RecordNote" aria-live="polite"></p></section><p class="daily121-note">同じ日・学年は同じ本文と問題です。90日ごとに教材が一巡します。印刷しただけでは学習済みになりません。「学習記録」で結果を登録するとカレンダーに反映されます。</p></div><footer><div id="daily121Status" role="status" aria-live="polite"></div><div class="daily121-actions"><button id="daily121TrayView" type="button">印刷トレイを見る</button><button id="daily121Send" type="button">＋ トレイに送る</button><button id="daily121Make" type="button">プリントを作る</button></div></footer>';
+dialog.innerHTML='<header><div><h2 id="daily121Title">今日の長文</h2><small>1日1編・5問／10問　90日分×6学年</small></div><button type="button" id="daily121Close" aria-label="閉じる">閉じる</button></header><div class="daily121-body"><section class="daily121-form"><label>利用者<select id="daily121Person"></select></label><label>学年<select id="daily121Grade"></select></label><label>問題数<select id="daily121Count"><option value="5">5問</option><option value="10">10問</option></select></label><label>教材の日付<input type="date" id="daily121Date"></label><button type="button" id="daily121Today">今日に戻る</button><div class="daily121-checks"><label><input id="daily121Name" type="checkbox">名前を印刷</label><label><input id="daily121PrintDate" type="checkbox">記入欄に日付を印刷</label></div></section><div class="daily121-card" id="daily121Preview"></div><section class="daily121-calendar" aria-label="過去の長文"><div class="daily121-calhead"><button id="daily121Prev" type="button" aria-label="前の月">‹</button><strong id="daily121Month"></strong><button id="daily121Next" type="button" aria-label="次の月">›</button></div><div class="daily121-grid" id="daily121Days"></div><small>● 学習記録あり（最高正答率の結果）　― まだ学習記録なし</small><p id="daily121RecordNote" aria-live="polite"></p></section><p class="daily121-note">同じ日・学年は同じ本文と問題です。90日ごとに教材が一巡します。印刷しただけでは学習済みになりません。「学習記録」で結果を登録するとカレンダーに反映されます。</p></div><footer><div id="daily121Status" role="status" aria-live="polite"></div><div class="daily121-actions"><button id="daily121TrayView" type="button">印刷トレイを見る</button><button id="daily121Send" type="button">＋ トレイに送る</button><button id="daily121Make" type="button">プリントを作る</button></div></footer>';
 document.body.append(dialog);
 let records=[],loaded=false,serial=0,month='',cached=null,cachedKey='';
 const v=id=>$(id).value;
-const grade=()=>+v('daily121Grade'),person=()=>v('daily121Person'),date=()=>v('daily121Date');
+const grade=()=>+v('daily121Grade'),person=()=>v('daily121Person'),date=()=>v('daily121Date'),num=()=>+v('daily121Count');
 function say(s){$('daily121Status').textContent=s;}
 function optionGrade(p){const g=familyProfile(p).grade;return g>=1&&g<=6?g:unitById[unitId]?.grade>=1&&unitById[unitId]?.grade<=6?unitById[unitId].grade:1;}
-function getRoot(){const k=JSON.stringify([grade(),date(),person(),$('daily121Name').checked,$('daily121PrintDate').checked]);if(k!==cachedKey){cached=dailyRoot(grade(),date(),person(),$('daily121Name').checked,$('daily121PrintDate').checked);cachedKey=k;}return cached;}
+function getRoot(){const k=JSON.stringify([grade(),date(),person(),$('daily121Name').checked,$('daily121PrintDate').checked,num()]);if(k!==cachedKey){cached=dailyRoot(grade(),date(),person(),$('daily121Name').checked,$('daily121PrintDate').checked,num());cachedKey=k;}return cached;}
 function draw(){
  try{
   if(!date()||date()>dailyJST()||date()<RD_DAILY_START)throw Error('公開日以降、今日までの日付を指定してください。');
   const root=getRoot(),q=root.pages[0][0],card=$('daily121Preview');card.replaceChildren();
   const genre=q.genre==='story'?'物語文':q.genre==='opinion'?'意見文':'説明文';
-  const tag=el('small','',date().replace(/-/g,'/')+'　小学'+grade()+'年　'+genre+'　5問');
+  const tag=el('small','',date().replace(/-/g,'/')+'　小学'+grade()+'年　'+genre+'　'+num()+'問');
   const title=el('h3','',q.passageTitle),sample=el('p','',q.passage.split('/')[0]);
   card.append(tag,title,sample);
   const stat=loaded?dailyRecordBest(records,person(),grade(),date()):null;
-  if(stat!==null)card.append(el('small','daily121-done','学習記録あり　最高 '+stat+' / 5'));
-  const added=dailyTrayHas(person(),grade(),date());
+  if(stat!==null)card.append(el('small','daily121-done','学習記録あり　最高 '+stat.score+' / '+stat.total));
+  const added=dailyTrayHas(person(),grade(),date(),num());
   $('daily121Send').disabled=added;$('daily121Send').textContent=added?'トレイに追加済み':'＋ トレイに送る';
   $('daily121Make').disabled=false;
  }catch(e){$('daily121Preview').replaceChildren(el('p','',e.message));$('daily121Make').disabled=true;$('daily121Send').disabled=true;}
@@ -6804,8 +6980,8 @@ function calendar(){
   const d=month+'-'+String(day).padStart(2,'0'),b=el('button','daily121-day');
   b.type='button';b.disabled=d<RD_DAILY_START||d>dailyJST();b.setAttribute('aria-pressed',String(d===date()));
   const score=loaded?dailyRecordBest(records,person(),grade(),d):null;
-  b.append(el('span','',String(day)),el('small',score!==null?'daily121-done':'',b.disabled?'':score===null?'―':'● '+score+'/5'));
-  b.setAttribute('aria-label',d+(score===null?'': '　最高'+score+'点'));
+  b.append(el('span','',String(day)),el('small',score!==null?'daily121-done':'',b.disabled?'':score===null?'―':'● '+score.score+'/'+score.total));
+  b.setAttribute('aria-label',d+(score===null?'': '　最高'+score.score+'/'+score.total+'問'));
   b.onclick=()=>{$('daily121Date').value=d;cachedKey='';say('');draw();};grid.append(b);
  }
  $('daily121Prev').disabled=month<=RD_DAILY_START.slice(0,7);$('daily121Next').disabled=month>=dailyJST().slice(0,7);
@@ -6819,7 +6995,7 @@ async function open(){
  fillOpts($('daily121Person'),[['','名前なし'],...data.people.map(p=>[p.id,p.name])],p);
  fillOpts($('daily121Grade'),Array.from({length:6},(_,i)=>[String(i+1),'小学'+(i+1)+'年']),String(optionGrade(person())));
  $('daily121Date').min=RD_DAILY_START;$('daily121Date').max=dailyJST();$('daily121Date').value=dailyJST();month=dailyJST().slice(0,7);
- $('daily121Name').checked=cfg.printName!==false;$('daily121PrintDate').checked=cfg.dateMode!=='blank';
+ $('daily121Count').value=cfg.questionsPerPage===10?'10':'5';$('daily121Name').checked=cfg.printName!==false;$('daily121PrintDate').checked=cfg.dateMode!=='blank';
  $('daily121RecordNote').textContent='学習記録を読み込んでいます…';say(trayError);dialog.showModal();draw();if(trayError) $('daily121Send').disabled=true;
  try{const rr=await recRead();if(call!==serial)return;records=Array.isArray(rr)?rr:[];loaded=true;$('daily121RecordNote').textContent='';}
  catch(e){if(call!==serial)return;$('daily121RecordNote').textContent='学習記録を読み込めませんでした。既存の記録は変更していません。';}
@@ -6830,9 +7006,9 @@ $('daily121Prev').onclick=()=>shift(-1);$('daily121Next').onclick=()=>shift(1);
 $('daily121Today').onclick=()=>{$('daily121Date').value=dailyJST();month=date().slice(0,7);cachedKey='';say('');draw();};
 $('daily121Person').onchange=()=>{$('daily121Grade').value=String(optionGrade(person()));cachedKey='';say('');draw();};
 $('daily121Date').onchange=()=>{if(date()&&date()>=RD_DAILY_START&&date()<=dailyJST())month=date().slice(0,7);cachedKey='';say('');draw();};
-for(const key of ['daily121Grade','daily121Name','daily121PrintDate'])$(key).onchange=()=>{cachedKey='';say('');draw();};
+for(const key of ['daily121Grade','daily121Name','daily121PrintDate','daily121Count'])$(key).onchange=()=>{cachedKey='';say('');draw();};
 $('daily121Make').onclick=()=>{try{const root=getRoot();applyConfig(root.config);c19Publish(root);dialog.close();setStatus('今日の長文：'+date()+'の教材を作成しました。');}catch(e){say(e.message);}};
-$('daily121Send').onclick=()=>{try{c19Data=dailyTrayState();if(dailyTrayHas(person(),grade(),date()))throw Error('この日・学年・利用者の教材はトレイにあります。');c19AddTray(getRoot());trayLabels();say('印刷トレイに1枚追加しました。');draw();}catch(e){say(e.message);}};
+$('daily121Send').onclick=()=>{try{c19Data=dailyTrayState();if(dailyTrayHas(person(),grade(),date(),num()))throw Error('この日・学年・利用者の教材はトレイにあります。');c19AddTray(getRoot());trayLabels();say('印刷トレイに1枚追加しました。');draw();}catch(e){say(e.message);}};
 $('daily121TrayView').onclick=()=>{dialog.close();$('homeTrayView').click();};
 })();
 </script><script src="camera123-qr.js"></script><script src="camera123-model.js"></script><script src="camera123.js"></script></body></html>
