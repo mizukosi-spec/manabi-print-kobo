@@ -954,10 +954,6 @@ body[data-print-ui] .actual-subjects{display:none!important}
 .setup-actions{padding:7px 14px 9px;flex:none;background:var(--header);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;z-index:2}
 body[data-print-ui] #generate,#bNext{min-height:49px;border-radius:13px;font-size:15px;font-weight:800;letter-spacing:.02em;background:var(--green);color:white;border-color:var(--green);width:100%;margin:0;box-shadow:0 3px 12px color-mix(in srgb,var(--green) 18%,transparent)}
 body[data-print-ui] #status{font-size:10px;line-height:1.25;min-height:0;max-height:30px;overflow:auto;white-space:normal;color:var(--muted);margin:0;text-align:center}
-#compareNav{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:6px 14px max(7px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card);height:auto;min-height:56px}
-#compareNav button{display:flex;gap:6px;align-items:center;justify-content:center;min-height:42px;padding:5px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:12px;font-weight:700}
-#compareNav button[aria-pressed="true"]{background:var(--soft);color:var(--green-dark);border-color:transparent}
-#compareNav .nav-icon{font-size:18px;line-height:1}
 body[data-print-ui] .app>.preview{padding:12px 12px 9px;gap:9px}
 body[data-print-ui] .preview-head{display:grid;grid-template-columns:1fr;gap:7px;flex:none;padding:0;align-items:stretch}
 body[data-print-ui] .preview-head h2{font-size:18px;margin:0;color:var(--ink)}
@@ -1010,7 +1006,6 @@ body[data-print-ui="b"][data-step="2"] #bSelection{display:grid}
 body[data-print-ui="b"][data-step="2"] #bBack{display:block;font-size:12px;min-height:36px;padding:5px 9px;background:transparent;border:0;color:var(--green-dark)}
 body[data-print-ui="b"] #status{font-size:10px}
 body[data-print-ui] .setup-actions #status:empty{display:none}
-body[data-print-ui].phone-print-view>#compareNav{display:none!important}
 body[data-print-ui].phone-print-view{max-width:100%;display:block;height:auto;overflow:auto}
 body[data-print-ui].phone-print-view #phonePrintPanel{max-width:480px;margin:auto}
 @media(max-width:360px){
@@ -1023,11 +1018,10 @@ body[data-print-ui].phone-print-view #phonePrintPanel{max-width:480px;margin:aut
  .setup-scroll{padding-block:8px;gap:8px}.setup-scroll h2{font-size:18px!important}
  .setup-group{padding:9px;gap:8px}#mainSubjects button{min-height:56px}
  body[data-print-ui] .setup-actions{padding-block:6px}body[data-print-ui] #generate,#bNext{min-height:44px}
- #compareNav{min-height:49px;padding-block:3px}#compareNav button{min-height:41px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 }
-@media print{#compareNav,#compareMenu{display:none!important}body[data-print-ui]{margin:0!important;max-width:none!important;width:auto!important;display:block!important;height:auto!important;overflow:visible!important;box-shadow:none!important}}
+@media print{#compareMenu{display:none!important}body[data-print-ui]{margin:0!important;max-width:none!important;width:auto!important;display:block!important;height:auto!important;overflow:visible!important;box-shadow:none!important}}
 @media screen {
 html{background:#f7f8ff}
 body[data-print-ui]{height:100vh;height:100dvh}
@@ -1038,7 +1032,6 @@ body[data-print-ui] .brand small{font-size:11px}
 body[data-print-ui] #mainSubjects button{min-height:60px}
 body[data-print-ui] .setup-scroll .select,body[data-print-ui] #date{font-size:16px}
 body[data-print-ui] .setup-scroll .control-row>label,body[data-print-ui] .setup-scroll .legend{font-size:13px}
-body[data-print-ui] #compareNav button{font-size:14px}
 body[data-print-ui] #bSteps button{font-size:13px;min-height:44px}
 body[data-print-ui] .setup-group{flex:none}
 body[data-print-ui] .screen-paper{height:auto!important;align-self:stretch;flex:1 1 auto}
@@ -1073,7 +1066,6 @@ body[data-print-ui] #masterShortcut{width:100%;margin-top:8px}
  body[data-print-ui] .setup-scroll{padding:12px 14px;gap:10px}
  body[data-print-ui] .setup-group{padding:12px;gap:10px}
  body[data-print-ui] #mainSubjects button{min-height:56px}
- body[data-print-ui] #compareNav{display:none!important}
  body[data-print-ui] .app>.preview{padding:14px 18px 12px;gap:10px}
  body[data-print-ui] .preview-head{grid-template-columns:1fr auto;grid-template-areas:"title print" "mode mode";gap:9px}
  body[data-print-ui] .preview-head>div:first-child{grid-area:title}
@@ -1568,8 +1560,47 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
 .sheet[data-data][data-questions="10"] .dt-draw .dt-source{flex-basis:32%}
 .sheet[data-data][data-questions="10"] .dt-draw .dt-question{font-size:10pt}
 </style>
+<style id="compact1251-style">
+/* Ver.1.25.1: three equally sized actions in one row; no bottom navigation.
+   Maintain at least 44 CSS px for touch and reserve safe-area padding. */
+@media screen{
+ body[data-print-ui="b"][data-step="combined"] .setup-actions{
+  padding:5px 8px calc(7px + env(safe-area-inset-bottom,0px));gap:5px;
+ }
+ body[data-print-ui] .combined-summary{display:flex;align-items:center;gap:8px;min-width:0;min-height:16px}
+ body[data-print-ui] .combined-current{flex:none;font-size:11px;line-height:1.3;white-space:nowrap;color:var(--muted)}
+ body[data-print-ui="b"][data-step="combined"] .setup-actions #status{
+  flex:1 1 auto;min-width:0;margin:0;text-align:right;font-size:11px;line-height:1.3;
+  max-height:2.6em;overflow:auto;overflow-wrap:anywhere;
+ }
+ body[data-print-ui] .combined-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:stretch;min-width:0}
+ body[data-print-ui] .combined-buttons :is(#generate,#homeTraySend,#homeTrayView){
+  display:block;box-sizing:border-box;width:100%;min-width:0;min-height:44px;height:auto;
+  margin:0;padding:4px 2px;border-radius:9px;font-size:clamp(11px,3.1vw,13px);
+  font-weight:800;line-height:1.22;letter-spacing:0;text-align:center;
+  white-space:normal;word-break:normal;overflow-wrap:anywhere;box-shadow:none;
+ }
+ body[data-print-ui] .combined-buttons #homeTrayView{background:var(--card);color:var(--green-dark);border:1px solid var(--line)}
+ body[data-print-ui] .combined-buttons button:focus-visible,
+ body[data-print-ui] #previewBack:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+ body[data-print-ui] .preview-title-line{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+ body[data-print-ui] .preview-title-line h2{min-width:0;flex:1;line-height:1.25}
+ body[data-print-ui] #previewBack{flex:none;min-height:44px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;color:var(--green-dark);background:var(--card);font-size:12px;white-space:nowrap}
+ body[data-print-ui][data-view="preview"] #previewMenuLink{display:none!important}
+ body[data-print-ui] .app>.preview{padding-bottom:calc(9px + env(safe-area-inset-bottom,0px))}
+ @media(max-width:360px){
+  body[data-print-ui] .combined-buttons{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}
+ }
+ @media(min-width:900px) and (min-height:430px){
+  body[data-print-ui] #previewBack,body[data-print-ui] #previewMenuLink{display:none!important}
+  body[data-print-ui="b"][data-step="combined"] .setup-actions{padding-inline:12px}
+  body[data-print-ui] .combined-buttons{gap:7px}
+ }
+}
+@media print{#previewBack,#previewMenuLink{display:none!important}}
+</style>
 </head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.25</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.25.1</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="special" aria-pressed="false">特殊算</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -6440,9 +6471,16 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  const actions=elem('div','setup-actions'),buttonRow=elem('div','combined-buttons'),summary=elem('div','combined-summary');
  const send=elem('button','','＋ トレイに送る'),tray=elem('button','','印刷トレイ（0枚）');
  send.type=tray.type='button';send.id='homeTraySend';tray.id='homeTrayView';generate.textContent='プリントを作成';
- summary.append(elem('span','combined-current'),tray);summary.firstElementChild.id='combinedCurrent';
- status.setAttribute('role','status');status.setAttribute('aria-live','polite');buttonRow.append(generate,send);actions.append(summary,buttonRow,status);settings.replaceChildren(scroll,actions);
- const nav=elem('nav','', '<button data-view-choice="create" aria-pressed="true"><span class="nav-icon" aria-hidden="true">✎</span>つくる</button><button data-view-choice="preview" aria-pressed="false"><span class="nav-icon" aria-hidden="true">▤</span>プレビュー</button>');nav.id='compareNav';nav.setAttribute('aria-label','画面を切り替える');$q('main.app').after(nav);
+ summary.append(elem('span','combined-current'));summary.firstElementChild.id='combinedCurrent';
+ status.setAttribute('role','status');status.setAttribute('aria-live','polite');summary.append(status);
+ buttonRow.setAttribute('role','group');buttonRow.setAttribute('aria-label','プリント操作');buttonRow.append(generate,send,tray);
+ actions.append(summary,buttonRow);settings.replaceChildren(scroll,actions);
+ // Ver.1.25.1: no bottom navigation. Keep the existing view-choice hooks
+ // for history, family switching, favorites, review and tray preview.
+ const previewMenu=elem('button','','現在のプレビューを見る');previewMenu.type='button';previewMenu.id='previewMenuLink';previewMenu.dataset.viewChoice='preview';headActions.prepend(previewMenu);
+ const previewBack=elem('button','','‹ 設定に戻る');previewBack.type='button';previewBack.id='previewBack';previewBack.dataset.viewChoice='create';
+ const titleBox=$q('.preview-head>div:first-child'),previewTitle=$q('h2',titleBox),titleLine=elem('div','preview-title-line');
+ titleBox.prepend(titleLine);titleLine.append(previewTitle,previewBack);
  let lastMathDomain='math';
  const mathDomains=['math','decimal','fraction','measure','geometry','angle','relation','data','word','special'];
  function clickedDomain(d){const button=actual.querySelector('[data-subject="'+d+'"]');button?.click();sync()}
@@ -6480,8 +6518,9 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  }
 
  scalePreview=fit;
- function view(n){b.dataset.view=n;for(const x of nav.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.viewChoice===n));if(n==='preview'){fit();requestAnimationFrame(fit)}else{sync();requestAnimationFrame(fit)}}
- nav.addEventListener('click',e=>{const x=e.target.closest('[data-view-choice]');if(x)view(x.dataset.viewChoice)});
+ function view(n){b.dataset.view=n;if(n==='preview'){fit();requestAnimationFrame(fit)}else{sync();requestAnimationFrame(fit)}}
+ previewBack.addEventListener('click',e=>{view('create');if(e.isTrusted)generate.focus({preventScroll:true})});
+ previewMenu.addEventListener('click',e=>{view('preview');if(e.isTrusted&&getComputedStyle(previewBack).display!=='none')previewBack.focus({preventScroll:true})});
  // Existing generate handler updates current and status. Switch only on success.
  let beforeGenerate;generate.addEventListener('click',()=>{beforeGenerate=current?.id},true);generate.addEventListener('click',()=>{if(!dirty&&current&&current.id!==beforeGenerate)view('preview')});
  // Existing history/set pathways may generate a new sheet. Show it when dialog closes.
