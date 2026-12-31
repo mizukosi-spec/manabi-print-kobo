@@ -844,7 +844,6 @@
 #masterDialog .master-page-controls{display:flex;justify-content:center;align-items:center;gap:12px;font-size:13px}
 #masterDialog .master-page-controls button{min-width:44px;min-height:36px;padding:5px 10px}
 #masterDialog .master-preview-error{font-size:13px;color:var(--muted);position:absolute;z-index:1;background:#fff;padding:10px;border-radius:8px}
-#masterShortcut{min-height:28px;padding:3px 8px;font-size:11px;white-space:nowrap;border-color:#b8d2bf;color:var(--green-dark)}
 .master-unit-label{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .master-unit-label label{font-weight:700;font-size:12px;color:#385348}
 #masterPrintNotice{display:none}
@@ -936,11 +935,6 @@ body[data-print-ui] #ops button small{font-size:10px;line-height:1.1;margin-top:
 #mainSubjects .subject-icon.soc{font-size:17px}
 body[data-print-ui] .actual-subjects{display:none!important}
 #compareDomain{width:100%}
-#masterShortcut{min-height:43px;width:100%;padding:7px 11px;white-space:normal;font-size:13px;display:flex;align-items:center;justify-content:space-between;text-align:left;color:var(--green-dark);background:var(--soft);border:1px solid var(--line);border-radius:10px}
-#masterShortcut .master-short-icon{font-size:18px;line-height:1;margin-right:8px}
-#masterShortcut .master-short-title{flex:1;display:flex;flex-direction:column;gap:2px}
-#masterShortcut small{font-weight:500;font-size:10px;line-height:1.2;color:var(--muted)}
-#masterShortcut .go{font-size:20px}
 #compareDetail{border:0;border-top:1px solid var(--line);padding-top:8px;font-size:12px}
 #compareDetail summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:27px;color:var(--ink);gap:8px}
 #compareDetail summary::-webkit-details-marker{display:none}
@@ -1038,7 +1032,6 @@ body[data-print-ui] .screen-paper{height:auto!important;align-self:stretch;flex:
 body[data-print-ui] #compareDetail summary{min-height:40px}
 body[data-print-ui] .header-actions .hidden{display:none!important}
 body[data-print-ui] .master-unit-label{display:block}
-body[data-print-ui] #masterShortcut{width:100%;margin-top:8px}
 @media(max-height:730px){
  body[data-print-ui]>header{height:55px;min-height:55px}
  body[data-print-ui] #mainSubjects button{min-height:52px}
@@ -1269,7 +1262,6 @@ body[data-print-ui] #peopleDialog[open]{width:min(600px,calc(100% - 20px));max-h
  body[data-print-ui="b"][data-step="combined"] .choices button{min-height:44px}
  body[data-print-ui="b"][data-step="combined"] #ops button{min-height:44px;font-size:15px}
  body[data-print-ui="b"][data-step="combined"] #c19QuickFav{min-height:44px;margin-top:0}
- body[data-print-ui="b"][data-step="combined"] #masterShortcut{margin-top:0}
  body[data-print-ui="b"][data-step="combined"] .setup-actions{padding:6px 12px 8px;gap:5px}
  .combined-summary{display:flex;align-items:center;justify-content:space-between;gap:6px}
  .combined-current{font-size:14px;color:var(--ink);font-weight:800;white-space:nowrap}
@@ -1376,7 +1368,6 @@ body[data-print-ui] #peopleDialog[open]{width:min(600px,calc(100% - 20px));max-h
 .rd-sheet.rd-long .rd-answer[data-is-answer="true"]{height:58mm;width:100%;font-size:10.3pt;line-height:1.38;padding:1.5mm}
 .rd-sheet.rd-long .rd-long-explain{font-size:.88em;color:#333}
 </style><style id="daily121-style">@media screen{
- body[data-print-ui] #daily121Launcher{background:#eaf5e8;color:#305f3c;border-color:#a5cba6;font-weight:800;white-space:nowrap;min-height:44px}
  .daily121-dialog{box-sizing:border-box;width:min(740px,calc(100% - 24px));max-width:none;height:min(800px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);padding:0;margin:auto;border:1px solid #b7cbb8;border-radius:18px;background:#f4f8f2;color:#243c2b;overflow:hidden}
  .daily121-dialog[open]{display:flex;flex-direction:column}
  .daily121-dialog::backdrop{background:#182a2555;backdrop-filter:blur(2px)}
@@ -1399,7 +1390,7 @@ body[data-print-ui] #peopleDialog[open]{width:min(600px,calc(100% - 20px));max-h
  #daily121Make{background:#28653a;color:white;border-color:#28653a}#daily121Send{background:#ddefda;color:#235d35;border-color:#8bb395}#daily121Send:disabled{opacity:.65}
  @media(max-width:600px){.daily121-dialog{width:calc(100% - 12px);height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)}.daily121-dialog header,.daily121-dialog footer{padding:9px 10px}.daily121-body{padding:10px;gap:8px}.daily121-form{grid-template-columns:1fr 1fr;padding:9px;gap:8px}.daily121-actions{gap:5px}.daily121-actions button{font-size:12px;padding:4px;min-height:44px}.daily121-day{min-height:42px}.daily121-card p{font-size:13px}.daily121-calendar{padding:8px}}
 }
-@media print{#daily121Dialog,#daily121Launcher{display:none!important}}
+@media print{#daily121Dialog{display:none!important}}
 </style><style id="daily1211ChoiceFit">
 /* Ver.1.21.1: fit the added daily-reading choices without changing legacy sheets. */
 .rd-sheet.rd-long .rd-qbody[data-daily-choice]{font-size:10.8pt;line-height:1.24}
@@ -1431,7 +1422,7 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
   grid-column:1/-1;min-width:0;margin:0!important;line-height:1.25;
   white-space:normal;word-break:keep-all;overflow-wrap:normal;
  }
- body[data-print-ui] .heading-row>:is(#plan20Launcher,#review122Launcher,#daily121Launcher,#cam123Launcher,#c19QuickMix){
+ body[data-print-ui] .heading-row>:is(#plan20Launcher,#review122Launcher,#cam123Launcher,#c19QuickMix){
   min-width:0;max-width:100%;width:100%;min-height:44px;box-sizing:border-box;
   padding:5px 4px;line-height:1.25;text-align:center;font-size:13px;
   white-space:normal;word-break:keep-all;overflow-wrap:break-word;
@@ -1440,7 +1431,7 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
     Unlike flex wrapping, the title cannot be squeezed by the launchers. */
  @media(max-width:599px) {
   body[data-print-ui] .setup-scroll .heading-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-  body[data-print-ui] .heading-row>:is(#plan20Launcher,#review122Launcher,#daily121Launcher,#cam123Launcher,#c19QuickMix){grid-column:span 2;font-size:12px}
+  body[data-print-ui] .heading-row>:is(#plan20Launcher,#review122Launcher,#cam123Launcher,#c19QuickMix){grid-column:span 2;font-size:12px}
   body[data-print-ui] .heading-row>#cam123Launcher,
   body[data-print-ui] .heading-row>#c19QuickMix{grid-column:span 3}
   body[data-print-ui] .setup-scroll .heading-row>h2{font-size:18px!important;margin:0 0 1px!important}
@@ -1452,7 +1443,7 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
  }
  @media(max-width:340px) {
   body[data-print-ui] .setup-scroll .heading-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-  body[data-print-ui] .heading-row>:is(#plan20Launcher,#review122Launcher,#daily121Launcher,#cam123Launcher,#c19QuickMix){grid-column:span 1;font-size:13px}
+  body[data-print-ui] .heading-row>:is(#plan20Launcher,#review122Launcher,#cam123Launcher,#c19QuickMix){grid-column:span 1;font-size:13px}
   body[data-print-ui] .heading-row>#c19QuickMix{grid-column:1/-1}
  }
 }
@@ -1599,14 +1590,91 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
 }
 @media print{#previewBack,#previewMenuLink{display:none!important}}
 </style>
+<style id="compact1252-style">
+/* Ver.1.25.2: compact mobile materials, persistent count/settings.
+   Only the material card can scroll in ordinary portrait view; no changes
+   to worksheet generation, print markup, learning records or storage. */
+@media screen{
+ body[data-print-ui] .setup-scroll .heading-row{
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+ }
+ body[data-print-ui] .heading-row>:is(#plan20Launcher,#review122Launcher,#cam123Launcher,#c19QuickMix){
+  grid-column:auto;min-width:0;
+ }
+ @media(max-width:599px){
+  body[data-print-ui]>header{padding:3px 8px;gap:3px 6px}
+  body[data-print-ui] .brand{gap:7px}
+  body[data-print-ui] .brand-icon{width:32px;height:34px;border-radius:10px}
+  body[data-print-ui] .brand h1{font-size:16px}
+  body[data-print-ui] .brand small{font-size:10px;margin:1px 0 0}
+  body[data-print-ui] #familyPanel{padding:4px;gap:3px}
+  body[data-print-ui] #familyPanel .family-people{gap:4px}
+  body[data-print-ui] #familyPanel .family-dates{gap:3px 5px}
+  body[data-print-ui] #familyPanel #dateMode{width:124px;font-size:16px}
+  body[data-print-ui] #familyPanel .family-dates .subfield{font-size:11px}
+  body[data-print-ui] #familyPanel .family-dates .family-blank{font-size:11px}
+  /* Header remains in the accessibility tree without consuming a row. */
+  body[data-print-ui] .setup-scroll .heading-row{position:relative;gap:4px}
+  body[data-print-ui] .setup-scroll .heading-row>h2{
+   position:absolute;width:1px;height:1px;padding:0;margin:-1px!important;
+   clip:rect(0,0,0,0);clip-path:inset(50%);overflow:hidden;white-space:nowrap;
+  }
+  body[data-print-ui] .heading-row>:is(#plan20Launcher,#review122Launcher,#cam123Launcher,#c19QuickMix){
+   min-height:44px;font-size:clamp(10px,3.05vw,12px);padding:3px 2px;
+   line-height:1.18;white-space:normal;overflow-wrap:anywhere;word-break:normal;
+  }
+  body[data-print-ui="b"][data-step="combined"] .setup-scroll{padding:5px 8px;gap:5px}
+  body[data-print-ui="b"][data-step="combined"] .setup-group{padding:6px 7px;gap:4px;border-radius:12px}
+  body[data-print-ui="b"][data-step="combined"] .group-label{font-size:13px;line-height:1.2}
+  body[data-print-ui="b"][data-step="combined"] #mainSubjects button{min-height:44px;font-size:13px}
+  body[data-print-ui] #mainSubjects .subject-icon.math{letter-spacing:-.12em;font-size:12px}
+  body[data-print-ui="b"][data-step="combined"] :is(#subjectGroup,#printGroup) .control-row{
+   display:grid;grid-template-columns:45px minmax(0,1fr);align-items:center;gap:4px;
+  }
+  body[data-print-ui="b"][data-step="combined"] :is(#subjectGroup,#printGroup) .control-row.hidden,
+  body[data-print-ui="b"][data-step="combined"] #subjectGroup .actual-subjects{display:none!important}
+  body[data-print-ui] :is(#subjectGroup,#printGroup) .control-row>label,
+  body[data-print-ui] :is(#subjectGroup,#printGroup) .control-row>.legend,
+  body[data-print-ui] #subjectGroup .master-unit-label label{font-size:11px;white-space:nowrap}
+  body[data-print-ui] #subjectGroup .select{min-width:0;min-height:44px;font-size:16px;padding:3px 6px}
+  body[data-print-ui] :is(#subjectGroup,#printGroup) .choices{gap:3px;min-width:0}
+  body[data-print-ui] :is(#subjectGroup,#printGroup) .choices button{min-height:44px;padding:2px 1px;font-size:12px}
+  body[data-print-ui="b"][data-step="combined"] #ops button{font-size:13px}
+  body[data-print-ui] #ops button small{font-size:9px;margin-top:1px}
+  body[data-print-ui] #stageField .stage-choices{grid-template-columns:repeat(5,minmax(0,1fr))}
+  body[data-print-ui] #stageField .stage-choices button{min-height:44px}
+  body[data-print-ui="b"][data-step="combined"] #printGroup{
+   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  }
+  #printGroup>.group-label{grid-column:1;grid-row:1}
+  #printGroup>.compact-print-row{grid-column:1/-1}
+  body[data-print-ui="b"][data-step="combined"] #c19QuickFav{
+   grid-column:2;grid-row:1;min-height:44px;width:auto;
+   padding:3px 8px;font-size:11px;white-space:nowrap;
+  }
+ }
+ /* Fixed settings row on common portrait phone viewports. On very short
+    windows (keyboard, extreme zoom), normal scrolling remains available. */
+ @media(max-width:599px) and (min-height:540px) and (orientation:portrait){
+  body[data-print-ui="b"][data-step="combined"] .setup-scroll{
+   grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;overflow:hidden;
+  }
+  body[data-print-ui="b"][data-step="combined"] #subjectGroup>*{flex:none}
+  body[data-print-ui="b"][data-step="combined"] #subjectGroup{
+   min-height:0;max-height:100%;align-self:start;overflow:auto;
+   overscroll-behavior:contain;box-sizing:border-box;scrollbar-width:thin;
+  }
+ }
+}
+</style>
 </head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.25.1</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.25.2</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="special" aria-pressed="false">特殊算</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
 <div class="control-row person-row"><label for="person">利用者</label><div class="control-content"><div class="person-controls"><select id="person" class="select"></select><button id="peopleBtn">名前を管理</button></div><label class="subfield"><input type="checkbox" id="printName" checked>名前を印刷する</label></div></div>
 <div class="control-row" id="mathOpRow"><span class="legend" id="opLabel">計算</span><div id="ops" class="choices operation" role="group" aria-label="計算の種類"><button data-op="special-0" data-special-op class="hidden" aria-label="基礎">基礎</button><button data-op="special-1" data-special-op class="hidden" aria-label="標準">標準</button><button data-op="special-2" data-special-op class="hidden" aria-label="応用">応用</button><button data-op="special-3" data-special-op class="hidden" aria-label="発展">発展</button><button data-op="add">＋<small>たし算</small></button><button data-op="sub">−<small>ひき算</small></button><button data-op="mul">×<small>かけ算</small></button><button data-op="div">÷<small>わり算</small></button><button data-op="mix">±<small>混合</small></button><button data-op="blank">□<small>穴埋め</small></button><button data-op="basic" class="hidden">≡<small>基礎</small></button><button data-op="length" data-measure-op class="hidden" aria-label="長さ"><span>↔</span><small>長さ</small></button><button data-op="mass" data-measure-op class="hidden" aria-label="重さ"><span>g</span><small>重さ</small></button><button data-op="capacity" data-measure-op class="hidden" aria-label="かさ"><span>L</span><small>かさ</small></button><button data-op="time" data-measure-op class="hidden" aria-label="時間"><span>時</span><small>時間</small></button><button data-op="area" data-measure-op class="hidden" aria-label="面積"><span>m²</span><small>面積</small></button><button data-op="volume" data-measure-op class="hidden" aria-label="体積"><span>m³</span><small>体積</small></button><button data-op="measuremix" data-measure-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="geo-area" data-geometry-op class="hidden" aria-label="面積"><span>▱</span><small>面積</small></button><button data-op="geo-perimeter" data-geometry-op class="hidden" aria-label="周り"><span>□</span><small>周り</small></button><button data-op="geo-circle" data-geometry-op class="hidden" aria-label="円"><span>○</span><small>円</small></button><button data-op="geo-volume" data-geometry-op class="hidden" aria-label="体積"><span>立</span><small>体積</small></button><button data-op="geo-composite" data-geometry-op class="hidden" aria-label="複合"><span>⊞</span><small>複合</small></button><button data-op="geo-mix" data-geometry-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="angle-pro" data-angle-op class="hidden" aria-label="分度器"><span>∠</span><small>分度器</small></button><button data-op="angle-calc" data-angle-op class="hidden" aria-label="角度の計算"><span>∡</span><small>角度</small></button><button data-op="angle-line" data-angle-op class="hidden" aria-label="平行・垂直・四角形"><span>⊥</span><small>直線</small></button><button data-op="angle-sym" data-angle-op class="hidden" aria-label="線対称・点対称"><span>◐</span><small>対称</small></button><button data-op="angle-net" data-angle-op class="hidden" aria-label="展開図"><span>□</span><small>展開図</small></button><button data-op="angle-mix" data-angle-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="rel-rate" data-rel-op class="hidden" aria-label="割合"><span>÷</span><small>割合</small></button><button data-op="rel-percent" data-rel-op class="hidden" aria-label="百分率・歩合"><span>%</span><small>百分率</small></button><button data-op="rel-ratio" data-rel-op class="hidden" aria-label="比"><span>：</span><small>比</small></button><button data-op="rel-speed" data-rel-op class="hidden" aria-label="速さ"><span>→</span><small>速さ</small></button><button data-op="rel-mix" data-rel-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="data-table" data-data-op class="hidden" aria-label="表・絵グラフ"><span>表</span><small>表・絵</small></button><button data-op="data-bar" data-data-op class="hidden" aria-label="棒グラフ"><span>▥</span><small>棒</small></button><button data-op="data-line" data-data-op class="hidden" aria-label="折れ線グラフ"><span>╱</span><small>折れ線</small></button><button data-op="data-share" data-data-op class="hidden" aria-label="円・帯グラフ"><span>◔</span><small>円・帯</small></button><button data-op="data-stats" data-data-op class="hidden" aria-label="平均・代表値"><span>x̄</span><small>代表値</small></button><button data-op="data-freq" data-data-op class="hidden" aria-label="度数・ドット"><span>••</span><small>度数</small></button><button data-op="data-mix" data-data-op class="hidden" aria-label="混合"><span>±</span><small>混合</small></button><button data-op="word-g1" data-word-op class="hidden" aria-label="小学1年"><span>1</span><small>年生</small></button><button data-op="word-g2" data-word-op class="hidden" aria-label="小学2年"><span>2</span><small>年生</small></button><button data-op="word-g3" data-word-op class="hidden" aria-label="小学3年"><span>3</span><small>年生</small></button><button data-op="word-g4" data-word-op class="hidden" aria-label="小学4年"><span>4</span><small>年生</small></button><button data-op="word-g5" data-word-op class="hidden" aria-label="小学5年"><span>5</span><small>年生</small></button><button data-op="word-g6" data-word-op class="hidden" aria-label="小学6年"><span>6</span><small>年生</small></button><button data-op="jp-g1" data-jp-op="true" aria-label="小学1年">1<small>年生</small></button><button data-op="jp-g2" data-jp-op="true" aria-label="小学2年">2<small>年生</small></button><button data-op="jp-g3" data-jp-op="true" aria-label="小学3年">3<small>年生</small></button><button data-op="jp-g4" data-jp-op="true" aria-label="小学4年">4<small>年生</small></button><button data-op="jp-g5" data-jp-op="true" aria-label="小学5年">5<small>年生</small></button><button data-op="jp-g6" data-jp-op="true" aria-label="小学6年">6<small>年生</small></button><button data-op="soc-g3" data-social-op class="hidden" aria-label="小学3年">3<small>年生</small></button><button data-op="soc-g4" data-social-op class="hidden" aria-label="小学4年">4<small>年生</small></button><button data-op="soc-g5" data-social-op class="hidden" aria-label="小学5年">5<small>年生</small></button><button data-op="soc-g6" data-social-op class="hidden" aria-label="小学6年">6<small>年生</small></button><button data-op="sci-g3" data-science-op class="hidden" aria-label="小学3年">3<small>年生</small></button><button data-op="sci-g4" data-science-op class="hidden" aria-label="小学4年">4<small>年生</small></button><button data-op="sci-g5" data-science-op class="hidden" aria-label="小学5年">5<small>年生</small></button><button data-op="sci-g6" data-science-op class="hidden" aria-label="小学6年">6<small>年生</small></button></div></div>
-<div class="control-row"><div class="master-unit-label"><label id="unitLabel" for="unit">単元</label><button id="masterShortcut" class="hidden" type="button">漢字マスター</button></div><select id="unit" class="select"></select></div>
+<div class="control-row"><div class="master-unit-label"><label id="unitLabel" for="unit">単元</label></div><select id="unit" class="select"></select></div>
 <div id="stageField" class="control-row hidden"><label for="stages">九九の段</label><div class="stage-control"><div id="stages" class="stage-choices" role="group" aria-label="九九の段"></div><span id="stageHint" class="sub stage-hint">複数の段を選択</span></div></div>
 <div class="control-row"><label for="dateMode">日付</label><div class="date-controls"><select id="dateMode" class="select"><option value="blank">空欄（手書き）</option><option value="today">今日の日付</option><option value="fixed">日付を指定</option></select><input type="date" id="date" class="hidden" aria-label="日付を指定"></div></div>
 <div class="control-row"><span class="legend">問題数</span><div id="questionCounts" class="choices question-choices" role="group" aria-label="1枚の問題数"><button data-questions="5">5問</button><button data-questions="10">10問</button><button data-questions="20">20問</button><button data-questions="50">50問</button><button data-questions="100">100問</button></div></div><div class="control-row"><span class="legend">枚数</span><div id="counts" class="choices" role="group" aria-label="作成枚数"><button data-count="1">1枚</button><button data-count="3">3枚</button><button data-count="5">5枚</button><button data-count="10">10枚</button></div></div>
@@ -4529,7 +4597,6 @@ function stateConfig(){return {op,unitId,stages:selectedStages.slice(),count,que
 function applyConfig(c){if(!c||!unitById[c.unitId])return;op=unitById[c.unitId].op;unitId=c.unitId;selectedStages=Array.isArray(c.stages)&&c.stages.length?c.stages.slice():[2,3];count=[1,3,5,10].includes(c.count)?c.count:1;questionsPerPage=(op==='kanji'?jpCounts(unitById[unitId]):currentDomain()==='geometry'?GEO_COUNTS:currentDomain()==='angle'?ANGLE_COUNTS:currentDomain()==='relation'?REL_COUNTS:currentDomain()==='data'?dtCounts(unitById[unitId]):['word','special'].includes(currentDomain())?WORD_COUNTS:['social','science'].includes(currentDomain())?unitById[unitId].counts:QUESTION_COUNTS).includes(c.questionsPerPage)?c.questionsPerPage:op==='kanji'?Math.max(...jpCounts(unitById[unitId])):['geometry','angle'].includes(currentDomain())?10:['relation','data','word','special','social','science'].includes(currentDomain())?5:100;rememberSubject();renderPeople(c.personId);$('printName').checked=c.printName!==false;$('dateMode').value=['blank','today','fixed'].includes(c.dateMode)?c.dateMode:'blank';$('date').value=c.date||today();renderSettings();}
 function renderSettings(){
  const japanese=op==='kanji',social=currentDomain()==='social',science=currentDomain()==='science';
- $('masterShortcut').classList.toggle('hidden',!japanese);
  const maxSheets=unitById[unitId].maxSheets||10;if(count>maxSheets)count=maxSheets;
  document.querySelectorAll('[data-count]').forEach(b=>{const hidden=+b.dataset.count>maxSheets;b.classList.toggle('hidden',hidden);b.disabled=hidden;});
  const fraction=currentDomain()==='fraction',measurement=currentDomain()==='measure',geometry=currentDomain()==='geometry',angle=currentDomain()==='angle',relation=currentDomain()==='relation',datasetDomain=currentDomain()==='data',specialDomain=currentDomain()==='special',wordDomain=['word','special'].includes(currentDomain());
@@ -6233,7 +6300,6 @@ $('phonePdfShare').onclick=async()=>{if(!safePrintFile)return;try{await navigato
 
 // Fixed-format master unit is independent of the random-question and record stores.
 function openKanjiMaster(){if(window.kanjiMaster){window.kanjiMaster.open(unitById[unitId].grade);}else setStatus('漢字マスターの教材を読み込めません。再読み込みしてください。');}
-$('masterShortcut').onclick=openKanjiMaster;
 // Ver.1.19: mixed worksheets, explicit constraints, local print tray and favorites.
 // The original catalog and question IDs remain unchanged.
 const CUSTOM19_STORE='manabi-print-kobo-custom-v1', C19_LIMIT=60;
@@ -6458,15 +6524,17 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  headActions.addEventListener('click',closeMenu);
  document.addEventListener('click',e=>{if(!head.contains(e.target))closeMenu()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
- const settings=$q('.settings'),title=$q('h2',settings),actual=by('subjects').closest('.control-row'),person=by('person').closest('.control-row'),date=by('dateMode').closest('.control-row'),ops=by('mathOpRow'),unit=by('unit').closest('.control-row'),stage=by('stageField'),question=by('questionCounts').closest('.control-row'),countRow=by('counts').closest('.control-row'),generate=by('generate'),status=by('status'),master=by('masterShortcut');
+ const settings=$q('.settings'),title=$q('h2',settings),actual=by('subjects').closest('.control-row'),person=by('person').closest('.control-row'),date=by('dateMode').closest('.control-row'),ops=by('mathOpRow'),unit=by('unit').closest('.control-row'),stage=by('stageField'),question=by('questionCounts').closest('.control-row'),countRow=by('counts').closest('.control-row'),generate=by('generate'),status=by('status');
  actual.classList.add('actual-subjects');
  const scroll=elem('div','setup-scroll'),heading=elem('div','heading-row');title.textContent='プリントをつくる';heading.append(title);scroll.append(heading);
  const subjects=elem('section','setup-group');subjects.id='subjectGroup';subjects.append(elem('div','group-label','教材を選ぶ'));
  const majors=elem('div','', '<button data-major="math" type="button"><span class="subject-icon math" aria-hidden="true">＋−</span>算数</button><button data-major="kanji" type="button"><span class="subject-icon" aria-hidden="true">あ</span>国語</button><button data-major="social" type="button"><span class="subject-icon soc" aria-hidden="true">地</span>社会</button><button data-major="science" type="button"><span class="subject-icon sci" aria-hidden="true">⚗</span>理科</button>');majors.id='mainSubjects';majors.setAttribute('role','group');majors.setAttribute('aria-label','教科を選ぶ');subjects.append(majors,actual);
  const domainRow=elem('div','control-row','<label for="compareDomain">分野</label><select id="compareDomain" class="select"><option value="math">整数の計算</option><option value="decimal">小数の計算</option><option value="fraction">分数の計算</option><option value="measure">単位換算・量と測定</option><option value="geometry">図形の面積・体積</option><option value="angle">角度・図形の性質</option><option value="relation">割合・比・速さ</option><option value="data">データの活用・表とグラフ</option><option value="word">文章題（学年別）</option><option value="special">特殊算（24単元）</option></select>');domainRow.id='compareDomainRow';
- subjects.append(domainRow,ops,unit,stage,master);master.innerHTML='<span class="master-short-icon" aria-hidden="true">文</span><span class="master-short-title">漢字マスタープリント<small>物語で新出漢字を総復習</small></span><span class="go" aria-hidden="true">›</span>';master.setAttribute('aria-label','漢字マスタープリント');
+ unit.classList.add('compact-unit-row');
+ subjects.append(domainRow,ops,unit,stage);
  scroll.append(subjects);
  const paper=elem('section','setup-group');paper.id='printGroup';paper.append(elem('div','group-label','枚数・設定'),question,countRow);
+ question.classList.add('compact-print-row');countRow.classList.add('compact-print-row');
  const detail=elem('details','','<summary>名前・日付など</summary><div class="detail-body"></div>');detail.id='compareDetail';$q('.detail-body',detail).append(person,date);paper.append(detail);scroll.append(paper);
  const actions=elem('div','setup-actions'),buttonRow=elem('div','combined-buttons'),summary=elem('div','combined-summary');
  const send=elem('button','','＋ トレイに送る'),tray=elem('button','','印刷トレイ（0枚）');
@@ -6493,9 +6561,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   for(const id of ['ops','questionCounts','counts']){const g=by(id);const visible=[...g.querySelectorAll('button')].filter(x=>!x.classList.contains('hidden')).length;g.style.setProperty('--visible',String(Math.min(id==='ops'?6:5,Math.max(1,visible))))}
   by('combinedCurrent').textContent=questionsPerPage+'問 × '+stateConfig().count+'枚';
 
-  mastStyle();
  }
- function mastStyle(){master.style.order='9'}
  const origSettings=renderSettings;renderSettings=function(){origSettings();sync()};
  majors.addEventListener('click',e=>{const el=e.target.closest('[data-major]');if(el)clickedDomain(el.dataset.major==='math'?lastMathDomain:el.dataset.major)});
  by('compareDomain').onchange=e=>clickedDomain(e.target.value);
@@ -7232,8 +7298,6 @@ $('p20Send').onclick=()=>{
 </script><script>/* Ver.1.21: 今日の長文. Existing record, print and tray mechanisms remain authoritative. */
 (()=>{
 'use strict';
-const launcher=el('button','c19-quick','今日の長文');launcher.id='daily121Launcher';launcher.type='button';
-document.querySelector('.heading-row').insertBefore(launcher,$('c19QuickMix'));
 const menu=el('button','','今日の長文');menu.type='button';$('compareMenuPanel').prepend(menu);
 const dialog=el('dialog','daily121-dialog');dialog.id='daily121Dialog';dialog.setAttribute('aria-labelledby','daily121Title');
 dialog.innerHTML='<header><div><h2 id="daily121Title">今日の長文</h2><small>1日1編・5問／10問　90日分×6学年</small></div><button type="button" id="daily121Close" aria-label="閉じる">閉じる</button></header><div class="daily121-body"><section class="daily121-form"><label>利用者<select id="daily121Person"></select></label><label>学年<select id="daily121Grade"></select></label><label>問題数<select id="daily121Count"><option value="5">5問</option><option value="10">10問</option></select></label><label>教材の日付<input type="date" id="daily121Date"></label><button type="button" id="daily121Today">今日に戻る</button><div class="daily121-checks"><label><input id="daily121Name" type="checkbox">名前を印刷</label><label><input id="daily121PrintDate" type="checkbox">記入欄に日付を印刷</label></div></section><div class="daily121-card" id="daily121Preview"></div><section class="daily121-calendar" aria-label="過去の長文"><div class="daily121-calhead"><button id="daily121Prev" type="button" aria-label="前の月">‹</button><strong id="daily121Month"></strong><button id="daily121Next" type="button" aria-label="次の月">›</button></div><div class="daily121-grid" id="daily121Days"></div><small>● 学習記録あり（最高正答率の結果）　― まだ学習記録なし</small><p id="daily121RecordNote" aria-live="polite"></p></section><p class="daily121-note">同じ日・学年は同じ本文と問題です。90日ごとに教材が一巡します。印刷しただけでは学習済みになりません。「学習記録」で結果を登録するとカレンダーに反映されます。</p></div><footer><div id="daily121Status" role="status" aria-live="polite"></div><div class="daily121-actions"><button id="daily121TrayView" type="button">印刷トレイを見る</button><button id="daily121Send" type="button">＋ トレイに送る</button><button id="daily121Make" type="button">プリントを作る</button></div></footer>';
@@ -7292,7 +7356,7 @@ async function open(){
  catch(e){if(call!==serial)return;$('daily121RecordNote').textContent='学習記録を読み込めませんでした。既存の記録は変更していません。';}
  if(call===serial&&dialog.open)draw();
 }
-launcher.onclick=menu.onclick=open;$('daily121Close').onclick=()=>dialog.close();
+menu.onclick=open;$('daily121Close').onclick=()=>dialog.close();
 $('daily121Prev').onclick=()=>shift(-1);$('daily121Next').onclick=()=>shift(1);
 $('daily121Today').onclick=()=>{$('daily121Date').value=dailyJST();month=date().slice(0,7);cachedKey='';say('');draw();};
 $('daily121Person').onchange=()=>{$('daily121Grade').value=String(optionGrade(person()));cachedKey='';say('');draw();};
