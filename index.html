@@ -6001,7 +6001,10 @@ function socSymbol(kind){
  s.classList.add('soc-gsi-symbol');
  const img=socS('image',{x:0,y:0,width:item.width,height:item.height,href:item.data});
  img.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',item.data);
- s.append(img);
+ // Clip to the official symbol's precise crop rectangle before centering it in the square viewport.
+ const [x,y,w,h]=item.viewBox.split(' ').map(Number);
+ const frame=socS('svg',{x,y,width:w,height:h,viewBox:item.viewBox,overflow:'hidden'});
+ frame.append(img);s.append(frame);
  return s;
 }
 function socAnswer(q,answer){return el('div','soc-answer',answer?q.answer:'');}
