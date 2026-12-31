@@ -1590,10 +1590,9 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
 }
 @media print{#previewBack,#previewMenuLink{display:none!important}}
 </style>
-<style id="compact1252-style">
-/* Ver.1.25.2: compact mobile materials, persistent count/settings.
-   Only the material card can scroll in ordinary portrait view; no changes
-   to worksheet generation, print markup, learning records or storage. */
+<style id="compact1253-style">
+/* Ver.1.25.3: one material-and-count card. Keep the entire settings area
+   reachable; never constrain the height of the material card or hide its unit. */
 @media screen{
  body[data-print-ui] .setup-scroll .heading-row{
   grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
@@ -1643,32 +1642,63 @@ body[data-print-ui] #review122Launcher{background:#edf7ef;color:#25634a;border-c
   body[data-print-ui] #ops button small{font-size:9px;margin-top:1px}
   body[data-print-ui] #stageField .stage-choices{grid-template-columns:repeat(5,minmax(0,1fr))}
   body[data-print-ui] #stageField .stage-choices button{min-height:44px}
-  body[data-print-ui="b"][data-step="combined"] #printGroup{
-   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
-  }
-  #printGroup>.group-label{grid-column:1;grid-row:1}
-  #printGroup>.compact-print-row{grid-column:1/-1}
-  body[data-print-ui="b"][data-step="combined"] #c19QuickFav{
-   grid-column:2;grid-row:1;min-height:44px;width:auto;
-   padding:3px 8px;font-size:11px;white-space:nowrap;
-  }
  }
- /* Fixed settings row on common portrait phone viewports. On very short
-    windows (keyboard, extreme zoom), normal scrolling remains available. */
- @media(max-width:599px) and (min-height:540px) and (orientation:portrait){
-  body[data-print-ui="b"][data-step="combined"] .setup-scroll{
-   grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;overflow:hidden;
+ /* The only scroll container is the existing whole creation area. On short
+    displays or units with extra stage controls, every row remains reachable. */
+ body[data-print-ui="b"][data-step="combined"] .setup-scroll{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+  align-content:start;overflow:auto;
+ }
+ body[data-print-ui="b"][data-step="combined"] #subjectGroup{
+  grid-column:1/-1;min-width:0;max-height:none;overflow:visible;align-self:start;
+ }
+ #subjectGroup>*{flex:none}
+ body[data-print-ui="b"][data-step="combined"] #printGroup{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;
+  gap:6px;align-items:center;min-width:0;width:100%;padding:0;border:0;
+ }
+ body[data-print-ui="b"][data-step="combined"] #printGroup .compact-print-row{
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  min-width:0;align-items:center;gap:4px;
+ }
+ body[data-print-ui="b"][data-step="combined"] #printGroup .compact-print-row>label{
+  font-size:12px;white-space:nowrap;font-weight:700;color:var(--muted);
+ }
+ /* Keep the original state controls in the DOM so all existing limits,
+    restore paths and delegated click handlers remain authoritative. */
+ #questionCounts[hidden],#counts[hidden]{display:none!important}
+ body[data-print-ui="b"][data-step="combined"] #printGroup .select{
+  min-width:0;width:100%;min-height:44px;font-size:16px;padding:3px 6px;
+ }
+ body[data-print-ui="b"][data-step="combined"] #c19QuickFav{
+  min-height:44px;width:auto;margin:0;
+  padding:4px 8px;font-size:12px;white-space:nowrap;
+ }
+ #c19QuickFav .fav-short{display:none}
+ @media(max-width:599px){
+  /* Compact, one-card layout. The screen reader still receives the title. */
+  body[data-print-ui="b"][data-step="combined"] #subjectGroup{position:relative}
+  body[data-print-ui="b"][data-step="combined"] #subjectGroup>.group-label{
+   position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;
+   clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;
   }
-  body[data-print-ui="b"][data-step="combined"] #subjectGroup>*{flex:none}
-  body[data-print-ui="b"][data-step="combined"] #subjectGroup{
-   min-height:0;max-height:100%;align-self:start;overflow:auto;
-   overscroll-behavior:contain;box-sizing:border-box;scrollbar-width:thin;
+  body[data-print-ui="b"][data-step="combined"] #printGroup{gap:4px}
+  body[data-print-ui="b"][data-step="combined"] #printGroup .compact-print-row{gap:3px}
+  body[data-print-ui="b"][data-step="combined"] #printGroup .compact-print-row>label{font-size:11px}
+  body[data-print-ui="b"][data-step="combined"] #c19QuickFav{
+   padding:3px 6px;font-size:11px;min-width:44px
   }
+  #c19QuickFav .fav-full{display:none}
+  #c19QuickFav .fav-short{display:inline}
+ }
+ @media(max-width:340px){
+  #c19QuickFav .fav-word{display:none}
+  body[data-print-ui="b"][data-step="combined"] #c19QuickFav .fav-short{font-size:18px}
  }
 }
 </style>
 </head><body>
-<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.25.2</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">＋</div><div><h1>まなびプリント工房</h1><small>家庭版 · Ver.1.25.3</small></div></div><div class="header-actions"><button id="installBtn">アプリをインストール</button><button id="setBtn">学習セット</button><button id="recordBtn">学習記録</button><button id="historyBtn">作成履歴</button></div></header>
 <main class="app"><aside class="settings" aria-label="プリント設定">
 <h2>プリントを作る</h2>
 <div class="control-row"><span class="legend">教科</span><div id="subjects" class="choices subject-choices" role="group" aria-label="教科"><button data-subject="math" aria-pressed="true" aria-label="算数・整数">整数</button><button data-subject="decimal" aria-pressed="false" aria-label="算数・小数">小数</button><button data-subject="fraction" aria-pressed="false" aria-label="算数・分数">分数</button><button data-subject="measure" aria-pressed="false" aria-label="算数・量と測定">測定</button><button data-subject="geometry" aria-pressed="false" aria-label="算数・図形">図形</button><button data-subject="angle" aria-pressed="false" aria-label="算数・角度と図形の性質">角度</button><button data-subject="relation" aria-pressed="false" aria-label="算数・割合・比・速さ">割合</button><button data-subject="data" aria-pressed="false" aria-label="算数・データの活用">データ</button><button data-subject="word" aria-pressed="false" aria-label="算数・文章題">文章題</button><button data-subject="special" aria-pressed="false">特殊算</button><button data-subject="kanji" aria-pressed="false">国語</button><button data-subject="social" aria-pressed="false">社会</button><button data-subject="science" aria-pressed="false">理科</button></div></div>
@@ -6527,15 +6557,48 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  const settings=$q('.settings'),title=$q('h2',settings),actual=by('subjects').closest('.control-row'),person=by('person').closest('.control-row'),date=by('dateMode').closest('.control-row'),ops=by('mathOpRow'),unit=by('unit').closest('.control-row'),stage=by('stageField'),question=by('questionCounts').closest('.control-row'),countRow=by('counts').closest('.control-row'),generate=by('generate'),status=by('status');
  actual.classList.add('actual-subjects');
  const scroll=elem('div','setup-scroll'),heading=elem('div','heading-row');title.textContent='プリントをつくる';heading.append(title);scroll.append(heading);
- const subjects=elem('section','setup-group');subjects.id='subjectGroup';subjects.append(elem('div','group-label','教材を選ぶ'));
+ const subjects=elem('section','setup-group');subjects.id='subjectGroup';subjects.append(elem('div','group-label','教材・枚数設定'));
  const majors=elem('div','', '<button data-major="math" type="button"><span class="subject-icon math" aria-hidden="true">＋−</span>算数</button><button data-major="kanji" type="button"><span class="subject-icon" aria-hidden="true">あ</span>国語</button><button data-major="social" type="button"><span class="subject-icon soc" aria-hidden="true">地</span>社会</button><button data-major="science" type="button"><span class="subject-icon sci" aria-hidden="true">⚗</span>理科</button>');majors.id='mainSubjects';majors.setAttribute('role','group');majors.setAttribute('aria-label','教科を選ぶ');subjects.append(majors,actual);
  const domainRow=elem('div','control-row','<label for="compareDomain">分野</label><select id="compareDomain" class="select"><option value="math">整数の計算</option><option value="decimal">小数の計算</option><option value="fraction">分数の計算</option><option value="measure">単位換算・量と測定</option><option value="geometry">図形の面積・体積</option><option value="angle">角度・図形の性質</option><option value="relation">割合・比・速さ</option><option value="data">データの活用・表とグラフ</option><option value="word">文章題（学年別）</option><option value="special">特殊算（24単元）</option></select>');domainRow.id='compareDomainRow';
  unit.classList.add('compact-unit-row');
- subjects.append(domainRow,ops,unit,stage);
+ const paper=elem('div','compact-counts');paper.id='printGroup';
+ paper.setAttribute('role','group');paper.setAttribute('aria-label','問題数・枚数とお気に入り');
+ // Native selects mirror the existing allowed buttons, including restored state.
+ // Do not duplicate the worksheet engine's selection rules.
+ function makeCountSelect(row,groupId,selectId,label,key,suffix){
+  const original=by(groupId),select=elem('select','select'),caption=elem('label','',label);
+  select.id=selectId;caption.htmlFor=selectId;
+  row.querySelector('.legend').replaceWith(caption);
+  original.hidden=true;original.setAttribute('aria-hidden','true');
+  row.classList.add('compact-print-row');row.append(select);
+  const allowed=()=>Array.from(original.querySelectorAll('button')).filter(b=>!b.disabled&&!b.classList.contains('hidden'));
+  select.addEventListener('change',()=>{
+   const b=allowed().find(b=>String(b.dataset[key])===select.value);
+   if(b)b.click();else refresh(key==='questions'?questionsPerPage:stateConfig().count);
+  });
+  function refresh(value){
+   const items=allowed().map(b=>[String(b.dataset[key]),b.textContent.trim()]);
+   const current=String(value);
+   // A previous unit can return a clamped sheet count not in the standard
+   // list. Show that actual value without silently changing the old config.
+   if(!items.some(item=>item[0]===current))items.push([current,current+suffix]);
+   const signature=JSON.stringify(items);
+   if(select.dataset.optionSignature!==signature){
+    select.replaceChildren(...items.map(([v,t])=>new Option(t,v)));
+    select.dataset.optionSignature=signature;
+   }
+   select.value=current;
+  }
+  return refresh;
+ }
+ const refreshQuestions=makeCountSelect(question,'questionCounts','printQuestionSelect','問題数','questions','問');
+ const refreshSheets=makeCountSelect(countRow,'counts','printSheetSelect','枚数','count','枚');
+ paper.append(question,countRow);
+ // Question/sheet settings stay adjacent to the unit. Additional stage
+ // controls, if needed, follow inside the very same scrollable card.
+ subjects.append(domainRow,ops,unit,paper,stage);
+ const detail=elem('details','','<summary>名前・日付など</summary><div class="detail-body"></div>');detail.id='compareDetail';$q('.detail-body',detail).append(person,date);subjects.append(detail);
  scroll.append(subjects);
- const paper=elem('section','setup-group');paper.id='printGroup';paper.append(elem('div','group-label','枚数・設定'),question,countRow);
- question.classList.add('compact-print-row');countRow.classList.add('compact-print-row');
- const detail=elem('details','','<summary>名前・日付など</summary><div class="detail-body"></div>');detail.id='compareDetail';$q('.detail-body',detail).append(person,date);paper.append(detail);scroll.append(paper);
  const actions=elem('div','setup-actions'),buttonRow=elem('div','combined-buttons'),summary=elem('div','combined-summary');
  const send=elem('button','','＋ トレイに送る'),tray=elem('button','','印刷トレイ（0枚）');
  send.type=tray.type='button';send.id='homeTraySend';tray.id='homeTrayView';generate.textContent='プリントを作成';
@@ -6559,6 +6622,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   domainRow.classList.toggle('hidden',major!=='math');
   by('compareDomain').value=lastMathDomain;
   for(const id of ['ops','questionCounts','counts']){const g=by(id);const visible=[...g.querySelectorAll('button')].filter(x=>!x.classList.contains('hidden')).length;g.style.setProperty('--visible',String(Math.min(id==='ops'?6:5,Math.max(1,visible))))}
+  refreshQuestions(questionsPerPage);refreshSheets(stateConfig().count);
   by('combinedCurrent').textContent=questionsPerPage+'問 × '+stateConfig().count+'枚';
 
  }
@@ -6723,7 +6787,7 @@ const m3=btn('お気に入り設定',()=>open('fav'));m3.id='c19MenuFav';
 menu.prepend(m1,m2,m3);
 const quick=btn('組み合わせ',()=>open('mix'),'c19-quick');quick.id='c19QuickMix';document.querySelector('.heading-row').append(quick);
 const add=btn('＋ トレイ',()=>{try{if(dirty)throw Error('設定変更中です。作成済みのプリントを確認してから追加してください。');c19AddTray(current);open('tray');msg('表示中のプリントを追加しました。');}catch(e){open('tray');msg(e.message);}},'c19-quick');add.id='c19QuickTray';document.querySelector('.preview-head .toolbar').prepend(add);
-const favorite=btn('☆ この設定を保存',()=>{try{const cfg=stateConfig();if(cfg.dateMode==='fixed'&&!cfg.date)throw Error('日付を指定してください。');saveFavorite({kind:'single',cfg,title:sheetTitle(unitById[cfg.unitId],cfg.stages)});setStatus('現在の設定をお気に入りに保存しました。');}catch(e){setStatus(e.message);}},'c19-quick');favorite.id='c19QuickFav';by('compareDetail').after(favorite);
+const favorite=btn('☆ この設定を保存',()=>{try{const cfg=stateConfig();if(cfg.dateMode==='fixed'&&!cfg.date)throw Error('日付を指定してください。');saveFavorite({kind:'single',cfg,title:sheetTitle(unitById[cfg.unitId],cfg.stages)});setStatus('現在の設定をお気に入りに保存しました。');}catch(e){setStatus(e.message);}},'c19-quick');favorite.id='c19QuickFav';favorite.setAttribute('aria-label','この設定をお気に入りに保存');favorite.title='この設定をお気に入りに保存';favorite.innerHTML='<span class="fav-full">☆ この設定を保存</span><span class="fav-short" aria-hidden="true">☆<span class="fav-word"> 保存</span></span>';by('printGroup').append(favorite);
 // Create a new set with the exact currently selected settings, enqueue its immutable
 // snapshot, and stay on the create screen. The old preview-only action is retained.
 by('homeTrayView').onclick=()=>open('tray');
